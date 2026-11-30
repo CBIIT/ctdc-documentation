@@ -1,8 +1,8 @@
-### 🛡️ Invicti Scan Remediation Epic Template (CTDC, v1.2, 2026-11-02)
+### 🛡️ Invicti Scan Remediation Epic Template (CTDC, v1.3, 2026-11-30)
 
-> **Use this template for the epic that represents one monthly Invicti scan cycle of CTDC environments.** One epic per month, covering every environment scanned that month. The epic is the intake record; it owns only the finding tasks that were **first observed** in this cycle plus one verification task. Carryover findings stay on their original tasks and are linked, never cloned. Surrounding workflow: the Invicti monthly scan SOP (`CBIIT/icdc-documentation → claude/sops/invicti-monthly-scan-sop.md`), applied with CTDC hosts, roles, and Slack channel until a CTDC copy exists.
+> **Use this template for the epic that represents one monthly Invicti scan cycle of CTDC environments.** One epic per month, covering every environment scanned that month. The epic is the intake record and the **only open Invicti epic** for the project. When it is created, every task still open under the prior epic moves to it (Epic Link changed, never cloned) and the prior epic closes with a closing summary. It owns the new finding tasks, the moved carryover tasks, and one verification task. Surrounding workflow: the Invicti monthly scan SOP (`CBIIT/icdc-documentation → claude/sops/invicti-monthly-scan-sop.md`), applied with CTDC hosts, roles, and Slack channel until a CTDC copy exists.
 >
-> **Status:** v1.2 (2026-11-02): card line added as line 1 of the body, the same rule as every other CTDC epic; kept in lockstep with ICDC. v1.1 (2026-10-22): first CTDC version, created in lockstep with ICDC's Invicti Scan Remediation Epic template (`CBIIT/icdc-documentation → claude/templates/invicti-scan-epic-template.md`) at its v1.1. Version numbers track the ICDC template; the two are kept in lockstep.
+> **Status:** v1.3 (2026-11-30): one open Invicti epic at a time: open tasks move to the new epic and the prior epic closes with a summary of what shipped; kept in lockstep. v1.2 (2026-11-02): card line added as line 1 of the body, the same rule as every other CTDC epic; kept in lockstep with ICDC. v1.1 (2026-10-22): first CTDC version, created in lockstep with ICDC's Invicti Scan Remediation Epic template (`CBIIT/icdc-documentation → claude/templates/invicti-scan-epic-template.md`) at its v1.1. Version numbers track the ICDC template; the two are kept in lockstep.
 
 **Issue type**: Epic. **Summary**: `CTDC Security Vulnerabilities - <Month YYYY> Invicti Scan Remediation`. **Assignee**: left Unassigned at creation; the ESI tech lead assigns during triage. **Labels**: `invicti-scan`, `security`, `vulnerability-remediation`, plus `prod-environment` and/or `stage-environment`. **Attachments**: the Invicti PDF for each environment scanned.
 
@@ -45,7 +45,7 @@ Each header is `h3. {emoji} *Title*` with the emoji shown. Omit a section only w
 
 5. `h3. 🔁 *Carryover Findings*`
 
-   Findings observed this cycle that already have an open task from an earlier cycle. The due date shown is the original one; it does not move. Link each task to this epic with `Relates`.
+   Tasks still open from an earlier cycle, moved under this epic when it was created (Epic Link changed, never cloned). The due date shown is the original one; it does not move. List every moved task, including one whose finding this month's report no longer shows (for example a fix awaiting QA sign-off), with the Status column saying why it is still open.
 
    ```
    ||Task||Finding||Severity||First observed||Due||Status||Tier reached||
@@ -69,12 +69,14 @@ Each header is `h3. {emoji} *Title*` with the emoji shown. Omit a section only w
 
 8. `h3. 🚀 *Promotion Strategy*`
 
-   Standing text, kept short: *"Fixes are developed and tested in DEV and QA, then promoted Stage → Prod through the standard CTDC release pipeline. A finding is closed when QA confirms the fix on the tier where it was observed; the epic closes when the following month's report confirms every new finding is absent."*
+   Standing text, kept short: *"Fixes are developed and tested in DEV and QA, then promoted Stage → Prod through the standard CTDC release pipeline. A finding is closed when QA confirms the fix on the tier where it was observed; the epic closes when the next month's epic is created and every still-open task has moved to it."*
 
 **Required content rules**
 
 * *Card line first*: line 1 of the body is the card line (item 0), then a blank line.
 * *One epic per month, all environments*: do not split Prod and Stage into separate epics. Environment is a table column and a label.
+* *One open Invicti epic at a time*: the newest epic is the only open one. Creating it closes the prior epic, so leadership's board shows a single card for everything owed to NCI Security.
+* *Closing summary on the prior epic*: before closing it, comment `h3. ✅ *Closing summary*` with three lists: *Shipped* (task, fix, and the Fix Version or release it reached; a task closed Fixed with no Fix Version is listed separately as "closed Fixed, no release recorded"), *Closed Won't Fix* (dispositions), and *Moved* (open tasks now under the new epic). Note any shipped finding that reappeared on a later scan and where it is now tracked.
 * *Tasks only for New findings*: never re-create a carryover finding. If the same finding is observed on a new environment, add the environment to the existing task and re-evaluate its due date against the more restrictive tier.
 * *Every child task carries a due date*: the epic is not "built" until this is true.
 * *Verification task is mandatory*: one per epic, assigned to the TPM, summary `Confirm <Month YYYY> findings absent from <next month> Invicti scan`.
@@ -89,7 +91,7 @@ Each header is `h3. {emoji} *Title*` with the emoji shown. Omit a section only w
 3. `PUT /rest/api/2/issue/<KEY>` with the full body.
 4. Attach the PDFs.
 5. Create the finding tasks and the verification task (see the finding template), linking each with `{"customfield_12350": "<epic key>"}` in a separate update call.
-6. `POST /rest/api/2/issueLink` (`Relates`) from the epic to each Carryover task.
+6. Move every task still open under the prior epic, including its verification task: `PUT /rest/api/2/issue/<KEY>` with `{"customfield_12350": "<new epic key>"}`, plus a comment naming the epic it came from. Then post the closing summary on the prior epic and transition it to Closed.
 7. Post the Slack intake summary to `#ctdc-security` (`C0ATZPERNJU`), never the general project channel.
 
 **Canonical example**
