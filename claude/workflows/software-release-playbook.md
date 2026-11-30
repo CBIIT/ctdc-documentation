@@ -43,6 +43,23 @@ Issue types: **Epic · User Story · Task · Bug.** The lifecycle: a feature bra
 - **The Deployment Package Number is not a Jira version either.** It is the Frontend version plus a package build counter, and it changes whenever DevOps rebuilds the package, even with no code change, so it identifies a deployment, not a release.
 - *Why one release-level Fix Version*: per-microservice Fix Versions meant four or five versions per release plus internal versions to merge, and tickets were regularly tagged to the wrong service or the wrong release. One release-level Fix Version can be created before work starts and gives the release notes a single query. Per-microservice Fix Versions already in Jira stay as history.
 
+### What a ticket records at Ready for QA Testing
+
+Before a ticket moves to *Ready for QA Testing*, the developer records:
+
+| Field | Example | Records |
+|---|---|---|
+| **Service Build Version** | `FE 1.6.0.6` (one per service the ticket changed) | The service build the ticket's pull request first landed in |
+| **GitHub Release Tag** | `1.6.0.5.2` | The Deployment Package Number (the `ctdc-deployment` release tag) deployed to QA |
+| **OpenSearch Snapshot** | Snapshot name | The OpenSearch snapshot the ticket was tested against |
+| **Memgraph Backup** | Backup name | The Memgraph backup the ticket was tested against |
+
+- Enter **Not Applicable** for any value that doesn't apply, for example a ticket with no code.
+- **QA's check before testing**: the deployed tag's `versions.yaml` is at or above every Service Build Version on the ticket. If it isn't, the fix is not in the package QA deployed, and the ticket goes back to the developer.
+- *Why both a build and a tag*: `versions.yaml` changes as developers bump their services, so the release tag shows what QA deployed but not whether a ticket's fix is in it. The build ties the ticket to its code and the tag ties it to the deployment.
+- **Jira fields**: requested from the Jira admin as fields on User Story, Bug, and Task, required on every transition into *Ready for QA Testing*. Until they exist, put the values in the Ready for QA Testing comment.
+- *Why the data fields*: CTDC builds its data once on DEV and promotes it to the other tiers by backup and restore, so the snapshot and backup name the exact data QA tested.
+
 ### Beta → Release Candidate → Gamma (release maturity)
 
 **The core mental model.** Development never stops. Between production releases, the team is continuously building, iterating, and pushing new incremental builds — first to **dev**, then to **qa** for QA to test. **Every one of these internal builds is a "beta release."** They are "perpetual beta": each new build just increments the **build number** (the 4th digit), and they stay on dev + qa. Betas are *never* pushed to stage or prod.
@@ -195,7 +212,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 ## 🌿 Versioning & Branching (Gitflow)
 
 - **Feature work:** each feature in its own branch off `develop`; PR merges it back → Jira issue to *Ready for Review* (Tech Lead) → merge on approval.
-- **Weekly build:** Tech Lead reviews all *Ready for Review* issues, stamps the release's Fix Version, forks `develop` into a dockerized build, deploys to QA, moves issues to *Ready for QA Testing* (QA Lead).
+- **Weekly build:** Tech Lead reviews all *Ready for Review* issues, stamps the release's Fix Version, forks `develop` into a dockerized build, deploys to QA, moves issues to *Ready for QA Testing* (QA Lead) once each records its Service Build Version and GitHub Release Tag.
 - **Release Candidate:** cut from `develop` after Feature Freeze; stabilized on the RC branch.
 - **Blocker fixes:** new branch from the most recent released-version branch, named `x.y.(z+1)`; PR → new build → QA. **Resets the QA clock.**
 - **Close-out merge:** RC merged into **`main`** and tagged with the version; also merged back into **`develop`**; the release branch is deleted.
@@ -231,7 +248,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 1. Fork `develop` → **RC branch**.
 2. **Document OpenSearch requirements** (record the snapshot version = rollback point).
 3. Work the bug-fix window (~10 days): triaged bugs, reopened bugs, blockers. Each blocker build gets its own `z+1` patch.
-4. Move build PRs' issues to *Ready for QA Testing*, assign the QA Lead.
+4. Move build PRs' issues to *Ready for QA Testing* with their Ready for QA values recorded (see *What a ticket records at Ready for QA Testing*), assign the QA Lead.
 5. Provide the RC build to QA; **announce in the RC channel**.
 
 **Gate → Phase 2: CODE FREEZE** — codebase frozen; clean RC to QA.
@@ -422,3 +439,4 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 | v12 (2026-11-24) | One Jira Fix Version per Production release (`CTDC <YYYY> Q<N>`, `CTDC <YYYY> Q<N> Hotfix`), created by the TPM in Phase 0 and marked Released at close-out; replaces per-component and per-build `fix_version`s and the version merge. Microservice versions live in git tags, the version page, and the deployment package's `versions.yaml`; the Deployment Package Number is not a Jira version. Jira Mechanics, Artifacts, Gitflow, Phase 0, Phase 8, T-minus, Hot Fixes, and Glossary updated. Kept in lockstep with ICDC playbook v3. | Gina Kuffel |
 | v12.1 (2026-11-24) | GitHub release notes titled and tagged by release name (`CTDC <YYYY> Q<N>`, `release-<yyyy>-q<n>`; hotfix releases `CTDC <YYYY> Q<N> Hotfix`, `release-<yyyy>-q<n>-hotfix`) instead of by Frontend version. Kept in lockstep with ICDC playbook v3.1. | Gina Kuffel |
 | v12.2 (2026-11-30) | Fix Version names gain `Software Release` (`CTDC <YYYY> Q<N> Software Release`) and hot fix releases are named `CTDC <YYYY> Q<N> Hot Fix` (was `Hotfix`), matching ICDC; a hot fix always increments the patch number. | Gina Kuffel |
+| v12.3 (2026-11-30) | New *What a ticket records at Ready for QA Testing*: Service Build Version and GitHub Release Tag on every code ticket, plus OpenSearch Snapshot and Memgraph Backup; QA checks the tag's `versions.yaml` covers the ticket's builds before testing; kept in lockstep with ICDC playbook v3.3. | Gina Kuffel |
