@@ -90,7 +90,7 @@ Each header is `h3. {emoji} *Title*` with the emoji shown. Omit a section only w
 4. Attach the PDFs.
 5. Create the finding tasks and the verification task (see the finding template), linking each with `{"customfield_12350": "<epic key>"}` in a separate update call.
 6. `POST /rest/api/2/issueLink` (`Relates`) from the epic to each Carryover task.
-7. Post the Slack intake summary to the CTDC security channel, never the general project channel.
+7. Post the Slack intake summary to `#ctdc-security` (`C0ATZPERNJU`), never the general project channel.
 
 **Canonical example**
 

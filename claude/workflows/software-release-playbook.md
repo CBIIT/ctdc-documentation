@@ -79,7 +79,7 @@ In short: **beta = the many internal builds we test on dev/qa; gamma = the one b
 
 ### Bugs Parking Lot & triage
 
-- A bug found by QA or anyone else is **linked to its originating issue** (when applicable) and **announced in Slack**. The default channel for **all bug reporting and triage** is `#ctdc-test-questions`; **while a Release Candidate is being actively prepared** (Testing Sprint through release), bug reporting and triage move to the per-RC channel `#ctdc-<year>-q<N>-release`.
+- A bug found by QA or anyone else is **linked to its originating issue** (when applicable) and **announced in Slack**. The default channel for **all bug reporting and triage** is `#ctdc-test-questions`; **while a Release Candidate is being actively prepared** (Testing Sprint through release), bug reporting and triage move to the standing release channel `#ctdc-software-releases` (`C0CN45Y1VHC`).
 - New bugs are **assigned to the TPM with no priority** and dropped into the **Bugs Parking Lot**.
 - The **TPM + co-TPM** review and prioritize, and decide whether to pull a bug into the active sprint. During code freeze, only **release-blocker** bugs may be pulled in.
 
@@ -127,7 +127,7 @@ Four scheduled milestones. The Roadmap deck sets dates; the Charter sets the min
 | **Stage Deployment** | ~T-1 wk | RC promoted to Stage after QA regression passes. Final Design QA must be complete by now. | Full regression on Stage **≥ 2 business days** |
 | **Release (Gamma)** | T-0 | QA signs off; deploy to production. Remaining low bugs are "acceptable." | — |
 
-> **The release date floats.** Any **release-blocker fix resets the QA clock** — an additional **3–5 business days** of full regression on the new build — pushing the release date out. Communicate slips in the RC channel.
+> **The release date floats.** Any **release-blocker fix resets the QA clock**: an additional **3–5 business days** of full regression on the new build, pushing the release date out. Communicate slips in the release channel.
 
 **Feature Freeze vs. Code Freeze — plainly:** Feature Freeze = "stop adding *features*" (scope locked, bugs still fixable). Code Freeze = "stop changing *anything*" (features *and* bugs closed; only regression + release-blocker fixes after). Roadmap effort bars (Q3 2026 example): ~10 days Feature→Code, ~5 + ~5 days after.
 
@@ -185,7 +185,8 @@ The TPM is the single authorization pivot; no untested build jumps a tier.
 | **Release notes template** | `claude/templates/release-notes-template.md` | Scope derivation, structure, and style for the GitHub release notes |
 | **Release Roadmap deck** | `.pptx`, produced at kickoff | The **schedule**: freeze dates + sprint plan |
 | **Release Dashboard** | Cloned per release from `CTDC_Release_Dashboard_MASTER.xlsx` | The per-release **instrument** |
-| **Per-RC Slack channel** | `#ctdc-<year>-q<N>-release` | RC coordination, build announcements, and **bug reporting/triage while a RC is being prepared** |
+| **Release channel** | `#ctdc-software-releases` (`C0CN45Y1VHC`) | Standing channel for every release and hot fix: RC coordination, build announcements, and **bug reporting/triage while a RC is being prepared** |
+| **Security channel** | `#ctdc-security` (`C0ATZPERNJU`) | Invicti and Twistlock scan intake, triage, and dispositions |
 | **Bug intake channel** | `#ctdc-test-questions` | **Default channel for all bug reporting and triage** (except during RC preparation) |
 | **Final Design QA epic** | Jira, one per RC (example: **CTDC-2130**) | Design + 508 findings; discrepancies filed as linked bugs |
 | **CTDC operational skill** | `SKILL.md` | Umbrella SOP: JQL, deck standards, roster, Slack |
@@ -225,7 +226,8 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 
 | Channel | Workspace | Purpose |
 |---|---|---|
-| `#ctdc-<year>-q<N>-release` | CTDC Slack | **Per-RC channel** (kickoff-created): build announcements, QA regression/promotion posts, slip notices, and **all bug reporting/triage while the RC is being prepared**. Example `#ctdc-2026-q4-release`. |
+| `#ctdc-software-releases` (`C0CN45Y1VHC`) | CTDC Slack | **Standing release channel** for every software release and hot fix: build announcements, release tags, QA regression/promotion posts, slip notices, and **all bug reporting/triage while the RC is being prepared**. Each release starts with a kickoff post naming its Fix Version. |
+| `#ctdc-security` (`C0ATZPERNJU`) | CTDC Slack | **Security channel**: Invicti and Twistlock scan intake posts, triage, dispositions, and NCI Security follow-ups. Fixes ship through the release channel. |
 | `#ctdc-test-questions` | CTDC Slack | **Default channel for all bug reporting and triage** — used except when a Release Candidate is actively being prepared |
 | `#ctdc-discussions` (`CQ4ABNA4T`) | CTDC Slack | Team-wide news; backup of major posts |
 | `#tech_channel` | **NCI CRDC** workspace | **External** production release announcement |
@@ -236,7 +238,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 
 ### Phase 0 — Planning & Kickoff *(TPM)* · around Feature Freeze
 1. Produce/update the **Release Roadmap deck** (four milestone dates + sprint plan).
-2. Create `#ctdc-<year>-q<N>-release`.
+2. Post the release kickoff in `#ctdc-software-releases` (`C0CN45Y1VHC`), naming the release's Fix Version.
 3. Clone a fresh Release Dashboard from the master; fill **Release Info**.
 4. Create the **Final Design QA epic** (model CTDC-2130) with the 508 column.
 5. Create the release's Jira Fix Version, `CTDC <YYYY> Q<N> Software Release`, with no dates.
@@ -249,7 +251,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 2. **Document OpenSearch requirements** (record the snapshot version = rollback point).
 3. Work the bug-fix window (~10 days): triaged bugs, reopened bugs, blockers. Each blocker build gets its own `z+1` patch.
 4. Move build PRs' issues to *Ready for QA Testing* with their Ready for QA values recorded (see *What a ticket records at Ready for QA Testing*), assign the QA Lead.
-5. Provide the RC build to QA; **announce in the RC channel**.
+5. Provide the RC build to QA; **announce in the release channel**.
 
 **Gate → Phase 2: CODE FREEZE** — codebase frozen; clean RC to QA.
 
@@ -257,7 +259,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 1. Verify metadata against the Release Info tab.
 2. Manual **smoke test**.
 3. **Katalon** automated full regression; results to SharePoint.
-4. Post to the RC channel that **regression has started**.
+4. Post to the release channel that **regression has started**.
 5. Manual regression; report to SharePoint. Failures → issue to *Reopened* → developer.
 6. Post to verify the RC can promote to Stage.
 
@@ -266,7 +268,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 ### Phase 3 — Final Design QA *(UI-UX)* — parallel with Phase 2, **complete before Stage**
 1. Conduct Final Design QA on the QA environment.
 2. Check design fidelity **and 508 compliance** on every new feature/page.
-3. File each discrepancy as a **bug linked to the Final Design QA epic** (CTDC-2130 pattern), grouped by page/feature; announce in the RC channel.
+3. File each discrepancy as a **bug linked to the Final Design QA epic** (CTDC-2130 pattern), grouped by page/feature; announce in the release channel.
 4. Notify the TPM when complete.
 
 **Gate → promotion:** any design/508 **release blocker** returns to the Phase 1 blocker loop.
@@ -290,7 +292,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 
 ### Phase 7 — QA on Production *(QA)*
 1. Verify the deployment; manual smoke → **Katalon** regression → manual regression.
-2. Post to the RC channel that **production is stable**.
+2. Post to the release channel that **production is stable**.
 
 **Gate → Phase 8:** QA Lead confirms prod stable. *(If not → Rollback & Recovery.)*
 
@@ -323,7 +325,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 - ✅ QA's written promote-to-Prod verification to Tech Lead **and** TPM.
 - ✅ CloudOne production window scheduled (ServiceNow + Outlook).
 
-**Decision owner:** TPM with the Technical Lead. Record the decision in the dashboard Notes + RC channel. Unresolved blockers **move the date** (+3–5 days); they are not waived.
+**Decision owner:** TPM with the Technical Lead. Record the decision in the dashboard Notes + release channel. Unresolved blockers **move the date** (+3–5 days); they are not waived.
 
 ---
 
@@ -347,13 +349,13 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 > The dashboard is forward-only; no rollback is documented. This is a proposed default. **Confirm every specific with Engineering + DevOps before finalizing.**
 
 **Trigger:** prod smoke/regression failure or a Sev-1 defect post-Gamma.
-**Decision owner:** TPM with the Technical Lead; announced in the RC channel.
+**Decision owner:** TPM with the Technical Lead; announced in the release channel.
 **Mechanism (proposed):**
 1. App components are versioned Docker containers via CloudOne → **redeploy the previous known-good version** per component (targeted, not necessarily whole-release).
 2. **OpenSearch:** restore the pre-release snapshot recorded in Phase 1; verify data alignment.
 3. Confirm Redis, containers, Sumologic, and New Relic green on the restored version.
 
-**Comms:** TPM posts cause + action to the RC channel; notifies CBIIT leadership.
+**Comms:** TPM posts cause + action to the release channel; notifies CBIIT leadership.
 **Post-mortem:** a lessons-learned entry is mandatory.
 *Open questions: (a) per-component revert vs. whole-release only? (b) acceptable prod recovery-time target? (c) who may deploy outside a CloudOne window?*
 
@@ -372,7 +374,7 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 
 | When | Milestone / activity | Owner |
 |---|---|---|
-| **T-3 wks** | **Feature Freeze** (Testing Sprint starts). Roadmap, RC channel, dashboard, Final Design QA epic, scope. | TPM |
+| **T-3 wks** | **Feature Freeze** (Testing Sprint starts). Roadmap, release kickoff post, dashboard, Final Design QA epic, scope. | TPM |
 | **T-3 → T-2 wks** | RC branch; ~10-day bug-fix window; OpenSearch snapshot; RC to QA. | Engineering |
 | **T-2 wks** | **Code Freeze.** RC to QA; Katalon + manual regression begins (≥3–5 days). Final Design QA in parallel. | Eng / QA / UI-UX |
 | **T-1 wk** | **Stage Deployment.** QA regression on Stage (≥2 days); go/no-go rehearsal. | DevOps / QA |
@@ -440,3 +442,4 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 | v12.1 (2026-11-24) | GitHub release notes titled and tagged by release name (`CTDC <YYYY> Q<N>`, `release-<yyyy>-q<n>`; hotfix releases `CTDC <YYYY> Q<N> Hotfix`, `release-<yyyy>-q<n>-hotfix`) instead of by Frontend version. Kept in lockstep with ICDC playbook v3.1. | Gina Kuffel |
 | v12.2 (2026-11-30) | Fix Version names gain `Software Release` (`CTDC <YYYY> Q<N> Software Release`) and hot fix releases are named `CTDC <YYYY> Q<N> Hot Fix` (was `Hotfix`), matching ICDC; a hot fix always increments the patch number. | Gina Kuffel |
 | v12.3 (2026-11-30) | New *What a ticket records at Ready for QA Testing*: Service Build Version and GitHub Release Tag on every code ticket, plus OpenSearch Snapshot and Memgraph Backup; QA checks the tag's `versions.yaml` covers the ticket's builds before testing; kept in lockstep with ICDC playbook v3.3. | Gina Kuffel |
+| v12.4 (2026-11-30) | Standing Slack channels replace per-release channels, kept in lockstep with ICDC: `#ctdc-software-releases` for every release and hot fix, `#ctdc-security` for scan intake and triage; Phase 0 posts a release kickoff instead of creating a channel. | Gina Kuffel |
