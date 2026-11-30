@@ -79,7 +79,7 @@ In short: **beta = the many internal builds we test on dev/qa; gamma = the one b
 
 ### Bugs Parking Lot & triage
 
-- A bug found by QA or anyone else is **linked to its originating issue** (when applicable) and **announced in Slack**. The default channel for **all bug reporting and triage** is `#ctdc-test-questions`; **while a Release Candidate is being actively prepared** (Testing Sprint through release), bug reporting and triage move to the standing release channel `#ctdc-software-releases` (`C0CN45Y1VHC`).
+- A bug found by QA or anyone else is **linked to its originating issue** (when applicable) and **announced in Slack**. The default channel for **all bug reporting and triage** is `#ctdc-test-questions`; **while a Release Candidate is being actively prepared** (Testing Sprint through release), bug reporting and triage move to the standing release channel `#ctdc-software-releases` (`C0CM323N8EL`).
 - New bugs are **assigned to the TPM with no priority** and dropped into the **Bugs Parking Lot**.
 - The **TPM + co-TPM** review and prioritize, and decide whether to pull a bug into the active sprint. During code freeze, only **release-blocker** bugs may be pulled in.
 
@@ -185,7 +185,7 @@ The TPM is the single authorization pivot; no untested build jumps a tier.
 | **Release notes template** | `claude/templates/release-notes-template.md` | Scope derivation, structure, and style for the GitHub release notes |
 | **Release Roadmap deck** | `.pptx`, produced at kickoff | The **schedule**: freeze dates + sprint plan |
 | **Release Dashboard** | Cloned per release from `CTDC_Release_Dashboard_MASTER.xlsx` | The per-release **instrument** |
-| **Release channel** | `#ctdc-software-releases` (`C0CN45Y1VHC`) | Standing channel for every release and hot fix: RC coordination, build announcements, and **bug reporting/triage while a RC is being prepared** |
+| **Release channel** | `#ctdc-software-releases` (`C0CM323N8EL`) | Standing channel for every release and hot fix: RC coordination, build announcements, and **bug reporting/triage while a RC is being prepared** |
 | **Security channel** | `#ctdc-security` (`C0ATZPERNJU`) | Invicti and Twistlock scan intake, triage, and dispositions |
 | **Bug intake channel** | `#ctdc-test-questions` | **Default channel for all bug reporting and triage** (except during RC preparation) |
 | **Final Design QA epic** | Jira, one per RC (example: **CTDC-2130**) | Design + 508 findings; discrepancies filed as linked bugs |
@@ -226,7 +226,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 
 | Channel | Workspace | Purpose |
 |---|---|---|
-| `#ctdc-software-releases` (`C0CN45Y1VHC`) | CTDC Slack | **Standing release channel** for every software release and hot fix: build announcements, release tags, QA regression/promotion posts, slip notices, and **all bug reporting/triage while the RC is being prepared**. Each release starts with a kickoff post naming its Fix Version. |
+| `#ctdc-software-releases` (`C0CM323N8EL`) | CTDC Slack | **Standing release channel** for every software release and hot fix (renamed from `#cmb-v6-software-release` on 2026-11-30, so the CMB v6 release history starts the channel): build announcements, release tags, QA regression/promotion posts, slip notices, and **all bug reporting/triage while the RC is being prepared**. Each release starts with a kickoff post naming its Fix Version. |
 | `#ctdc-security` (`C0ATZPERNJU`) | CTDC Slack | **Security channel**: Invicti and Twistlock scan intake posts, triage, dispositions, and NCI Security follow-ups. Fixes ship through the release channel. |
 | `#ctdc-test-questions` | CTDC Slack | **Default channel for all bug reporting and triage** — used except when a Release Candidate is actively being prepared |
 | `#ctdc-discussions` (`CQ4ABNA4T`) | CTDC Slack | Team-wide news; backup of major posts |
@@ -238,7 +238,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 
 ### Phase 0 — Planning & Kickoff *(TPM)* · around Feature Freeze
 1. Produce/update the **Release Roadmap deck** (four milestone dates + sprint plan).
-2. Post the release kickoff in `#ctdc-software-releases` (`C0CN45Y1VHC`), naming the release's Fix Version.
+2. Post the release kickoff in `#ctdc-software-releases` (`C0CM323N8EL`), naming the release's Fix Version.
 3. Clone a fresh Release Dashboard from the master; fill **Release Info**.
 4. Create the **Final Design QA epic** (model CTDC-2130) with the 508 column.
 5. Create the release's Jira Fix Version, `CTDC <YYYY> Q<N> Software Release`, with no dates.
@@ -443,3 +443,4 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 | v12.2 (2026-11-30) | Fix Version names gain `Software Release` (`CTDC <YYYY> Q<N> Software Release`) and hot fix releases are named `CTDC <YYYY> Q<N> Hot Fix` (was `Hotfix`), matching ICDC; a hot fix always increments the patch number. | Gina Kuffel |
 | v12.3 (2026-11-30) | New *What a ticket records at Ready for QA Testing*: Service Build Version and GitHub Release Tag on every code ticket, plus OpenSearch Snapshot and Memgraph Backup; QA checks the tag's `versions.yaml` covers the ticket's builds before testing; kept in lockstep with ICDC playbook v3.3. | Gina Kuffel |
 | v12.4 (2026-11-30) | Standing Slack channels replace per-release channels, kept in lockstep with ICDC: `#ctdc-software-releases` for every release and hot fix, `#ctdc-security` for scan intake and triage; Phase 0 posts a release kickoff instead of creating a channel. | Gina Kuffel |
+| v12.5 (2026-11-30) | `#ctdc-software-releases` is now the renamed `#cmb-v6-software-release` channel (`C0CM323N8EL`); the empty channel created earlier the same day was archived. | Gina Kuffel |

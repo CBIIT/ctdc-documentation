@@ -921,7 +921,7 @@ Either way, surface the gap to the team — don't paper over it. Data gaps in re
 |---|---|---|
 | `#ctdc-discussions` | Team-wide announcements, sprint/release posts | `CQ4ABNA4T` |
 | `#ctdc-dev` | Engineering-focused discussion | `C03CM2T302J` |
-| `#ctdc-software-releases` | Standing release channel: every software release and hot fix, builds, QA sign-off, Stage and Prod deployments | `C0CN45Y1VHC` |
+| `#ctdc-software-releases` | Standing release channel: every software release and hot fix, builds, QA sign-off, Stage and Prod deployments (renamed from `#cmb-v6-software-release`) | `C0CM323N8EL` |
 | `#ctdc-security` | Invicti and Twistlock scan intake, triage, and dispositions | `C0ATZPERNJU` |
 
 ### 14b. Slack Message Formatting — Known Failures
