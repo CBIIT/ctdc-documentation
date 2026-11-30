@@ -27,7 +27,7 @@ The release tickets are created by the TPM with their structure and links in pla
 | Item | Owner | Where it lives |
 |---|---|---|
 | Ticket structure, Release Dashboard link, issue links | TPM | Each release ticket (at creation) |
-| Release Fix Version (`CTDC <YYYY> Q<N>`, `CTDC <YYYY> Q<N> Hotfix`) | TPM creates it; developers apply it | Their own story, bug, and finding tickets, never the release tickets |
+| Release Fix Version (`CTDC <YYYY> Q<N> Software Release`, `CTDC <YYYY> Q<N> Hot Fix`) | TPM creates it; developers apply it | Their own story, bug, and finding tickets, never the release tickets |
 | Microservice versions and Deployment Package Number | Tech lead, through the Deployment Package task | The Release Dashboard, never the tickets |
 | Service Now Cloud One Ticket Link | DevOps engineer | Each deployment task's Tracking table |
 | Deployment dates | TPM | The Release Dashboard, never the tickets |
@@ -55,10 +55,10 @@ Tracks the quarterly CTDC software release cycle for federal FY<YY> (October <YY
 
 h3. 📅 *Cadence*
 * *Scheduled release*: about one per quarter, on the dates set in the Release Roadmap and the Release Dashboard.
-* *Hotfix release*: an out-of-band release with its own Deployment Package and deployment tasks when a fix cannot wait for the next scheduled release.
+* *Hot fix release*: an out-of-band release with its own Deployment Package and deployment tasks when a fix cannot wait for the next scheduled release.
 
 h3. 📦 *Release Scope*
-Each release's contents are its one Jira Fix Version (CTDC <YYYY> Q<N> or CTDC <YYYY> Q<N> Hotfix), applied by developers on their own tickets. This epic holds only the release tasks.
+Each release's contents are its one Jira Fix Version (CTDC <YYYY> Q<N> Software Release or CTDC <YYYY> Q<N> Hot Fix), applied by developers on their own tickets. This epic holds only the release tasks.
 
 h3. 🗂️ *Release Dashboards*
 * *Location*: {{CTDC Software Development / CTDC Software Releases / CTDC Release Dashboards}} on the NCI-CBIIT-FNL-CTDC SharePoint site, one dashboard per release.
@@ -117,7 +117,7 @@ One per release, created first; it blocks both deployment tasks.
 
 **Fields**
 
-* *Summary*: `Identify the <YYYY> Q<N> release candidate Deployment Package`. Hotfix release: `Identify the <YYYY> Q<N> hotfix Deployment Package`.
+* *Summary*: `Identify the <YYYY> Q<N> release candidate Deployment Package`. Hot fix release: `Identify the <YYYY> Q<N> hot fix Deployment Package`.
 * *Type*: Task
 * *Epic Link*: the current fiscal year's standing release epic, set with a follow-up `PUT /rest/api/2/issue/<KEY>` on `customfield_12350`.
 * *Assignee*: Tech Lead, Nahom Tesfatsion (`nahom.tesfatsion@nih.gov`).
@@ -154,7 +154,7 @@ Two tasks per release, identical except the environment word (**Stage** / **Prod
 
 **Fields**
 
-* *Summary*: `Deploy <YYYY> Q<N> software release candidate to <Stage | Production>`. Hotfix release: `Deploy <YYYY> Q<N> hotfix release candidate to <Stage | Production>`.
+* *Summary*: `Deploy <YYYY> Q<N> software release candidate to <Stage | Production>`. Hot fix release: `Deploy <YYYY> Q<N> hot fix release candidate to <Stage | Production>`.
 * *Type*: Task
 * *Epic Link*: the current fiscal year's standing release epic, set with a follow-up `PUT /rest/api/2/issue/<KEY>` on `customfield_12350`.
 * *Assignee*: DevOps Lead, Charles Ngu (`charles.ngu@nih.gov`).
@@ -201,7 +201,7 @@ h3. ✅ *Definition of Done*
 
 ## Creating each release's tickets
 
-1. Create the release's Jira Fix Version (`CTDC <YYYY> Q<N>`, or `CTDC <YYYY> Q<N> Hotfix` for a hotfix release) with no dates, if it does not exist yet.
+1. Create the release's Jira Fix Version (`CTDC <YYYY> Q<N> Software Release`, or `CTDC <YYYY> Q<N> Hot Fix` for a hot fix release) with no dates, if it does not exist yet.
 2. Create the Final Design QA epic, the Deployment Package task, and the Stage and Production tasks, each with a placeholder body; then `PUT /rest/api/2/issue/<KEY>` each with the body above and labels. Leave Due Date empty.
 3. On the three tasks, set the epic link (`customfield_12350` to the fiscal year's release epic) and Developer (`customfield_23650`), and confirm both with `GET /rest/api/2/issue/<KEY>`.
 4. Swap `<YYYY> Q<N>` and `<Stage | Production>` in the summaries and bodies, resolve the two `[Production only: ...]` phrases (keep the words on Production, delete them on Stage), and paste the release's Release Dashboard link. The Release Dashboard must always be linked; a release task without one is incomplete.
@@ -214,6 +214,7 @@ At the start of each fiscal year, create the new standing release epic before th
 
 ## Changelog
 
+- **v8.4 (2026-11-30)**: Fix Version names gain `Software Release` (`CTDC <YYYY> Q<N> Software Release`) and hot fix releases are named `CTDC <YYYY> Q<N> Hot Fix` (was `Hotfix`), matching ICDC; a hot fix always increments the patch number.
 - **v8.3 (2026-11-24)**: One release-level Fix Version per release (`CTDC <YYYY> Q<N>`, `CTDC <YYYY> Q<N> Hotfix`) replaces per-microservice Fix Versions: ownership table, epic Release Scope, Deployment Package Workflow and Definition of Done, and a new first creation step (create the Fix Version, no dates). Microservice versions are recorded from the package's `versions.yaml`. Matches ICDC v1.7.
 - **v8.2 (2026-11-24)**: Final Design QA epic gains the card line (line 1 of the body), the rule every CTDC epic already follows and CTDC-2130 already carries. The v8.1 change added it to the standing release epic only, so the Final Design QA body block was missing it.
 - **v8.1 (2026-11-02)**: Standing release epic gains a card line (line 1 of the body), matching ICDC. CTDC releases stay quarterly.

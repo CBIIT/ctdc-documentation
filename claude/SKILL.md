@@ -113,7 +113,7 @@ project = CTDC AND sprint in openSprints() AND status in ("In Review", "QA", "Te
 
 ### Release Tickets by Fix Version (one per release)
 ```
-project = CTDC AND fixVersion = "CTDC <YYYY> Q<N>" AND issuetype not in ("Test", "Test Set", "Test Execution")
+project = CTDC AND fixVersion = "CTDC <YYYY> Q<N> Software Release" AND issuetype not in ("Test", "Test Set", "Test Execution")
 ```
 Releases through 2026 used one Fix Version per component (for example `CTDC FE 1.3.0.3`); query those with `fixVersion in (...)` when looking back.
 
@@ -292,7 +292,7 @@ Run these checks before each standup:
 **Also verify before building:**
 - **Sprint name**: the sprint being reviewed is NOT the active sprint (active = next one). Use `GET /rest/agile/1.0/board/641/sprint` to confirm dates match the meeting date.
 - **Ticket counts per metric** — total, done, carry-over, by status, by type, by assignee. All should sum correctly.
-- **Release scope**: one Fix Version per Production release (`CTDC <YYYY> Q<N>`, `CTDC <YYYY> Q<N> Hotfix`). Cross-reference the release notes against that Fix Version and the microservice versions against the package's `versions.yaml`. Gaps reveal tagging hygiene issues.
+- **Release scope**: one Fix Version per Production release (`CTDC <YYYY> Q<N> Software Release`, `CTDC <YYYY> Q<N> Hot Fix`). Cross-reference the release notes against that Fix Version and the microservice versions against the package's `versions.yaml`. Gaps reveal tagging hygiene issues.
 
 ---
 
@@ -895,7 +895,7 @@ project = CTDC AND "Epic Link" = CTDC-XXXX AND status = Closed AND fixVersion is
 
 **Tickets with the release Fix Version but no Developer field set:**
 ```
-project = CTDC AND fixVersion = "CTDC <YYYY> Q<N>" AND "Developer" is EMPTY
+project = CTDC AND fixVersion = "CTDC <YYYY> Q<N> Software Release" AND "Developer" is EMPTY
 ```
 
 **Tickets tied to the user story of a shipped feature but not tagged with the release Fix Version (catches the CTDC-1670 class of miss):**

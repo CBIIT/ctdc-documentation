@@ -36,7 +36,7 @@ Issue types: **Epic · User Story · Task · Bug.** The lifecycle: a feature bra
 ### Internal releases, Fix Versions, and release notes
 
 - **Weekly builds are internal releases**: perpetual-beta Docker builds handed to QA, named `major.minor.patch.jenkins-build-number` (for example `1.0.0.285`). Builds are not Jira versions.
-- **One Jira Fix Version per Production release**, named for the release, never for a microservice or a package: `CTDC <YYYY> Q<N>` for a quarterly release, `CTDC <YYYY> Q<N> Hotfix` for an out-of-band release. The TPM creates it in Phase 0, leaves its dates empty (dates live on the Release Dashboard), and marks it *Released* when the Production deployment closes.
+- **One Jira Fix Version per Production release**, named for the release, never for a microservice or a package: `CTDC <YYYY> Q<N> Software Release` for a quarterly release, `CTDC <YYYY> Q<N> Hot Fix` for an out-of-band release. The TPM creates it in Phase 0, leaves its dates empty (dates live on the Release Dashboard), and marks it *Released* when the Production deployment closes.
 - **Stamping**: every story, bug, and finding ticket whose code ships in the release gets that release's Fix Version when it enters a QA build. After the Release Candidate is cut, new `develop` work gets the *next* release's Fix Version; release-blocker fixes on the RC keep the current one. A ticket that slips is moved to the next release's Fix Version, never left on both.
 - **The Fix Version is the scope of the release notes.** There is no version merge: the scope is one Fix Version from the start.
 - **Microservice versions are not Jira versions.** Each service's version lives in its git tag, its Docker image, and `/version`; the deployment package's `versions.yaml` in CTDC's deployment repository pins the exact version of every service, and the Deployment Package task records it on the Release Dashboard. Which service a ticket changed is shown by its pull request (one ticket, one pull request).
@@ -133,7 +133,7 @@ Not every component bumps every release; the dashboard **Release Info** tab reco
 
 **Release Info tab fields:** Expected Production Release Date · Build Date · Release Package Number · FE/BE/File Service/Auth/Interoperation versions · OpenSearch backup version · DMN Standalone · DMN Core · Release Blockers Identified · Regression Test Status on QA.
 
-**Where release notes live:** the release's Fix Version is the scope of the notes, titled and tagged by release name (`CTDC <YYYY> Q<N>`, `release-<yyyy>-q<n>`), not by Frontend version, and published to GitHub at **`https://github.com/CBIIT/crdc-ctdc-starter-kit/releases`**, written from the [Release Notes Template](../templates/release-notes-template.md).
+**Where release notes live:** the release's Fix Version is the scope of the notes, titled and tagged by release name (`CTDC <YYYY> Q<N> Software Release`, `release-<yyyy>-q<n>`), not by Frontend version, and published to GitHub at **`https://github.com/CBIIT/crdc-ctdc-starter-kit/releases`**, written from the [Release Notes Template](../templates/release-notes-template.md).
 
 ---
 
@@ -222,7 +222,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 2. Create `#ctdc-<year>-q<N>-release`.
 3. Clone a fresh Release Dashboard from the master; fill **Release Info**.
 4. Create the **Final Design QA epic** (model CTDC-2130) with the 508 column.
-5. Create the release's Jira Fix Version, `CTDC <YYYY> Q<N>`, with no dates.
+5. Create the release's Jira Fix Version, `CTDC <YYYY> Q<N> Software Release`, with no dates.
 6. Confirm scope via the release Fix Version query (SKILL.md §4).
 
 **Gate → Phase 1: FEATURE FREEZE** — all user stories complete; no new feature work.
@@ -317,10 +317,10 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 - Technical Lead designates a **`hotfix_branch`** based on **`main`** (not `develop`).
 - **Version**: each microservice the hotfix changes takes the next patch number of the version **running in Production**: `x.y.z` becomes `x.y.(z+1)`. Microservices the hotfix does not change keep their versions. Example: with a microservice at `1.3.0.31` in Production, its hotfix ships as `1.3.1.<build>`.
 - **Never ship a hotfix by bumping only the build number.** A build-only bump hides the change: the version page and the Build Details cannot tell the hotfix apart from the release it patched.
-- **Jira Fix Version**: the TPM creates one Fix Version for the hotfix release, `CTDC <YYYY> Q<N> Hotfix` (add ` 2` for a second hotfix in the same quarter), and the hotfix tickets are stamped with it, not with the next scheduled release's Fix Version.
+- **Jira Fix Version**: the TPM creates one Fix Version for the hot fix release, `CTDC <YYYY> Q<N> Hot Fix` (add ` 2` for a second hotfix in the same quarter), and the hotfix tickets are stamped with it, not with the next scheduled release's Fix Version.
 - On completion, merge into **both `main` and `develop`**; tag `main` with `x.y.(z+1)`. `develop` stays on its own minor line, so the merge does not change its version.
 - DevOps deploys up the ladder (fast-tracked) with QA smoke verification.
-- **Release notes**: a hotfix release gets its own GitHub release notes from the Release Notes Template (`claude/templates/release-notes-template.md`), titled `CTDC <YYYY> Q<N> Hotfix` and tagged `release-<yyyy>-q<n>-hotfix`, published before the next scheduled release's notes.
+- **Release notes**: a hot fix release gets its own GitHub release notes from the Release Notes Template (`claude/templates/release-notes-template.md`), titled `CTDC <YYYY> Q<N> Hot Fix` and tagged `release-<yyyy>-q<n>-hotfix`, published before the next scheduled release's notes.
 - A hotfix is **not** a rollback: it rolls the fix *forward*. Use Rollback & Recovery only when a bad deploy must be reverted.
 
 ---
@@ -396,7 +396,7 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 - **Bugs Parking Lot:** the unprioritized Jira holding area for new bugs, triaged by TPM + co-TPM.
 - **Hot Fix:** a post-release production patch off `main` via `hotfix_branch`, tagged `x.y.(z+1)`.
 - **Katalon:** the automated regression test suite; results archived in SharePoint.
-- **Fix Version:** the Jira field mapping issues to the Production release that carried them; one per release (`CTDC <YYYY> Q<N>` or `CTDC <YYYY> Q<N> Hotfix`), never per microservice or per build.
+- **Fix Version:** the Jira field mapping issues to the Production release that carried them; one per release (`CTDC <YYYY> Q<N> Software Release` or `CTDC <YYYY> Q<N> Hot Fix`), never per microservice or per build.
 - **508 Compliance:** U.S. Section 508 federal accessibility law; checked in Final Design QA every release.
 - **CloudOne:** the deploy team engaged via ServiceNow ticket + scheduled window for Stage/Prod.
 - **SemVer (`x.y.z`):** major (breaking) · minor (compatible feature) · patch (compatible fix).
@@ -421,3 +421,4 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 | v11 (2026-11-24) | Version rules added to Semantic Versioning (kept in lockstep with ICDC playbook v2): each quarterly release opens the next minor line on `develop`; patch numbers on a released line are reserved for release-blocker fixes and hotfixes; every Production deployment changes at least the patch; unchanged microservices keep their version. Hot Fixes now covers per-microservice patch numbering, no build-only bumps, a `fix_version` per hotfix version, and release notes for every hotfix release. Gitflow gains the next-cycle step. Lesson learned from ICDC's August 2026 hotfix, which shipped as build-only bumps. | Gina Kuffel |
 | v12 (2026-11-24) | One Jira Fix Version per Production release (`CTDC <YYYY> Q<N>`, `CTDC <YYYY> Q<N> Hotfix`), created by the TPM in Phase 0 and marked Released at close-out; replaces per-component and per-build `fix_version`s and the version merge. Microservice versions live in git tags, the version page, and the deployment package's `versions.yaml`; the Deployment Package Number is not a Jira version. Jira Mechanics, Artifacts, Gitflow, Phase 0, Phase 8, T-minus, Hot Fixes, and Glossary updated. Kept in lockstep with ICDC playbook v3. | Gina Kuffel |
 | v12.1 (2026-11-24) | GitHub release notes titled and tagged by release name (`CTDC <YYYY> Q<N>`, `release-<yyyy>-q<n>`; hotfix releases `CTDC <YYYY> Q<N> Hotfix`, `release-<yyyy>-q<n>-hotfix`) instead of by Frontend version. Kept in lockstep with ICDC playbook v3.1. | Gina Kuffel |
+| v12.2 (2026-11-30) | Fix Version names gain `Software Release` (`CTDC <YYYY> Q<N> Software Release`) and hot fix releases are named `CTDC <YYYY> Q<N> Hot Fix` (was `Hotfix`), matching ICDC; a hot fix always increments the patch number. | Gina Kuffel |

@@ -18,7 +18,7 @@ Every line must be traceable to work that actually shipped. The scope comes from
 2. Pull every shipped ticket with one JQL query on the release's Fix Version, excluding test artifacts:
 
    ```
-   project = CTDC AND fixVersion = "CTDC <YYYY> Q<N>" AND issuetype not in ("Test", "Test Set", "Test Execution") ORDER BY key ASC
+   project = CTDC AND fixVersion = "CTDC <YYYY> Q<N> Software Release" AND issuetype not in ("Test", "Test Set", "Test Execution") ORDER BY key ASC
    ```
 
 3. For each ticket, confirm what shipped against the merged pull requests on the release branch. When a ticket's description is empty or a pull request changed the scope, the code wins.
@@ -29,8 +29,8 @@ Every line must be traceable to work that actually shipped. The scope comes from
 
 ## GitHub release fields
 
-* *Release title*: the release name, the same as its Jira Fix Version: `CTDC <YYYY> Q<N>` for a scheduled release, `CTDC <YYYY> Q<N> Hotfix` for a hotfix release (`CTDC <YYYY> Q<N> Hotfix 2` for a second hotfix in the same quarter).
-* *Tag*: a new tag created with the release, from the release name: `release-<yyyy>-q<n>`, `release-<yyyy>-q<n>-hotfix`, or `release-<yyyy>-q<n>-hotfix-2`. Example: `release-2027-q1` for `CTDC 2027 Q1`.
+* *Release title*: the release name, the same as its Jira Fix Version: `CTDC <YYYY> Q<N> Software Release` for a scheduled release, `CTDC <YYYY> Q<N> Hot Fix` for a hot fix release (`CTDC <YYYY> Q<N> Hot Fix 2` for a second hotfix in the same quarter).
+* *Tag*: a new tag created with the release, from the release name: `release-<yyyy>-q<n>`, `release-<yyyy>-q<n>-hotfix`, or `release-<yyyy>-q<n>-hotfix-2`. Example: `release-2027-q1` for `CTDC 2027 Q1 Software Release`.
 * *Target*: the `main` commit that went to Production (the commit carrying the Frontend's gamma tag), after Engineering has merged and tagged the release candidate (Playbook Phase 8, steps 1 and 2).
 * *Why the release name, not a version number*: the release is the whole Deployment Package, not the Frontend. A release that does not change the Frontend has no new Frontend version to use as a title or tag, so naming the release after the Frontend collides with the release before it. The release name matches the Jira Fix Version and the Release Dashboard, and every microservice version stays in Build Details.
 * *Earlier releases* keep the titles and tags they were published with.
@@ -124,6 +124,7 @@ A Bug Fix that resolves an earlier release's Known Limitation says so: "This res
 
 ## Changelog
 
+- **v2.2 (2026-11-30)**: Release titles use the Fix Version name, `CTDC <YYYY> Q<N> Software Release` or `CTDC <YYYY> Q<N> Hot Fix`; tags unchanged (`release-<yyyy>-q<n>`, `-hotfix`).
 - **v2.1 (2026-11-24)**: GitHub releases are titled and tagged by release name (`CTDC <YYYY> Q<N>`, tag `release-<yyyy>-q<n>`; hotfix releases add `Hotfix` and `-hotfix`), matching the Jira Fix Version, instead of by Frontend version. Release notes stay on `CBIIT/crdc-ctdc-starter-kit`. ICDC changed in lockstep (v2.1).
 - **v2 (2026-11-24)**: Scope is one release-level Fix Version (`CTDC <YYYY> Q<N>` or `CTDC <YYYY> Q<N> Hotfix`) instead of one per microservice; Build Details come from `versions.yaml` in CTDC's deployment repository at the deployed package's tag; the hygiene cross-check compares changed microservice versions with the pull requests of tickets in the Fix Version; the version-merge check is replaced by marking the Fix Version Released. ICDC changed in lockstep (v2).
 - **v1 (2026-10-23)**: Initial template, derived from the CTDC v.1.5.0 RAS release notes. Adds the scope-derivation steps (Fix Version JQL excluding test artifacts, code verification, hygiene cross-check), GitHub release fields, body skeleton with six sections, section rules, house style, and a pre-publish check.
