@@ -37,7 +37,7 @@ Each section header is an `h3.` Jira wiki heading using the emoji + bold title f
 
 - **Card line first.** Line 1 is the card line (item 0), exactly one sentence of 140 characters or fewer, then a blank line.
 - **Under 600 words** for the five sections (the card line is not counted). Count before pushing. CTDC-1802 is 597.
-- **No ticket keys in the body** (7b-shared, "Cross-ticket references"). Related work is named in prose; Jira links are for parent/child only.
+- **No ticket keys in the body** (7b-shared, "Cross-ticket references"). Related work is named in prose; an epic's only issue links are to its children, through the Epic Link.
 - **Grounded before drafting.** Verify the live UI in Claude in Chrome for anything user-facing, and read the canonical repo (confirmed via `CBIIT/crdc-ctdc-starter-kit/.gitmodules`, Section 17) for the mechanism in the Description. The child tickets' summaries are not a substitute.
 - **Memgraph, never Neo4j; OpenSearch named when relevant; FAIR stated where it falls naturally** (usually in the Epic Statement's "why").
 - **Underscored identifiers in `{{...}}` monospace** (`{{drs_uri}}`, `{{REACT_APP_INTEROP_SERVICE_URL}}`) so Jira does not open italic spans.
@@ -127,9 +127,9 @@ These rules apply to every CTDC epic. The lean template in 7b-lean inherits them
 - **Assignee:** Unassigned, unless directed otherwise. Individual child tickets carry the actual ownership.
 - **Labels:** Preserve any existing label (e.g., `Task-1.3.8.X`). Do not add or remove labels in epic-normalization passes unless deliberately changing them.
 
-**Cross-ticket references (applies to epics, user stories, and tasks)**
-- **Never write another Jira ticket key in the body of an epic, user story, or task.** Related, adjacent, or excluded work is named in prose by what it is (e.g., "the Cart page", "the RAS-enabled object file download initiative", "the per-submission IndexD registration work"), never by key.
-- **Jira issue links are used only for parent/child relationships** (Epic Link and sub-task parentage). Do not add "Relates" links between epics to stand in for prose references.
+**Cross-ticket references (applies to epics, user stories, tasks, and bugs)**
+- **Never write another Jira ticket key in the body of an epic, user story, task, or bug.** Related, adjacent, or excluded work is named in prose by what it is (e.g., "the Cart page", "the RAS-enabled object file download initiative", "the per-submission IndexD registration work"), never by key.
+- **Issue links depend on the ticket type.** On user stories, tasks, and bugs, related work is a native Jira issue link (`Relates`, or `Blocks` where the bug template calls for it), so the Links panel is the one place a reader finds it. Epics link only to their children, through the Epic Link: do not add `Relates` links between epics to stand in for prose references. TPM decision, 2026-12-03; replaces the earlier rule that reserved issue links for parent/child on every ticket type, which contradicted the user story, general task, and bug templates.
 - Ticket keys are still fine in Jira **comments**, in this SKILL.md, in the templates repo, and in sprint or stakeholder artifacts; the rule is about the description body of the ticket itself.
 - This supersedes the earlier "cross-epic linkage" rule that asked Out of Scope, Dependencies, and Notes to cite sibling epic keys. Epics written before 2026-09-14 still carry inline keys; strip them the next time each one is edited rather than in a sweep.
 

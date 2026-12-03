@@ -607,7 +607,7 @@ The most universal rule from the session, worth keeping in mind on every CTDC dr
 Two convention changes came out of writing the CTDC-1802 description against the 7b-3 Features template, both now recorded in 7b-shared:
 
 - **Epics are not evergreen.** CTDC-1802 had five Closed children (four Tasks, one Bug; three tagged to CTDC 1.1.0.322) and an epic still sitting In Progress with a "TBD" description. The template's standing-epic language would have kept it Open forever. The rule is now: an epic scopes one phase, closes with resolution `Completed` when its child work ships, and later work gets a new phase epic. On this tracker the `Close` transition rejects resolution `Done`; use `Completed`.
-- **No ticket keys in ticket bodies.** Related work is named in prose; Jira links are reserved for parent/child. The description was drafted with zero inline keys and read fine: "the Cart page", "the RAS-enabled object file download initiative", and "the per-submission IndexD registration work" carry the meaning without a key.
+- **No ticket keys in ticket bodies.** Related work is named in prose; Jira links are reserved for parent/child (superseded 2026-12-03: user stories, tasks, and bugs now carry `Relates` links; only epics are limited to their children. See 7b-shared, "Cross-ticket references"). The description was drafted with zero inline keys and read fine: "the Cart page", "the RAS-enabled object file download initiative", and "the per-submission IndexD registration work" carry the meaning without a key.
 
 Method notes worth repeating:
 
