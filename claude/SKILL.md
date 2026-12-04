@@ -9,7 +9,7 @@ description: "Operational knowledge base for the CTDC Sprint Command Center Clau
 > **Ecosystem:** Cancer Research Data Commons (CRDC)
 > **Team:** React web application engineers
 > **Claude Project:** Sprint Command Center
-> **Last Updated:** 2026-10-09 (Jira ticket templates synced across ICDC and CTDC: Jira wiki authoring everywhere, design task and IndexD shapes aligned; earlier the same day: deck standard aligned)
+> **Last Updated:** 2026-12-03 (Section 16g: assay modeling rules)
 
 ---
 
@@ -1156,6 +1156,26 @@ When a backend ticket needs to know whether a given relationship exists between 
 - **`specimen`** is CTDC's equivalent of ICDC's **`sample`**.
 - **CTDC file UUID field** is `data_file_uuid`. **ICDC file UUID field** is `file_uuid`. These are not interchangeable — adjust query results and frontend keys accordingly.
 - **CTDC study identifier field** is `study_accession`. **ICDC study identifier field** is `clinical_study_designation`. Translate when porting queries.
+
+### 16g. Assay Modeling Rules
+
+Decided 2026-12-03 during the assay node cleanup (Internal Data Modeling epic). Apply them to every assay-related model change, whoever the submitter is: submitters conform to the CTDC model, not the other way around.
+
+* *`assay` node*: every assay record lives on the `assay` node. `assay_category` and `assay_type` **always** live on the `assay` node, never on a subtype node.
+* *Assay categories*: `assay_category` (caDSR CDE 17137242) holds the CTDC-wide list of assay categories. The list itself lives in the internal CTDC CDE Request Workbook (PVs Needed), not in this file.
+* *Assay types*: platforms and techniques (for example nCounter, CyTOF, Visium) are `assay_type` values (caDSR CDE 7789196). They are never assay categories and never nodes.
+* *Subtype nodes*: an assay category gets its own subtype node **if and only if** it has assay-specific properties and metadata to capture, driven by requests from data submitters. A category with no submitter-driven properties gets no node: the `assay` record alone describes the run.
+* *CDE and PV requests to SI*: do not prescribe NCIt codes. Concept mapping is the Semantics Infrastructure team's job.
+
+Subtype nodes in place (model 4.8.0):
+
+| Assay category | Subtype node | Properties driven by |
+|---|---|---|
+| Next Generation Sequencing | `next_generation_sequencing_assay` | CIMAC-CIDC, aligned to the General Commons model |
+| Immunoassay | `immune_assay` | CIMAC-CIDC |
+| Tissue Imaging | `cell_based_assay`, being renamed to `tissue_imaging_assay` | CIMAC-CIDC |
+
+Every other category has no subtype node until a submitter brings assay-specific properties for it.
 
 ---
 
