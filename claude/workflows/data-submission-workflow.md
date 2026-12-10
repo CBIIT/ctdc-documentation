@@ -55,6 +55,7 @@ Every study submission (and every new version of a study) is its own **submissio
 - **dbGaP validation gates indexing and loading as a process rule**, not a Jira `Blocks` link.
 - **Indexing never blocks loading**: they run in parallel.
 - **Reloads are always a new Data Loading task**, never folded into a modeling ticket.
+- **Corrections to loaded data are direct loads, then one resubmission.** Load each corrected file directly on its own Data Loading task (DO-LOAD, "Direct-load corrections"), producing the file on a General Task when it needs a mapping. One corrected metadata-only Portal submission per study then brings the Portal back in line, with a `Relates` link to every correction it includes.
 - **Scope is active data submissions only.** Model changes the CTDC project itself initiates (Data Model Update, DO-INTMODEL, under the Internal Data Modeling epic) are a different workflow, out of scope here.
 - **Template IDs** are the stable DO codes in SKILL.md Section 7. Older references resolve as 7e = DO-STORY (retired), 7f = DO-MODEL, 7g = DO-INDEX, 7h = DO-LOAD, 7i = DO-ZIP, 7k = DO-DBGAP.
 
