@@ -89,6 +89,7 @@ Both priorities boards use the same columns. The status of each **epic** is the 
    * What changed that Jira does not show? (stakeholder feedback, external dates, meeting outcomes)
    * Is anything in Jira wording that should not go to the Federal Lead? (internal detail, unconfirmed facts)
    * Meeting date and time.
+   * For each "Significant changes" line, show the TPM the status phrase drafted from Jira and ask her to confirm it. Jira lags reality: in the Sprint 38 cycle she corrected four of four lines (designs "in review" to "in place", MEVAL "under way" to "almost completed", NCTN "loaded" to "released", and the CMB v6 wrap-up to the controlled-access file deletion).
 
 8. **Draft the email** using the template and rules below.
 
@@ -178,6 +179,8 @@ URL-encode the JQL. Run `fetch` from a normal Jira page, not from a raw `/rest/.
 2. **"Please approve" for work already in the sprint undermines the approval rule (2026-11-19).** The therapy display work had six tickets already in Sprint 36 when it was split into its own epic. Presenting it as a new proposal would have read as approval after the fact. It was presented as "began in Sprint 36 under the approved Therapy node effort; please confirm it continues," and the Federal Lead confirmed it continues.
 3. **Interim versions need to be named as interim (2026-11-19).** The first Best Response facet and Participants column shipped with CMB v6 and are replaced by the therapy display work. The email, the new epic, and a Slack note to the team all said so, so the redesign is not read as rework or logged as defects.
 4. **Needs Decision is the input signal, but it can be empty (2026-11-19).** The column was empty while a real decision was pending. Always ask the TPM rather than reporting "no decisions."
+5. **Jira status phrasing lags the real state (2026-12-11).** Every progress line drafted from Jira for the Sprint 38 summary was corrected by the TPM before sending. Step 7 now asks her to confirm each status phrase.
+6. **Record the email as sent, not as drafted (2026-12-11).** The TPM edits the draft; the Refinement Log entry is written from her final text, because the next cycle's "since" comparison starts from what the Federal Lead actually read.
 
 ---
 
