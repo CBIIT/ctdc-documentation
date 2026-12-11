@@ -136,6 +136,7 @@ Gina
 * **Concise.** One line per change. "Why now" is one to three sentences. Detail (counting rules, tooltips, design choices) stays for the meeting.
 * **"Significant" means it affects what she is deciding or what the team will work on.** Routine mandated upkeep (CBIIT-required infrastructure maintenance), internal Jira reorganization, and sprint-rollover moves are not significant unless they change priorities or capacity.
 * **Label interim work as interim.** When something shipping now will be replaced later, say so in the same email that proposes the replacement (Lessons Learned 3).
+* **Use the team's terms for data artifacts.** Say "study-level megazip files", not "study download files" or "zip downloads" (TPM correction, 2026-12-11).
 * **Software releases and data releases are separate events.** Never conflate them (see `data-releases-vs-software-releases.md`).
 * **Never use em dashes.** Use colons.
 
