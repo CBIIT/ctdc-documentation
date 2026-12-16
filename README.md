@@ -12,6 +12,7 @@ This repository contains documentation, operational guides, and AI workflow know
 | `claude/workflows/` | Process SOPs and runbooks — what to do per cadence (sprint recap, CSP quarterly report, data submission process, software release playbook) |
 | `claude/lessons-learned/` | Dated methodology notes captured while drafting templates and workflows |
 | `claude/architecture/` | Technical architecture reference `.md` files — the source of truth distilled into leadership `.docx` overviews stored in SharePoint |
+| `data-model-ecosystem/` | Tutorial and guide for new engineers and Data Concierges: how the CTDC data model connects to MDB, STS, and the Data Hub, and how it is versioned |
 | `epic-summaries/` | Leadership-facing epic summary `.docx` deliverables, versioned per epic, with a Registered Epics index |
 
 ## Related Repositories
