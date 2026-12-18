@@ -195,7 +195,7 @@ h3. ✅ *Definition of Done*
 
 ## House style
 
-`h3.` section headers, emoji-prefixed, with bold titles; `#` numbered lists; italic-label `* *Label*: content` bullets; Jira wiki tables (`||header||` header row, `|cell|` body rows); `{{ }}` for monospace. Bodies are written directly in **Jira wiki markup**: Markdown translation is disabled on the mcp-atlassian connector (`DISABLE_JIRA_MARKUP_TRANSLATION=true`, Sep 2026), so Markdown renders as literal `###`, `[text](url)`, and backticks. Push with the two-step create-then-update pattern, escape literal curly braces as `\{` and `\}`, then confirm the render in the Jira UI: the API echo is not a reliable preview. Colons, not em dashes.
+`h3.` section headers, emoji-prefixed, with bold titles; `#` numbered lists; italic-label `* *Label*: content` bullets; Jira wiki tables (`||header||` header row, `|cell|` body rows); `{{ }}` for monospace. Bodies are written directly in **Jira wiki markup**: Jira is written through the REST API v2 from a signed-in `tracker.nci.nih.gov` tab in Claude in Chrome, and nothing on that path converts Markdown, so Markdown renders as literal `###`, `[text](url)`, and backticks. Push with the two-step create-then-update pattern, escape literal curly braces as `\{` and `\}`, then confirm the render in the Jira UI: the API echo is not a reliable preview. Colons, not em dashes.
 
 ---
 
@@ -214,6 +214,7 @@ At the start of each fiscal year, create the new standing release epic before th
 
 ## Changelog
 
+- **v8.5 (2026-12-18)**: House style no longer cites the retired mcp-atlassian connector; Jira is written through the REST API v2 from Claude in Chrome, which also does not convert Markdown. No change to the templates themselves.
 - **v8.4 (2026-11-30)**: Fix Version names gain `Software Release` (`CTDC <YYYY> Q<N> Software Release`) and hot fix releases are named `CTDC <YYYY> Q<N> Hot Fix` (was `Hotfix`), matching ICDC; a hot fix always increments the patch number.
 - **v8.3 (2026-11-24)**: One release-level Fix Version per release (`CTDC <YYYY> Q<N>`, `CTDC <YYYY> Q<N> Hotfix`) replaces per-microservice Fix Versions: ownership table, epic Release Scope, Deployment Package Workflow and Definition of Done, and a new first creation step (create the Fix Version, no dates). Microservice versions are recorded from the package's `versions.yaml`. Matches ICDC v1.7.
 - **v8.2 (2026-11-24)**: Final Design QA epic gains the card line (line 1 of the body), the rule every CTDC epic already follows and CTDC-2130 already carries. The v8.1 change added it to the standing release epic only, so the Final Design QA body block was missing it.
