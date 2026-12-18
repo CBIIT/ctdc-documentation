@@ -2,6 +2,11 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: Tutorial site source
+
+- Added `tutorials/`: the source of the public CTDC tutorial site (GitHub Pages), recovered from the built HTML on `gh-pages`, since the January 2025 source was never committed. Added `.github/workflows/tutorial-site.yml`, which checks the build on pull requests and publishes the site when `tutorials/` changes on `main`.
+- Corrected the README, which described the site as an out-of-date copy of this repository's documentation. It is the tutorial site for researchers.
+
 ## 2026-12-18: Data Model Tools catalog: CI correction
 
 - Corrected `data-model-ecosystem/tools.md`: CI does validate pull requests into `develop` with `test_mdf`; only the release pull request into `prod` is unchecked. Dropped the note about `test_val.py`, which CTDC-2424 removes from `ctdc-model`.

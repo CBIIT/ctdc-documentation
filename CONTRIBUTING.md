@@ -11,6 +11,7 @@
 | An epic summary | `epic-summaries/CTDC-####-<short-name>/` | see [`epic-summaries/README.md`](./epic-summaries/README.md) |
 | A change to what the portal shows | `ui-property-map/ui-elements.yaml`, then regenerate | see [`tools/ui-property-map/README.md`](./tools/ui-property-map/README.md) |
 | A script | `tools/<tool-name>/` with its own `README.md` | lowercase, hyphenated |
+| A tutorial for researchers | `tutorials/docs/`, and its `nav:` entry in `tutorials/mkdocs.yml` | see [`tutorials/README.md`](./tutorials/README.md) |
 | A retired template or reference | `archive/` | keep the original file name |
 
 File and folder names are lowercase and hyphenated. Every new file gets a row in its folder's `README.md`.

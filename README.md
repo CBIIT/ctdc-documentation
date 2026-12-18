@@ -15,6 +15,7 @@ Documentation, ticket templates, operational workflows, and AI workflow knowledg
 | [`lessons-learned/`](./lessons-learned/) | Dated methodology notes captured while drafting templates and workflows |
 | [`tools/`](./tools/) | Scripts: the Sprint Review deck generator shared with ICDC, the UI property map generator, and the link checker |
 | [`claude/`](./claude/) | `SKILL.md`, the knowledge base for the Sprint Command Center Claude project |
+| [`tutorials/`](./tutorials/) | Source for the public tutorial site for researchers (published to GitHub Pages) |
 | [`archive/`](./archive/) | Retired templates and references, kept for history |
 | [`CHANGELOG.md`](./CHANGELOG.md) | How the templates, workflows, and repository structure changed over time |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Naming, writing style, and review conventions |
@@ -26,9 +27,9 @@ Documentation, ticket templates, operational workflows, and AI workflow knowledg
 - **Wondering where a value on the portal comes from?** Search [`ui-property-map/ui-property-map.csv`](./ui-property-map/ui-property-map.csv).
 - **New to the data model?** Start at [`data-model-ecosystem/tutorial.md`](./data-model-ecosystem/tutorial.md).
 
-## Documentation Site
+## Tutorial Site
 
-The `gh-pages` branch holds a MkDocs site built in January 2025 (`https://cbiit.github.io/ctdc-documentation/`). It is not built from `main` and does not reflect current content.
+[`tutorials/`](./tutorials/) is the source for the public CTDC tutorial site, **https://cbiit.github.io/ctdc-documentation/**: tutorials for researchers exploring CTDC data and analyzing it in the Cancer Genomics Cloud. It is separate from the internal documentation in this repository and is not a copy of it. A merge to `main` that changes `tutorials/` republishes the site; see [`tutorials/README.md`](./tutorials/README.md).
 
 ## Related Repositories
 

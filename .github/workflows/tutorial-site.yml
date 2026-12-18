@@ -1,0 +1,57 @@
+name: Tutorial site
+
+# Builds the CTDC tutorial site from tutorials/ and publishes it to GitHub Pages
+# (the gh-pages branch, https://cbiit.github.io/ctdc-documentation/).
+# Pull requests that touch tutorials/ get a build check only; nothing is published.
+# A merge to main that touches tutorials/ publishes the site. It can also be run by hand.
+
+on:
+  pull_request:
+    paths:
+      - "tutorials/**"
+      - ".github/workflows/tutorial-site.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tutorials/**"
+      - ".github/workflows/tutorial-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tutorial-site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tutorials/requirements.txt
+      - name: Build (fails on broken links or missing pages)
+        run: mkdocs build --strict -f tutorials/mkdocs.yml
+
+  publish:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # pushes the built site to the gh-pages branch
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r tutorials/requirements.txt
+      - name: Publish to gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdocs gh-deploy --strict --force -f tutorials/mkdocs.yml
