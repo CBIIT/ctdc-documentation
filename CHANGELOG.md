@@ -2,6 +2,10 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: Data Model Tools catalog
+
+- Added `data-model-ecosystem/tools.md`: what each data model check answers, when to run it, what it needs, and how to read it (`test_mdf`, the coverage check, `graph_counts.py`, the STS Postman collection, and the UI property map). The tools stay in `CBIIT/ctdc-model/data-model-owners/tools/`; the two new ones arrive there with CTDC-2423.
+
 ## 2026-12-18: UI Property Map
 
 - Added `ui-property-map/`: a searchable CSV of every value on the CTDC portal (182 rows at frontend `1.7.0.1`, backend `3.0.0.8`, model `v4.10.0`), traced from the page config through GraphQL, OpenSearch, and the index Cypher queries to the model property. It replaces the November 2026 sheet, which matched UI fields to model properties by name and so missed that Diagnosis is `diagnosis.ctep_disease_term`.

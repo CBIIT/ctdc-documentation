@@ -10,7 +10,7 @@ Documentation, ticket templates, operational workflows, and AI workflow knowledg
 | [`workflows/`](./workflows/) | Recurring process SOPs and runbooks: sprint recap, backlog refinement summary, CSP quarterly report, data submission process, software release playbook |
 | [`architecture/`](./architecture/) | Technical architecture references, the source of truth distilled into leadership `.docx` overviews stored in SharePoint |
 | [`ui-property-map/`](./ui-property-map/) | Lookup table of every value on the CTDC portal: the label on screen, the model node and property behind it, and the path it takes |
-| [`data-model-ecosystem/`](./data-model-ecosystem/) | Tutorial and guide for new engineers and Data Concierges: how the CTDC data model connects to MDB, STS, and the Data Hub, and how it is versioned |
+| [`data-model-ecosystem/`](./data-model-ecosystem/) | Tutorial, guide, and tools catalog for new engineers and Data Concierges: how the CTDC data model connects to MDB, STS, and the Data Hub, how it is versioned, and which checks to run |
 | [`epic-summaries/`](./epic-summaries/) | Leadership-facing epic summaries, versioned per epic, with a Registered Epics index |
 | [`lessons-learned/`](./lessons-learned/) | Dated methodology notes captured while drafting templates and workflows |
 | [`tools/`](./tools/) | Scripts: the Sprint Review deck generator shared with ICDC, the UI property map generator, and the link checker |
