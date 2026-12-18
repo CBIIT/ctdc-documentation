@@ -1,6 +1,6 @@
 # 🤖 Using the Jira Templates with Your Own Claude
 
-How a CTDC TPM sets up their own Claude to draft and create Jira tickets from the templates in this folder. It covers a one-time setup, the project instructions to paste, and how a ticket goes from request to Jira.
+How a CTDC TPM sets up their own Claude to draft and create Jira tickets from the templates in this folder. Only the TPMs (Gina Kuffel and Stephanie Singleton) create tickets; this guide is for them. It covers a one-time setup, the project instructions to paste, and how a ticket goes from request to Jira.
 
 The templates themselves are the source of truth. This page only explains how to point Claude at them. If anything here disagrees with a template file, the template wins.
 
