@@ -1,6 +1,6 @@
 ### 12d. 📝 Post-Meeting Sprint Review Recap Workflow (Drafted)
 
-> **Use this workflow once per sprint, immediately after the Sprint Review & Retrospective meeting concludes.** The canonical examples are the **Sprint 25 recap** (April 24, 2026 (release-heavy, multiple demo highlights) and the **Sprint 26 recap** (May 15, 2026) artifact- and research-heavy, no live demos). Both follow the same template; the demos section toggles based on what shipped.
+> **Use this workflow once per sprint, immediately after the Sprint Review & Retrospective meeting concludes.** The canonical examples are the **Sprint 25 recap** (April 24, 2026: release-heavy, multiple demo highlights) and the **Sprint 26 recap** (May 15, 2026: artifact- and research-heavy, no live demos). Both follow the same template; the demos section toggles based on what shipped.
 
 **Why this workflow**
 

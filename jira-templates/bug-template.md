@@ -2,7 +2,7 @@
 
 > **Use this template for every CTDC bug**: anything that worked, or was specified to work, and does not, in any tier, in the application, an API, or a pipeline. No CTDC bug has been filed on it yet; the shared canonical example is **ICDC-4312** (Prefect OpenSearch flows time out connecting to the Stage and Prod OpenSearch domains). The first CTDC bug filed on this template becomes the CTDC canonical.
 >
-> **Status:** v1 (2026-11-03). Replaces the plain-label Bug Format that lived in `claude/SKILL.md` section 7c, which predated the move to `h3.` emoji headings and was the one ticket type with no template. Same five pieces of information as that format (Environment, Severity, Steps to Reproduce, Expected, Actual, Logs), regrouped into the standard heading style. It mirrors ICDC's bug template (`CBIIT/icdc-documentation → claude/templates/bug-template.md`), adopted the same day; the two are kept in lockstep.
+> **Status:** v1 (2026-11-03). Replaces the plain-label Bug Format that lived in `claude/SKILL.md` section 7c, which predated the move to `h3.` emoji headings and was the one ticket type with no template. Same five pieces of information as that format (Environment, Severity, Steps to Reproduce, Expected, Actual, Logs), regrouped into the standard heading style. It mirrors ICDC's bug template (`CBIIT/icdc-documentation → jira-templates/bug-template.md`), adopted the same day; the two are kept in lockstep.
 
 **Which template to use**
 
