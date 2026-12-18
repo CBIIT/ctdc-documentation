@@ -17,7 +17,7 @@ Then, depending on your role:
 | Role | Read next |
 |---|---|
 | Engineer (frontend, backend) | [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md), then the `CBIIT/crdc-ctdc-starter-kit` README |
-| QA | [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md) (tiers, sign-off, Final Design QA) and [`jira-templates/bug-template.md`](./jira-templates/bug-template.md) |
+| QA | [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md) (tiers, sign-off, Final Design QA) and [`jira-templates/bug-template.md`](./jira-templates/bug-template.md) (what a bug report needs; the TPMs create the ticket) |
 | DevOps | [`architecture/data-pipeline.md`](./architecture/data-pipeline.md), [`jira-templates/devops-task-template.md`](./jira-templates/devops-task-template.md), [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md), and [`workflows/invicti-monthly-scan-sop.md`](./workflows/invicti-monthly-scan-sop.md) |
 | Data Concierge or data engineer | [`workflows/data-submission-workflow.md`](./workflows/data-submission-workflow.md), [`architecture/data-pipeline.md`](./architecture/data-pipeline.md), then [`data-model-ecosystem/tutorial.md`](./data-model-ecosystem/tutorial.md) and the data management templates in [`jira-templates/`](./jira-templates/) |
 | Designer | [`jira-templates/design-task-template.md`](./jira-templates/design-task-template.md) and [`jira-templates/user-story-template.md`](./jira-templates/user-story-template.md) |
@@ -43,7 +43,7 @@ Ask your TPM how to request each one, and start in week one: some take a while t
 
 The team roster, with Jira usernames and Slack IDs, is in [`claude/SKILL.md`](./claude/SKILL.md) Section 8. Release roles (who builds, who signs off, who deploys) are in the [Software Release Playbook](./workflows/software-release-playbook.md). In short:
 
-* *TPMs*: run sprints, write and triage tickets, own releases and NCI Security communications
+* *TPMs (Gina Kuffel, Stephanie Singleton)*: run sprints, create and triage every Jira ticket, own releases and NCI Security communications
 * *Tech lead*: technical direction, triage of bugs and security findings, assigns engineering work
 * *Engineers*: build features and fixes, one pull request per ticket
 * *QA*: tests every build on QA and Stage and signs off promotions
@@ -80,7 +80,7 @@ Data releases and software releases are separate tracks: new study data reaching
 ## 6. Know the house rules
 
 * *Every change follows Dev → QA → Stage → Prod.* Nothing skips a tier.
-* *Tickets follow the templates* in [`jira-templates/`](./jira-templates/). Jira descriptions are written in Jira wiki markup, not Markdown.
+* *Only the TPMs create Jira tickets*: Gina Kuffel and Stephanie Singleton. To get a ticket created (a bug, a task, a story), ask one of them, in the channel or directly, with what you saw or need. The templates in [`jira-templates/`](./jira-templates/) show what each ticket will contain, so you know what to include.
 * *Story points are decided by the whole team* at Backlog Refinement. Tickets carry no time boxes or estimates.
 * *Ticket bodies never cite other ticket keys*: Jira's links panel holds the relationships.
 * *No em dashes* in tickets, docs, or messages. Use colons.

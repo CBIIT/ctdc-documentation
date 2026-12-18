@@ -6,6 +6,8 @@ Recurring process SOPs (what to do per cadence) are in [`../workflows/`](../work
 
 Drafting tickets with your own Claude? Start with [`USING-WITH-CLAUDE.md`](./USING-WITH-CLAUDE.md): the one-time setup and the project instructions to paste.
 
+
+> **Who creates tickets.** Only the TPMs, Gina Kuffel and Stephanie Singleton, create Jira tickets. Everyone else asks one of them; these templates are published so the whole team knows what a ticket will contain.
 ---
 
 ## 🧭 The Two Functions of the CTDC Team
