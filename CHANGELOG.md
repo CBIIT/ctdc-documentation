@@ -2,6 +2,11 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: ICDC path references
+
+- Updated references to `CBIIT/icdc-documentation` paths after that repository moved to the same layout as this one (`claude/templates/` to `jira-templates/`, `claude/sops/` to `workflows/`, and so on). The shared deck README now says both copies live in `tools/sprint-review-deck/`.
+- Fixed four lines where the earlier em dash cleanup had paired dashes across parentheses.
+
 ## 2026-12-18: Tutorial site source
 
 - Added `tutorials/`: the source of the public CTDC tutorial site (GitHub Pages), recovered from the built HTML on `gh-pages`, since the January 2025 source was never committed. Added `.github/workflows/tutorial-site.yml`, which checks the build on pull requests and publishes the site when `tutorials/` changes on `main`.

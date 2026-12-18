@@ -2,7 +2,7 @@
 
 > **Use this component for the Jira artifacts that recur with every CTDC software release: the Final Design QA epic (one per release), the Deployment Package task and Stage and Production deployment tasks (one of each per release), and the standing release epic (one per federal fiscal year) they sit under.** This file is the canonical spec. The TPM creates each release's tickets from it; there are no Jira clone-source tickets. Companion: the Software Release Playbook (`../workflows/software-release-playbook.md`), whose "Release Tickets" section links here. For DevOps work that is not a release promotion (upgrades, environment variables, infrastructure changes), use the DevOps Task template (`devops-task-template.md`).
 >
-> Canonical CTDC examples: **CTDC-2295** (standing release epic, FY27), **CTDC-2130** (2026 Q4 Final Design QA), **CTDC-2128** (2026 Q4 Stage deployment), **CTDC-2129** (2026 Q4 Production deployment). ICDC's equivalent, kept in lockstep, is `CBIIT/icdc-documentation/claude/templates/release-ticket-templates.md`.
+> Canonical CTDC examples: **CTDC-2295** (standing release epic, FY27), **CTDC-2130** (2026 Q4 Final Design QA), **CTDC-2128** (2026 Q4 Stage deployment), **CTDC-2129** (2026 Q4 Production deployment). ICDC's equivalent, kept in lockstep, is `CBIIT/icdc-documentation/jira-templates/release-ticket-templates.md`.
 
 **Why this component**
 
