@@ -195,7 +195,7 @@ Make a small edit on your own computer, check it, and throw it away.
 
    You can keep the `mdf-env` and `bento-mdf` folders: you will use them for real changes.
 
-The validator catches mistakes in **form**, like this one. It cannot tell you that a value list is wrong or a version number is too low. That is what review is for.
+The validator catches mistakes in **form**, like this one. It cannot tell you that a value list is wrong or a version number is too low. That is what review is for, with help from the coverage check in [Data Model Tools](./tools.md).
 
 ## What you learned
 

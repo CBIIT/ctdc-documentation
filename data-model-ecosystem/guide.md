@@ -124,7 +124,7 @@ flowchart TD
 
 **Data Concierges:** a modeling ticket for a submission stays open until that submission is complete, because one study can need several model changes along the way.
 
-The full steps are in the [Contribution SOP](https://github.com/CBIIT/ctdc-model/blob/prod/data-model-owners/contribution-sop.md). Ticket formats are in the [data modeling templates](../jira-templates/).
+The full steps are in the [Contribution SOP](https://github.com/CBIIT/ctdc-model/blob/prod/data-model-owners/contribution-sop.md). Ticket formats are in the [data modeling templates](../jira-templates/). The checks to run along the way, and where each fits in this flow, are in [Data Model Tools](./tools.md).
 
 ## 5. Which environment sees what
 
@@ -206,6 +206,8 @@ flowchart TD
 A synonym is only a suggestion. The submitter still has to change the value.
 
 ## 9. Why don't I see my change?
+
+To see exactly what STS serves for a version, property, CDE, or EDP, use the STS Postman collection ([Data Model Tools](./tools.md#sts-postman-collection-what-does-sts-serve)).
 
 | What you see | Likely cause | What to do |
 |---|---|---|
