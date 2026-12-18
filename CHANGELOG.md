@@ -2,6 +2,15 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: Invicti SOP, domain context, onboarding guide, glossary
+
+- Added `workflows/invicti-monthly-scan-sop.md`: the CTDC copy of ICDC's monthly Invicti SOP (v1.4), with CTDC hosts, roles, Slack channel, the November 2026 cycle (CTDC-2369) as the worked example, and the confirmed `duedate` workaround. The two Invicti templates now point to it instead of ICDC's copy.
+- Added `architecture/domain-context.md`: what CTDC is, its repositories and tiers, and the three data pathways. `claude/SKILL.md` Section 2 is now a summary that points to it, matching ICDC.
+- Added `ONBOARDING.md`: a first-week guide for new team members (what to read by role, access to request, who does what, Slack channels, cadence, house rules), and `GLOSSARY.md`: plain meanings for CTDC and CRDC terms. Both linked from the README; ICDC has matching pages.
+- `claude/SKILL.md` Section 8: Yiwen He added to the team roster as Data Concierge (`heyiwen`). `release-ticket-templates.md` v8.6: assignees given as Jira usernames, not email addresses.
+- `architecture/file-download-and-auth-stack.md` v2.0: rewritten for NIH RAS (IAL2 login, Passport authorization enforced by DCF, NIH CADR audit logging, current session settings), from source review of the deployed auth, file, and frontend services. The domain context page and glossary match it.
+- Team roles: Nahom Tesfatsion is Tech Lead; Yizhen Chen is a part-time Tech Lead Consultant (`claude/SKILL.md` Section 8, the release playbook, and the Invicti SOP).
+
 ## 2026-12-18: Release template house style
 
 - `release-ticket-templates.md` v8.5: the house style no longer cites the retired mcp-atlassian connector. Jira is written through the REST API v2 from Claude in Chrome, which also does not convert Markdown, so the rule itself is unchanged. Same fix in ICDC's copy.

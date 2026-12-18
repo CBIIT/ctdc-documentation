@@ -37,21 +37,9 @@ Wait for the user to confirm before retrying any Jira operations. A `GET /rest/a
 
 ## 2. 🧬 Domain Context
 
-### About CTDC
+The Clinical and Translational Data Commons (CTDC) is part of NCI's Cancer Research Data Commons (CRDC) and serves clinical trial and translational research data (for example the Cancer Moonshot Biobank and NCTN studies), including controlled-access files. It is a React (Bento Framework) web app live at clinical.datacommons.cancer.gov, backed by a Spring Boot GraphQL service over Memgraph (the metadata store, migrated from Neo4j) and OpenSearch. Study data arrives through the CRDC Submission Portal and is loaded by the Prefect data loading pipeline into Memgraph, then into each tier's OpenSearch by backup and restore; files download through signed URLs that CRDC Fence (the Passport broker in DCF) issues after checking the user's RAS Passport, and the Cart exports manifests to the Cancer Genomics Cloud. Jira project `CTDC`, board `641`; the active repositories are the ones pinned in `CBIIT/crdc-ctdc-starter-kit` (Section 17). The team works with multiomics data; explain it to stakeholders as *"data that measures many different biological signals from the same samples."*
 
-The **Clinical and Translational Data Commons (CTDC)** is part of the NCI's Cancer Research Data Commons (CRDC). It provides researchers with access to clinical trial data and translational research datasets, enabling discovery across multiomics and clinical data types.
-
-- **Frontend:** React web application (Bento Framework)
-- **GitHub org:** CBIIT
-- **Canonical entry point:** `CBIIT/crdc-ctdc-starter-kit`: a meta-repo that pins all CTDC component repos as git submodules. This is the source of truth for which repos are part of the active CTDC system. See Section 17.
-- **Key repos (active):** `crdc-ctdc-ui`, `crdc-ctdc-backend`, `crdc-ctdc-files`, `crdc-ctdc-authn`, `crdc-ctdc-dataloader`, `crdc-ctdc-interoperation`, `bento-ctdc-static-content`, `ctdc-deployment`, `ctdc-model`, `ctdc-readMe-content`
-- **Sister project:** Integrated Canine Data Commons (ICDC); same ecosystem, separate Jira project
-- **Jira project key:** `CTDC`
-- **Jira board ID:** `641`
-
-### Multiomics Context
-
-The team works with multiomics data: this means datasets that combine multiple biological measurement types (genomics, proteomics, transcriptomics, etc.). When writing tickets or summaries for stakeholders, explain multiomics concepts simply: *"data that measures many different biological signals from the same samples, like reading both the DNA instructions and the proteins those instructions produce."*
+Full domain reference has moved to `architecture/domain-context.md`; read it when you need the detail.
 
 ---
 
@@ -461,12 +449,13 @@ See `jira-templates/README.md` for the full template inventory, `workflows/READM
 |---|---|---|---|---|
 | Gina Kuffel | Senior TPM | `kuffelgr` | `JIRAUSER57501` | `U025MCK7MD3` |
 | Stephanie Singleton | Co-TPM | `singletonss` | `JIRAUSER62602` | `U073X1J8FM2` |
-| Yizhen Chen | Tech Lead / Full Stack | `cheny39` | `cheny39` | `UJ59LJYU9` |
-| Nahom Tesfatsion | Frontend Engineer | `tesfatsionnh` | `JIRAUSER56020` | `U01TUNBB02K` |
+| Yizhen Chen | Tech Lead Consultant (part time; split across other projects) | `cheny39` | `cheny39` | `UJ59LJYU9` |
+| Nahom Tesfatsion | Tech Lead / Frontend Engineer | `tesfatsionnh` | `JIRAUSER56020` | `U01TUNBB02K` |
 | Adam Davenport | Backend Engineer | `davenportaw` | *(not confirmed)* | `U06GM3BFWLU` |
 | Eric Miller | Backend Engineer | `millerer` | `JIRAUSER60101` | `U03SEJFGU7L` |
 | Nathan Huang | Frontend Engineer  | `huangn4` | `JIRAUSER65560` | `U07LB6W2RMH` |
 | Valentina Epishina | QA Engineer | `epishinavv` | `JIRAUSER58300` | `U02PMPFHBRN` |
+| Yiwen He | Data Concierge | `heyiwen` | `heyiwen` | `U06SW11C8CU` |
 | Patrick Breads | Data Engineer | `breadsp2` | `JIRAUSER55423` | *(not confirmed)* |
 | Charles Ngu | DevOps Engineer | `nguca` | `JIRAUSER61006` | `U04L21QJGNM` |
 | Michael Fleming | DevOps Engineer | `flemingme` | `flemingme` | *(not confirmed)* |

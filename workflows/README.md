@@ -7,6 +7,7 @@ Recurring per-cadence workflows (per sprint, per release, per meeting, per quart
 | **Post-Meeting Sprint Recap** | [`post-meeting-sprint-recap-workflow.md`](./post-meeting-sprint-recap-workflow.md) | Once per sprint, immediately after Review & Retro | ✅ Drafted v1 (2026-05-15) | Sprint 25 recap (2026-04-24), Sprint 26 recap (2026-05-15) |
 | **CSP Quarterly Report** | [`csp-quarterly-report-workflow.md`](./csp-quarterly-report-workflow.md) | Once per quarter, aligned to BACS/FNL reporting period | ✅ Drafted v1 (2026-05-22) | Nov 2025 to Jan 2026 CSP (drafted 2026-03-02); Mar 2026 to May 2026 CSP (drafted 2026-05-22) |
 | **Backlog Refinement Summary** | [`backlog-refinement-summary-workflow.md`](./backlog-refinement-summary-workflow.md) | Once per sprint cycle (every 3 weeks), due a couple of business days before Backlog Refinement | ✅ v1 (2026-12-11) | Sprint 36 summary (meeting 2026-11-04); Sprint 37 summary (sent 2026-11-19) |
+| **Invicti Monthly Scan Remediation** | [`invicti-monthly-scan-sop.md`](./invicti-monthly-scan-sop.md) | Once per month, when NCI Security delivers the Invicti report | ✅ v1.4 (2026-12-18): CTDC copy of ICDC's SOP | CTDC-2369 (November 2026, first cycle) |
 | **Data Submission Process (Internal)** | [`data-submission-workflow.md`](./data-submission-workflow.md) | Reference: per active data submission | ✅ Revised 2026-09-25 for DO-EPIC | CTDC-2110 (CMB v6) |
 
 ## 📘 Reference Pages
