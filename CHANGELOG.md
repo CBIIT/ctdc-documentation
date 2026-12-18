@@ -2,6 +2,11 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: UI Property Map
+
+- Added `ui-property-map/`: a searchable CSV of every value on the CTDC portal (182 rows at frontend `1.7.0.1`, backend `3.0.0.8`, model `v4.10.0`), traced from the page config through GraphQL, OpenSearch, and the index Cypher queries to the model property. It replaces the November 2026 sheet, which matched UI fields to model properties by name and so missed that Diagnosis is `diagnosis.ctep_disease_term`.
+- Added the generator in `tools/ui-property-map/` and a close-out step in the Software Release Playbook to regenerate the map each release.
+
 ## 2026-12-18: `templates/` renamed to `jira-templates/`
 
 - Renamed `templates/` to `jira-templates/` so the folder's contents are clear at a glance.

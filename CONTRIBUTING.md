@@ -9,6 +9,7 @@
 | An architecture reference | `architecture/` | `<topic>.md` |
 | A lessons-learned note | `lessons-learned/` | `YYYY-MM-DD-<short-name>.md` |
 | An epic summary | `epic-summaries/CTDC-####-<short-name>/` | see [`epic-summaries/README.md`](./epic-summaries/README.md) |
+| A change to what the portal shows | `ui-property-map/ui-elements.yaml`, then regenerate | see [`tools/ui-property-map/README.md`](./tools/ui-property-map/README.md) |
 | A script | `tools/<tool-name>/` with its own `README.md` | lowercase, hyphenated |
 | A retired template or reference | `archive/` | keep the original file name |
 
