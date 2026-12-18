@@ -455,6 +455,7 @@ See `jira-templates/README.md` for the full template inventory, `workflows/READM
 | Eric Miller | Backend Engineer | `millerer` | `JIRAUSER60101` | `U03SEJFGU7L` |
 | Nathan Huang | Frontend Engineer  | `huangn4` | `JIRAUSER65560` | `U07LB6W2RMH` |
 | Valentina Epishina | QA Engineer | `epishinavv` | `JIRAUSER58300` | `U02PMPFHBRN` |
+| Yiwen He | Data Concierge | `heyiwen` | `heyiwen` | `U06SW11C8CU` |
 | Patrick Breads | Data Engineer | `breadsp2` | `JIRAUSER55423` | *(not confirmed)* |
 | Charles Ngu | DevOps Engineer | `nguca` | `JIRAUSER61006` | `U04L21QJGNM` |
 | Michael Fleming | DevOps Engineer | `flemingme` | `flemingme` | *(not confirmed)* |

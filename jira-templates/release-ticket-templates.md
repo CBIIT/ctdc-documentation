@@ -120,7 +120,7 @@ One per release, created first; it blocks both deployment tasks.
 * *Summary*: `Identify the <YYYY> Q<N> release candidate Deployment Package`. Hot fix release: `Identify the <YYYY> Q<N> hot fix Deployment Package`.
 * *Type*: Task
 * *Epic Link*: the current fiscal year's standing release epic, set with a follow-up `PUT /rest/api/2/issue/<KEY>` on `customfield_12350`.
-* *Assignee*: Tech Lead, Nahom Tesfatsion (`nahom.tesfatsion@nih.gov`).
+* *Assignee*: Tech Lead, Nahom Tesfatsion (`tesfatsionnh`).
 * *Developer* (`customfield_23650`): `[{"name": "tesfatsionnh"}]`.
 * *Labels*: `release`, `deployment`
 * *Fix Version*: leave empty.
@@ -157,7 +157,7 @@ Two tasks per release, identical except the environment word (**Stage** / **Prod
 * *Summary*: `Deploy <YYYY> Q<N> software release candidate to <Stage | Production>`. Hot fix release: `Deploy <YYYY> Q<N> hot fix release candidate to <Stage | Production>`.
 * *Type*: Task
 * *Epic Link*: the current fiscal year's standing release epic, set with a follow-up `PUT /rest/api/2/issue/<KEY>` on `customfield_12350`.
-* *Assignee*: DevOps Lead, Charles Ngu (`charles.ngu@nih.gov`).
+* *Assignee*: DevOps Lead, Charles Ngu (`nguca`).
 * *Developer* (`customfield_23650`): `[{"name": "nguca"}]`. The field rejects a bare username string.
 * *Labels*: `release`, `deployment`, `devops`
 * *Fix Version*: leave empty. Fix Versions belong to the work being shipped, not to the tasks that ship it.
@@ -214,6 +214,7 @@ At the start of each fiscal year, create the new standing release epic before th
 
 ## Changelog
 
+- **v8.6 (2026-12-18)**: Assignees are given as Jira usernames, not email addresses, which this Jira instance does not accept as usernames; matching ICDC.
 - **v8.5 (2026-12-18)**: House style no longer cites the retired mcp-atlassian connector; Jira is written through the REST API v2 from Claude in Chrome, which also does not convert Markdown. No change to the templates themselves.
 - **v8.4 (2026-11-30)**: Fix Version names gain `Software Release` (`CTDC <YYYY> Q<N> Software Release`) and hot fix releases are named `CTDC <YYYY> Q<N> Hot Fix` (was `Hotfix`), matching ICDC; a hot fix always increments the patch number.
 - **v8.3 (2026-11-24)**: One release-level Fix Version per release (`CTDC <YYYY> Q<N>`, `CTDC <YYYY> Q<N> Hotfix`) replaces per-microservice Fix Versions: ownership table, epic Release Scope, Deployment Package Workflow and Definition of Done, and a new first creation step (create the Fix Version, no dates). Microservice versions are recorded from the package's `versions.yaml`. Matches ICDC v1.7.

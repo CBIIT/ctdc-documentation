@@ -47,7 +47,7 @@ Application pages updating when new data is loaded is the application working as
 | **Design Task** | [`design-task-template.md`](./design-task-template.md) | ✅ v5 (2026-11-13) | CTDC-2044, CTDC-2045 |
 | **DevOps Task** | [`devops-task-template.md`](./devops-task-template.md) | ✅ v1 (2026-10-07) | CTDC-2261 (RDS MySQL engine upgrade) |
 | **General Task** | [`general-task-template.md`](./general-task-template.md) | ✅ v1 (2026-10-13) | none yet |
-| **Release Ticket Templates** | [`release-ticket-templates.md`](./release-ticket-templates.md) | ✅ v8.5 (2026-12-18) | CTDC-2295 (FY27 epic), CTDC-2130 (FDQA epic), CTDC-2128 (Stage), CTDC-2129 (Prod), CTDC-2254 (Prod) |
+| **Release Ticket Templates** | [`release-ticket-templates.md`](./release-ticket-templates.md) | ✅ v8.6 (2026-12-18) | CTDC-2295 (FY27 epic), CTDC-2130 (FDQA epic), CTDC-2128 (Stage), CTDC-2129 (Prod), CTDC-2254 (Prod) |
 | **Bug** | [`bug-template.md`](./bug-template.md) | ✅ v1 (2026-11-03) | none yet (shared canonical: ICDC-4312) |
 | **Invicti Scan Remediation Epic** | [`invicti-scan-epic-template.md`](./invicti-scan-epic-template.md) | ✅ v1.3 (2026-11-30) | Lockstep with ICDC |
 | **Invicti Finding Task** | [`invicti-finding-task-template.md`](./invicti-finding-task-template.md) | ✅ v1.3 (2026-11-30) | Lockstep with ICDC |

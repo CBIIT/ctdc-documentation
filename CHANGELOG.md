@@ -7,6 +7,7 @@ History of this repository's templates, workflows, and structure. Current rules 
 - Added `workflows/invicti-monthly-scan-sop.md`: the CTDC copy of ICDC's monthly Invicti SOP (v1.4), with CTDC hosts, roles, Slack channel, the November 2026 cycle (CTDC-2369) as the worked example, and the confirmed `duedate` workaround. The two Invicti templates now point to it instead of ICDC's copy.
 - Added `architecture/domain-context.md`: what CTDC is, its repositories and tiers, and the three data pathways. `claude/SKILL.md` Section 2 is now a summary that points to it, matching ICDC.
 - Added `ONBOARDING.md`: a first-week guide for new team members (what to read by role, access to request, who does what, Slack channels, cadence, house rules), and `GLOSSARY.md`: plain meanings for CTDC and CRDC terms. Both linked from the README; ICDC has matching pages.
+- `claude/SKILL.md` Section 8: Yiwen He added to the team roster as Data Concierge (`heyiwen`). `release-ticket-templates.md` v8.6: assignees given as Jira usernames, not email addresses.
 
 ## 2026-12-18: Release template house style
 
