@@ -18,8 +18,8 @@ Then, depending on your role:
 |---|---|
 | Engineer (frontend, backend) | [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md), then the `CBIIT/crdc-ctdc-starter-kit` README |
 | QA | [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md) (tiers, sign-off, Final Design QA) and [`jira-templates/bug-template.md`](./jira-templates/bug-template.md) |
-| DevOps | [`jira-templates/devops-task-template.md`](./jira-templates/devops-task-template.md), [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md), and [`workflows/invicti-monthly-scan-sop.md`](./workflows/invicti-monthly-scan-sop.md) |
-| Data Concierge or data engineer | [`workflows/data-submission-workflow.md`](./workflows/data-submission-workflow.md), then [`data-model-ecosystem/tutorial.md`](./data-model-ecosystem/tutorial.md) and the data management templates in [`jira-templates/`](./jira-templates/) |
+| DevOps | [`architecture/data-pipeline.md`](./architecture/data-pipeline.md), [`jira-templates/devops-task-template.md`](./jira-templates/devops-task-template.md), [`workflows/software-release-playbook.md`](./workflows/software-release-playbook.md), and [`workflows/invicti-monthly-scan-sop.md`](./workflows/invicti-monthly-scan-sop.md) |
+| Data Concierge or data engineer | [`workflows/data-submission-workflow.md`](./workflows/data-submission-workflow.md), [`architecture/data-pipeline.md`](./architecture/data-pipeline.md), then [`data-model-ecosystem/tutorial.md`](./data-model-ecosystem/tutorial.md) and the data management templates in [`jira-templates/`](./jira-templates/) |
 | Designer | [`jira-templates/design-task-template.md`](./jira-templates/design-task-template.md) and [`jira-templates/user-story-template.md`](./jira-templates/user-story-template.md) |
 | TPM | [`jira-templates/README.md`](./jira-templates/README.md), [`workflows/README.md`](./workflows/README.md), and [`jira-templates/USING-WITH-CLAUDE.md`](./jira-templates/USING-WITH-CLAUDE.md) |
 
