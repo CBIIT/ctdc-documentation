@@ -8,6 +8,8 @@ History of this repository's templates, workflows, and structure. Current rules 
 - Added `architecture/domain-context.md`: what CTDC is, its repositories and tiers, and the three data pathways. `claude/SKILL.md` Section 2 is now a summary that points to it, matching ICDC.
 - Added `ONBOARDING.md`: a first-week guide for new team members (what to read by role, access to request, who does what, Slack channels, cadence, house rules), and `GLOSSARY.md`: plain meanings for CTDC and CRDC terms. Both linked from the README; ICDC has matching pages.
 - `claude/SKILL.md` Section 8: Yiwen He added to the team roster as Data Concierge (`heyiwen`). `release-ticket-templates.md` v8.6: assignees given as Jira usernames, not email addresses.
+- `architecture/file-download-and-auth-stack.md` v2.0: rewritten for NIH RAS (IAL2 login, Passport authorization enforced by DCF, NIH CADR audit logging, current session settings), from source review of the deployed auth, file, and frontend services. The domain context page and glossary match it.
+- Team roles: Nahom Tesfatsion is Tech Lead; Yizhen Chen is a part-time Tech Lead Consultant (`claude/SKILL.md` Section 8, the release playbook, and the Invicti SOP).
 
 ## 2026-12-18: Release template house style
 

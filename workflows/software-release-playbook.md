@@ -160,7 +160,7 @@ Two swimlane lenses: **Execution** (dashboard) = Engineering · QA · Management
 
 | Execution swimlane | Role | Current holder(s) | Owns |
 |---|---|---|---|
-| **Engineering** | Technical Lead + engineers | Yizhen Chen (lead), Nahom Tesfatsion (FE), Adam Davenport (BE/Jenkins), Eric Miller (BE) | RC build, code review, blocker fixes, tags, final merges |
+| **Engineering** | Technical Lead + engineers | Nahom Tesfatsion (tech lead, FE), Yizhen Chen (tech lead consultant, part time), Adam Davenport (BE/Jenkins), Eric Miller (BE) | RC build, code review, blocker fixes, tags, final merges |
 | **QA** | QA Lead | Valentina Epishina | Katalon + manual smoke/regression at each tier; promotion sign-off |
 | **Management** | TPM + co-TPM | Gina Kuffel (TPM), Stephanie Singleton (co-TPM) | Authorization gate, bug triage, release notes, all announcements |
 | **DevOps** | DevOps Lead | Charles Ngu | CloudOne/ServiceNow scheduling, stage/prod deploys, infra + monitoring |

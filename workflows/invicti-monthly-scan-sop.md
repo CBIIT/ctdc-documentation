@@ -56,7 +56,7 @@ Worked example (November 2026, Stage report delivered 2026-11-30): Critical due 
 ## 3. Roles
 
 * *TPMs (Gina Kuffel, Stephanie Singleton)*: own intake, reconciliation, ticket creation, NCI Security communications, and the verification task. The verification task is assigned to the TPM running the cycle.
-* *ESI tech lead (Yizhen Chen)*: triages root cause and assigns finding tasks to the engineer who owns the affected layer. Epics and tasks are created Unassigned; the tech lead assigns them during triage.
+* *ESI tech lead (Nahom Tesfatsion)*: triages root cause and assigns finding tasks to the engineer who owns the affected layer. Epics and tasks are created Unassigned; the tech lead assigns them during triage.
 * *Engineers*: fix in Dev, open one PR per ticket, promote through QA, Stage, and Prod via the standard CTDC release pipeline and ServiceNow change requests ([`software-release-playbook.md`](./software-release-playbook.md)).
 * *QA (Valentina Epishina)*: verifies the fix on each tier and closes the finding task.
 * *NCI Security / ISSO*: delivers the report, adjudicates false-positive and accepted-risk requests, marks dispositions in Invicti.

@@ -2,93 +2,74 @@
 
 **Document Type:** Leadership Overview
 **Prepared by:** Gina Kuffel, Senior TPM, BACS/FNL
-**Date:** April 6, 2026
-**Version:** v1.6
+**Date:** December 18, 2026
+**Version:** v2.0
 **Project:** Clinical and Translational Data Commons (CTDC)
 **Ecosystem:** Cancer Research Data Commons (CRDC) | NCI/CBIIT
 
-> **Revision Note (v1.6):** Corrected graph-database references; the download-event audit trail is written to **Memgraph**, not Neo4j. CTDC's Neo4j → Memgraph migration is complete; the file service code retains the legacy `neo4j` filename and the `neo4j-driver` Bolt client (Memgraph is Bolt-compatible), but the database is Memgraph. This aligns the document with the repository-wide convention (SKILL.md Section 15d). Updated Sections 8a and 9.
-
-> **Revision Note (v1.5):** Corrected Login.gov framing throughout; Login.gov is not a separate login entry point or parallel IDP. Source code review of `crdc-ctdc-authn` confirms there is one login pathway (NIH/eRA Commons). After authentication, the backend classifies a user's session as `nih` or `login.gov` by inspecting the email domain returned from NIH. Login.gov is a federated identity option within NIH's login infrastructure; CTDC never communicates with Login.gov directly. Updated Sections 3, 8a, 9, 11, and document history.
-
-> **Revision Note (v1.4):** Corrected terminology throughout; Fence and IndexD are NCI CRDC infrastructure services (part of the same Cancer Research Data Commons platform as CTDC), not external NIH services. All references updated accordingly.
-
-> **Revision Note (v1.3):** This update resolves the two remaining open items from v1.2: (1) audit logging status fully characterized from source code; `storeDownloadEvent` is implemented but deliberately disabled at the call site; (2) session timeout default confirmed as 30 minutes from source, with a note that the production value may be overridden by deployment configuration.
-
-> **Revision Note (v1.2):** Resolved Google IDP status (not active in any environment) and completed backend ACL review; `crdc-ctdc-backend` delegates authentication to `crdc-ctdc-authn` via `AuthenticationInterceptor`. Added Section 6 (Architecture Boundary).
-
-> **Revision Note (v1.1):** Revised based on source code review of `crdc-ctdc-authn`, `crdc-ctdc-files`, and `crdc-ctdc-backend`. Corrected file size restriction and CRDC service involvement details carried over from ICDC documentation.
+> **Revision Note (v2.0):** Rewritten for the NIH Researcher Auth Service (RAS). CTDC's 2026 RAS release, deployed to Production on November 6, 2026, replaced the eRA Commons login brokered by CRDC Fence with RAS login at Identity Assurance Level 2 (IAL2), and moved controlled-access file authorization to the user's RAS Passport, checked by the CRDC Data Commons Framework (DCF). Based on source review of the deployed versions (`crdc-ctdc-authn` 1.2.1.2, `crdc-ctdc-files` 1.2.1.2, `crdc-ctdc-ui` 1.7.0.1) and the `ctdc-deployment` service configuration. Sections 3 to 11 are revised; earlier revision notes are summarized in Section 12.
 
 ---
 
 ## 1. Purpose
 
-This document provides a concise, non-technical overview of how the Clinical and Translational Data Commons (CTDC) enables authorized users to download research files directly from the application. It describes the flow from the moment a user requests a file through to receipt of that file, and explains where CTDC connects to NCI's CRDC identity and authorization infrastructure: specifically the CRDC Fence and CRDC IndexD services.
+This document provides a concise, non-technical overview of how the Clinical and Translational Data Commons (CTDC) lets authorized researchers download research files directly from the application. It describes the flow from the moment a user signs in, through a file request, to receipt of the file, and explains where CTDC connects to NIH's identity service (RAS) and to CRDC's data access service (DCF).
 
-This document is intended for leadership and program stakeholders. A companion technical architecture document covering the full engineering implementation is maintained separately in the CTDC engineering knowledge base.
+This document is intended for leadership and program stakeholders. Engineering detail lives in the `crdc-ctdc-authn` repository (`docs/RAS.md`) and in the CTDC engineering knowledge base.
 
-> **Terminology note:** Fence and IndexD are NCI CRDC infrastructure services; they are part of the same Cancer Research Data Commons platform that CTDC belongs to, maintained by NCI/CBIIT. They are not external third-party services.
+> **Terminology note:** RAS (Researcher Auth Service) is NIH's single sign-on service for controlled-access data. A RAS **Passport** is a signed record, issued at login, of the user's verified identity and their data access approvals; each approval in it is a **Visa** (for example, an approved dbGaP study). DCF (Data Commons Framework) is the CRDC service that checks a Passport against a file and issues the download link.
 
 ---
 
 ## 2. Background
 
-CTDC stores scientific research files spanning multiple data types: including genomic sequencing files (BAM, FASTQ), radiology images (DICOM), variant call files (VCF), and document-type files (PDFs, study protocols, data supplements). All files registered in CTDC are accessible through the file download workflow.
+CTDC stores scientific research files spanning multiple data types: genomic sequencing files (BAM, FASTQ), radiology images (DICOM), variant call files (VCF), and document-type files (PDFs, study protocols, data supplements). All files registered in CTDC are delivered through the same download workflow, with no file size restriction.
 
 | File Category | Examples | Access Method |
 |---|---|---|
-| **Genomic Data Files** | BAM, FASTQ | Direct download via the CTDC file service using a CRDC-issued signed URL |
-| **Radiology Images** | DICOM | Direct download via the CTDC file service using a CRDC-issued signed URL |
-| **Variant Files** | VCF | Direct download via the CTDC file service using a CRDC-issued signed URL |
-| **Document Files** | PDF, study protocols, data supplements | Direct download via the CTDC file service using a CRDC-issued signed URL |
-
-> ⚠️ **Correction from v1.0:** The previous version of this document stated that direct download was limited to files under 12 MB and that large scientific files required a separate "My Files" manifest workflow. This was carried over from ICDC documentation and does not reflect CTDC's implementation. CTDC's file service applies no file size restriction: all registered file types are handled through the same download pathway.
+| **Genomic Data Files** | BAM, FASTQ | Direct download using a time-limited signed URL issued by DCF |
+| **Radiology Images** | DICOM | Direct download using a time-limited signed URL issued by DCF |
+| **Variant Files** | VCF | Direct download using a time-limited signed URL issued by DCF |
+| **Document Files** | PDF, study protocols, data supplements | Direct download using a time-limited signed URL issued by DCF |
 
 ---
 
-## 3. Identity and Authentication: NIH Login via eRA Commons
+## 3. Identity and Authentication: NIH RAS at IAL2
 
-CTDC uses NCI CRDC's centralized OAuth2 login infrastructure for user authentication. There is **one login entry point**: NIH eRA Commons, brokered by **CRDC Fence**. After authentication, the backend classifies the user's session as either `nih` or `login.gov` based on the email domain returned by NIH: but this classification happens invisibly, after the fact. The user always authenticates through the same NIH login page.
+NIH requires a verified, real-world identity (IAL2, "moderate assurance") for access to controlled-access data repositories. An eRA Commons account alone is IAL1 (self-asserted) and is no longer enough. CTDC therefore signs users in through **NIH RAS**, which accepts only IAL2 identity providers:
 
-> **What this means in practice:** Login.gov is a federated identity option within NIH's login infrastructure; it is not a separate login button, a parallel authentication pathway, or a service that CTDC communicates with directly. NIH may route certain users through Login.gov on its end; CTDC is unaware of this routing and only sees the resulting email address.
+* **Login.gov** (identity verified)
+* **ID.me**
+* **NIH PIV / Smart Card**
+* **InCommon** institutions certified at REFEDS IAP High
+
+A researcher links their IAL2 identity to their eRA Commons account once, in the RAS profile settings. RAS then knows both who they are and which dbGaP studies they are approved for.
 
 ### What Happens at Login
 
-When a user clicks "Login" in CTDC, the application redirects them to NIH's login page (brokered by CRDC Fence). After the user authenticates, CRDC Fence issues an access token. CTDC uses this token to:
+1. The user clicks **Login** in CTDC and is redirected to RAS.
+2. The user chooses an IAL2 identity provider, signs in, and completes multi-factor authentication.
+3. RAS returns the user to CTDC with a one-time authorization code.
+4. The CTDC authentication service exchanges the code for RAS tokens, then retrieves the user's profile and **Passport** from RAS.
+5. The authentication service asks RAS to validate the Passport. **If the Passport is not valid, login fails.**
+6. The authentication service stores the session (profile, tokens, and Passport) in a secure MySQL database and sets a session cookie in the user's browser.
 
-1. Retrieve the user's profile information (name, email)
-2. Classify the user's identity provider based on their email domain: `@nih.gov` → classified as `nih`; `@login.gov` → classified as `login.gov`. This classification is stored in the user's session and used in audit records: it does not change the login flow.
-3. Store the user's session (including their access token and data access permissions) in a secure MySQL database
+> **What changed from v1.6:** CRDC Fence no longer brokers CTDC login, and Login.gov is now an identity provider the user chooses at RAS rather than something routed invisibly inside NIH login. The old login code paths (NIH, Google, DCF) remain in the authentication service, but the CTDC application uses RAS only.
 
-The session timeout defaults to **30 minutes** of inactivity. After that, the user is required to log in again. See Section 8 for details on session timeout configuration.
-
-> ⚠️ **Known constraint:** Users whose NIH-linked account does not carry an `@nih.gov` or `@login.gov` email address will be unable to log in. The authentication service throws an error for any email that does not match either domain. This is a known limitation of the current identity integration.
-
-> ✅ **Confirmed (v1.2):** Google is **not** an active identity provider in CTDC. Although the authentication service codebase contains references to a Google IDP, this has been confirmed as not enabled in any CTDC environment: development, QA, staging, or production.
+> ⚠️ **Known issue:** Some users who choose Login.gov are returned to the RAS identity provider page and must choose Login.gov a second time before reaching CTDC. This is tracked as an open defect.
 
 ---
 
-## 4. How CRDC Services Are Involved: More Than Just Login
+## 4. How RAS and DCF Are Involved in Every Download
 
-> ⚠️ **Correction from v1.0:** The previous version stated that CRDC Fence was only involved at login time and played no role in individual file download requests. This was incorrect. CRDC infrastructure is actively involved in **every file download**, as described below.
+Two NIH and CRDC services take part in every controlled-access download, not just at login:
 
-NCI's Cancer Research Data Commons (CRDC) provides centralized infrastructure for managing access to controlled research data across data commons applications. CTDC uses two CRDC services:
+* **NIH RAS** validates the user's Passport each time it is used.
+* **CRDC DCF** decides whether the Passport's Visas authorize the requested file, and if so issues a **signed URL**: a secure, time-limited link directly to the file in cloud storage.
 
-- **CRDC Fence**: handles OAuth2 login and issues access tokens
-- **CRDC IndexD**: a file registry service that maps a file's unique identifier (GUID) to its actual location in cloud storage, and issues time-limited signed URLs
+Think of the Passport as a library card that lists which collections you may borrow from, and DCF as the librarian who checks the card against the book you asked for before handing you a temporary key.
 
-Think of CRDC IndexD as a library catalog: it knows where every file lives, and when a user is authorized to access one, it hands them a temporary key to retrieve it directly.
-
-### CRDC's Role in Every File Download
-
-When a user clicks the download icon on a file in CTDC, the file delivery service:
-
-1. Retrieves the user's CRDC access token from their stored session in MySQL
-2. Uses that token to call the CRDC IndexD endpoint with the file's GUID
-3. CRDC IndexD validates the token and returns a **signed URL**: a secure, time-limited link directly to the file in cloud storage
-4. CTDC passes that signed URL back to the user's browser, which initiates the download directly from cloud storage
-
-This means that if CRDC services are unavailable, file downloads will fail: even for users who are already logged in.
+This means that if RAS or DCF is unavailable, controlled-access downloads fail, even for users who are already signed in.
 
 ---
 
@@ -96,112 +77,85 @@ This means that if CRDC services are unavailable, file downloads will fail: even
 
 | Step | What Happens |
 |---|---|
-| **1** | The user clicks the download icon next to a file in CTDC. The browser sends a request to the CTDC file delivery service, including the user's session cookie. |
-| **2** | The file delivery service extracts the session ID from the cookie and queries the MySQL session database to retrieve the user's stored CRDC access token. If no valid session or token is found, the request is rejected. |
-| **3** | The service checks the user's Access Control List (ACL) against the file's ACL. If the file is tagged as "open," any authenticated user may proceed. If the file requires specific data access approval, the user's permission list is checked: only an "Approved" status grants access. |
-| **4** | With access confirmed, the file service calls the CRDC IndexD endpoint, passing the file's GUID and the user's Bearer token. CRDC IndexD validates the token and returns a signed URL to the file in AWS cloud storage. |
-| **5** | The signed URL is returned to the user's browser. The file transfers directly from AWS cloud storage to the user's machine. The CTDC application server is not involved in the actual file transfer. |
-| **6** | A download event record (capturing user identity, IDP classification, file name, format, and size) is intended to be written to the audit log at this point. **This step is currently disabled in the deployed code.** See Section 8 for details. |
+| **1** | The user clicks the download icon next to a file. The browser asks the CTDC file service for the file, naming the study (its dbGaP accession) and the file's GUID, and sends the session cookie. |
+| **2** | The file service looks up the user's session in MySQL and retrieves the stored RAS Passport. If there is no valid session or Passport, the request is refused. |
+| **3** | The file service asks RAS to validate the Passport. If RAS says it is not valid, the request is refused. |
+| **4** | The file service sends the Passport to DCF's data access endpoint for that file. DCF verifies the Passport's signatures and checks its Visas (the user's dbGaP approvals) against the file. |
+| **5** | If the user is authorized, DCF returns a signed URL. The file service passes it to the browser, and the file transfers directly from cloud storage to the user's machine. The CTDC application server does not stream the file. |
+| **6** | The file service writes an audit log entry for the attempt, whether it succeeded or failed (see Section 8a). |
+
+> **What changed from v1.6:** CTDC no longer compares access lists itself. The authorization decision moved to DCF, which reads the approvals carried in the user's RAS Passport.
 
 ---
 
 ## 6. Architecture Boundary: What Each Service Is Responsible For
 
-> ✅ **Added in v1.2: Based on source code review of `bento-backend-core`.**
+A common question for this architecture is: *which service actually decides who can download what?* The answer spans three CTDC services and two NIH and CRDC services.
 
-A common question for this architecture is: *which service actually enforces who can see what data?* The answer involves a clear division of responsibility across three services. Understanding this boundary is important for security reviews, compliance assessments, and incident response.
-
-### The Three Services and Their Roles
-
-| Service | Repository | Role in Access Control |
+| Service | Owner | Role in Access Control |
 |---|---|---|
-| **Authentication Service** | `crdc-ctdc-authn` | The authority on user identity and permissions. Manages OAuth2 login via CRDC Fence, stores user sessions and ACLs in MySQL, and answers "is this user authenticated?" queries from other services. |
-| **File Delivery Service** | `crdc-ctdc-files` | Enforces per-file access control. Checks the user's ACL against the file's access tier (open vs. controlled) before requesting a signed URL from CRDC IndexD. |
-| **Backend (GraphQL API)** | `crdc-ctdc-backend` | Provides data query access to the application's private GraphQL endpoint. Does **not** perform its own ACL resolution: delegates authentication entirely to the authentication service. |
+| **Authentication Service** (`crdc-ctdc-authn`) | CTDC | Runs the RAS login, validates the Passport at login, and stores sessions in MySQL. Answers "is this user signed in?" for the other CTDC services, re-checking the Passport with RAS each time. |
+| **File Delivery Service** (`crdc-ctdc-files`) | CTDC | Retrieves and re-validates the user's Passport, sends it to DCF for each file, and returns the signed URL. Writes the download audit log. |
+| **Backend (GraphQL API)** (`crdc-ctdc-backend`) | CTDC | Serves data queries on the private API. Does not make access decisions: it forwards the session cookie to the authentication service and refuses the request unless the user is signed in. |
+| **NIH RAS** | NIH | Verifies identity at IAL2, issues the Passport and Visas, and validates them on request. |
+| **CRDC DCF** | NCI CRDC | Checks the Passport's Visas against the requested file and issues the signed URL. |
 
-### How the Backend Handles Authentication
-
-The backend's access control is implemented in a component called `AuthenticationInterceptor` (part of the shared Bento platform core, `bento-backend-core`). This interceptor runs before every request to the private GraphQL API endpoint (`/v1/graphql/`).
-
-Here is what it does: in plain English:
-
-1. It checks whether authentication is enabled in the application configuration
-2. It takes the browser cookies from the incoming request and forwards them to the authentication service's `/authenticated` endpoint
-3. If the authentication service responds with HTTP 200 and confirms `status: true`, the request is allowed through to the GraphQL API
-4. If the authentication service responds with anything else (wrong credentials, expired session, service unavailable) the backend returns a 401 Unauthorized error and stops the request
-
-**What this means:** The backend acts as a gatekeeper, but it asks the authentication service to make the actual decision. The backend itself holds no user permission data and performs no ACL comparison. All of that logic lives in `crdc-ctdc-authn`.
-
-This is a deliberate architectural pattern in the Bento framework: centralize identity and session management in the auth service, and have other services defer to it rather than each maintaining their own access logic.
+**What this means:** CTDC holds no list of who is approved for which study. Approvals live in dbGaP, travel in the RAS Passport, and are enforced by DCF. This keeps CTDC aligned with NIH's controlled-access requirements and means an approval granted or revoked in dbGaP takes effect without any change in CTDC.
 
 ---
 
 ## 7. Access Control Summary
 
-CTDC enforces two levels of access control on file downloads:
-
-| Access Level | Description |
+| Situation | Outcome |
 |---|---|
-| **Open Access Files** | Files tagged as "open" in the system ACL. Any user who has logged in and has a valid session may download these files: no specific data access approval is required. |
-| **Controlled Access Files** | Files associated with specific research arms or datasets that require formal data access approval. The system checks the user's ACL at the time of download. Only an "Approved" status grants access: pending or expired requests do not. |
-
-Access permissions are stored in the user's session at login time and retrieved from MySQL on each download request.
+| **Not signed in** | The user can browse public metadata but cannot download files. |
+| **Signed in, approved for the study** | The Passport carries a Visa for the study's dbGaP accession; DCF issues a signed URL and the file downloads. |
+| **Signed in, not approved for the study** | DCF refuses the request and the user sees a message that they are not authorized for the file. |
+| **Passport no longer valid** (expired or revoked) | Validation fails at RAS, the download is refused, and the user signs in again to get a fresh Passport. |
 
 ---
 
 ## 8. Audit, Compliance, and Session Configuration
 
-### 8a. Audit Logging: Status and Details
+### 8a. Audit Logging
 
-> ⚠️ **Action required (v1.3 update):** Source code review of `crdc-ctdc-files` has fully characterized the audit logging situation. The `storeDownloadEvent` function is **fully implemented** (the infrastructure exists and is wired) but it has been **deliberately disabled at the call site**. Both the `require` import and the function call in `routes/files.js` are commented out. This is not an incomplete feature; it is a functioning capability that has been switched off. A deliberate engineering decision is needed to re-enable it.
+> ✅ **Improved in the RAS release.** Both the authentication service and the file service now write **NIH CADR-format** audit log entries, the structured record NIH requires of controlled-access data repositories. The file service writes one for every download attempt by a RAS user, successful or not.
 
-**What the audit system does when active:**
-
-The `storeDownloadEvent` function (in `neo4j/neo4j-operations.js`) captures the following fields for each download event and writes them to the **Memgraph graph database** via the shared `bento-event-logging` module. (The code retains the legacy `neo4j` filename and the `neo4j-driver` Bolt client from before the Neo4j → Memgraph migration; Memgraph is Bolt-compatible, so the database it connects to is Memgraph.)
-
-The fields captured are:
+Each download audit entry records:
 
 | Field | Detail |
 |---|---|
-| **User ID** | Internal user identifier from the session |
-| **Email Address** | User's email address from the session |
-| **Identity Provider** | The session's IDP classification: `nih` or `login.gov`, determined at login time by email domain inspection. Both values flow through the NIH/eRA Commons authentication pathway; this field reflects the email domain, not a separate login system. |
-| **File ID** | The file's GUID (globally unique identifier, as registered in CRDC IndexD) |
-| **File Name** | Human-readable file name |
-| **File Format** | File type (e.g., BAM, FASTQ, VCF, PDF) |
-| **File Size** | Size of the downloaded file |
+| **User** | RAS user ID, name, email, organization, and eRA Commons ID |
+| **Identity provider** | The IAL2 provider the user signed in with |
+| **Transaction** | The RAS transaction ID, session ID, time, source IP address, and browser |
+| **Data accessed** | The file GUID, the study's dbGaP accession, and the repository (`dcf`) |
+| **Outcome** | The response status and the request duration |
 
-Note that audit records are written to **Memgraph** (the graph database), not MySQL. These are separate data stores: MySQL holds user sessions and ACLs; Memgraph holds the download event audit trail. Both must be operational for the full system to function as designed.
+These entries go to the services' application logs.
 
-The function also handles the case where a user is not logged in: it records the download as attributed to an anonymous user rather than failing silently.
-
-**Recommended action:** Engineering should confirm whether the audit logging call was intentionally disabled and, if so, document the reason. If it was disabled during a migration or refactoring and not re-enabled, it should be restored before any compliance review.
-
----
+> ⚠️ **Still disabled:** the older download-event record written to the **Memgraph** graph database (`storeDownloadEvent` in the file service) remains commented out at its call site. The CADR log entries above now provide the download audit trail; engineering should confirm whether the Memgraph record is still wanted or can be removed.
 
 ### 8b. Session Timeout Configuration
 
-> ✅ **Confirmed from source (v1.3):** The session timeout default is **30 minutes**, set in `config.js` of `crdc-ctdc-authn`.
+| Setting | Value | Where it is set |
+|---|---|---|
+| Authentication service session | **30 minutes** of inactivity (code default) | `config.js` in `crdc-ctdc-authn`; not overridden in the deployment configuration |
+| File and interoperation services' session setting | **20 minutes** (`SESSION_TIMEOUT=1200` seconds) | `ctdc-deployment` service configuration, the same for every tier |
+| RAS access token | 30 minutes, per the RAS documentation | Issued by RAS |
 
-The timeout is configured as follows:
-- **Default (code):** 30 minutes; hardcoded as the fallback value
-- **Override:** The `SESSION_TIMEOUT` environment variable can be set at deployment time to specify a different value in seconds; if set, it takes precedence over the 30-minute default
-
-**What this means in practice:** The 30-minute default applies unless the deployment configuration for a given environment (dev, QA, stage, prod) explicitly sets `SESSION_TIMEOUT`. The actual production timeout requires confirmation from the deployment configuration: it may differ from the code default.
-
-**Recommended action:** Confirm with the engineering team whether `SESSION_TIMEOUT` is set in the production environment and what value is in use. This is relevant for both user experience (how often researchers are prompted to re-authenticate) and security policy alignment.
+**What this means in practice:** a user who is inactive for about 20 to 30 minutes is asked to sign in again. The authentication and file services read the same MySQL session store with different timeout settings, so engineering should confirm which value governs a user's session in practice and align the two.
 
 ---
 
 ## 9. Key Notes for Leadership
 
-- **CRDC infrastructure is involved in every file download, not just login.** The CTDC file service retrieves the user's stored CRDC token and calls CRDC IndexD on every download request to obtain a signed URL. CRDC service availability is a dependency for file download functionality.
-- **Files are delivered directly from AWS cloud storage to the user's browser.** The CTDC application server brokers the signed URL but does not stream file bytes.
-- **There is no file size restriction on direct downloads in CTDC.** All registered file types (including large genomic and radiology files) are served through the same download pathway.
-- **There is one login entry point: NIH eRA Commons, brokered by CRDC Fence.** Login.gov is not a separate login option in the CTDC application; it is a federated identity mechanism within NIH's login infrastructure. After a user authenticates through NIH, the backend classifies the session as `nih` or `login.gov` based on email domain. Users without a valid `@nih.gov` or `@login.gov` email domain in their NIH profile cannot log in under the current configuration. Google is not an active identity provider in any environment.
-- **The backend does not perform its own ACL checks.** It delegates authentication decisions to the authentication service (`crdc-ctdc-authn`) via a cookie-forwarding pattern. All session and permission data lives in the auth service.
-- **Audit logging infrastructure exists but is currently disabled.** The `storeDownloadEvent` function is fully implemented and writes to Memgraph. It has been commented out at the call site and requires a deliberate engineering action to re-enable. This is a compliance gap.
-- **Session timeout defaults to 30 minutes.** This can be overridden per environment via deployment configuration. The production value should be confirmed.
+- **Login is through NIH RAS at IAL2.** Users choose Login.gov, ID.me, NIH PIV, or an InCommon institution, complete multi-factor authentication, and must have linked that identity to their eRA Commons account. CRDC Fence and the eRA Commons-only login are no longer used.
+- **Authorization lives in the RAS Passport and is enforced by DCF.** CTDC stores no access list, so a dbGaP approval or revocation needs no change in CTDC.
+- **RAS and DCF are involved in every controlled-access download, not just login.** Their availability is a dependency for downloads.
+- **Files are delivered directly from cloud storage** through a time-limited signed URL. There is no file size restriction.
+- **Downloads are now audited in NIH CADR format.** The older Memgraph download record is still disabled and needs a keep-or-remove decision.
+- **Sessions last 20 to 30 minutes of inactivity.** The two timeout settings should be aligned.
+- **One login defect is open:** some Login.gov users must choose Login.gov twice.
 
 ---
 
@@ -209,24 +163,25 @@ The timeout is configured as follows:
 
 | # | Question | Why It Matters | Status |
 |---|---|---|---|
-| 1 | Is the `storeDownloadEvent` audit log call intentionally disabled, or was it disabled during a migration and not re-enabled? If intentional, what is the documented reason? | Compliance risk: download audit trail is not being written while disabled. Re-enabling requires a deliberate engineering decision. | ⚠️ Open: requires engineering decision |
-| 2 | ~~Is the Google IDP active in any CTDC environment (dev, QA, stage, prod)?~~ | ~~User identity classification and access scope~~ | ✅ Resolved: Google IDP is not active in any environment |
-| 3 | Is `SESSION_TIMEOUT` set in the production deployment configuration, and if so, what is the value? | Confirms actual production session lifetime for user experience and security policy alignment | ⚠️ Open: production deployment config review needed |
-| 4 | ~~Has the backend (`crdc-ctdc-backend`) ACL resolution logic been reviewed for completeness?~~ | ~~Needed to confirm full access control picture~~ | ✅ Resolved: Backend delegates auth to `crdc-ctdc-authn` via `AuthenticationInterceptor`; performs no independent ACL resolution. See Section 6. |
+| 1 | Should the Memgraph download-event record (`storeDownloadEvent`) be re-enabled or removed, now that CADR audit logs are written? | Avoids two audit trails, one of them silently off | ⚠️ Open: reframed in v2.0 (CADR logging now provides the audit trail) |
+| 2 | ~~Is the Google IDP active in any CTDC environment?~~ | ~~User identity classification~~ | ✅ Resolved in v1.2; moot since RAS |
+| 3 | Which session timeout governs a user's session: the authentication service's 30-minute default or the file and interoperation services' 20 minutes? | User experience and security policy alignment | ⚠️ Open: values confirmed from configuration in v2.0; alignment decision needed |
+| 4 | ~~Has the backend ACL resolution logic been reviewed?~~ | ~~Full access control picture~~ | ✅ Resolved in v1.2: the backend delegates to the authentication service |
+| 5 | Fix the Login.gov double-selection defect | First-time user experience for the most common identity provider | ⚠️ Open: tracked as a defect |
 
 ---
 
 ## 11. Relationship to ICDC
 
-CTDC and ICDC share the same underlying file delivery service (`bento-files`) and authentication service (`bento-auth`) as part of the shared Bento platform infrastructure. However, the two projects differ in important ways:
+CTDC and ICDC build on the same Bento platform services, but they differ in access control:
 
 | | CTDC | ICDC |
 |---|---|---|
-| **Login required** | Yes: NIH eRA Commons via CRDC Fence (Login.gov is a federated option within NIH, not a separate entry point) | No: all downloadable files are open access |
-| **File access control** | Open and controlled access tiers | Open access only |
-| **CRDC service involvement** | CRDC Fence (login) + CRDC IndexD (every download) | CRDC IndexD for file lookup (GUIDs) only; no Fence auth |
+| **Login required to download** | Yes: NIH RAS at IAL2 | No: all files are open access |
+| **File access control** | Controlled access through RAS Passport Visas (dbGaP) | Open access only |
+| **NIH and CRDC services involved** | RAS (login and Passport validation) and DCF (authorization and signed URLs) | CRDC IndexD for file lookup only; no login |
 | **File size restriction** | None | None |
-| **Active identity providers** | NIH eRA Commons (sole login entry point); session classified as `nih` or `login.gov` by email domain post-authentication | N/A |
+| **Identity providers** | Login.gov, ID.me, NIH PIV, InCommon (through RAS) | N/A |
 
 ---
 
@@ -235,15 +190,16 @@ CTDC and ICDC share the same underlying file delivery service (`bento-files`) an
 | Version | Date | Author | Summary of Changes |
 |---|---|---|---|
 | v1.0 | March 2026 | Gina Kuffel, FNL | Initial publication |
-| v1.1 | April 3, 2026 | Gina Kuffel, FNL | Revised based on source code review of `crdc-ctdc-authn`, `crdc-ctdc-files`, `crdc-ctdc-backend`; corrected file size restriction and CRDC service involvement details carried over from ICDC docs |
-| v1.2 | April 3, 2026 | Gina Kuffel, FNL | Resolved Open Items #2 and #4: confirmed Google IDP not active; completed backend ACL review; backend delegates to auth service via `AuthenticationInterceptor`. Added Section 6 (Architecture Boundary). |
-| v1.3 | April 3, 2026 | Gina Kuffel, FNL | Resolved Open Items #1 and #3: audit logging fully characterized; `storeDownloadEvent` is implemented but commented out at call site in `routes/files.js`; session timeout default confirmed as 30 minutes from `config.js`, production value pending deployment config review. Updated Sections 5, 8, 9, 10. |
-| v1.4 | April 6, 2026 | Gina Kuffel, FNL | Corrected terminology throughout: Fence and IndexD are NCI CRDC infrastructure services, not external NIH services. Updated all references in Sections 1–5, 8–9, 11, and document history. |
-| v1.5 | April 6, 2026 | Gina Kuffel, FNL | Corrected Login.gov framing: Login.gov is not a separate login entry point. Source code review of `crdc-ctdc-authn` (`idps/index.js`, `services/nih-auth.js`) confirms one login pathway (NIH/eRA Commons); LOGIN_GOV traffic routes through `nihClient.login()`. Session classification as `nih` or `login.gov` is based on post-authentication email domain inspection. Updated Sections 3, 8a, 9, 11. |
-| v1.6 | June 17, 2026 | Gina Kuffel, FNL | Corrected graph-database references: the download-event audit trail writes to Memgraph, not Neo4j. Neo4j → Memgraph migration is complete; the file service code retains the legacy `neo4j` naming via the Bolt-compatible driver. Aligned with SKILL.md Section 15d. Updated Sections 8a, 9. |
+| v1.1 | April 3, 2026 | Gina Kuffel, FNL | Revised from source review of `crdc-ctdc-authn`, `crdc-ctdc-files`, `crdc-ctdc-backend`; corrected file size restriction and CRDC service involvement carried over from ICDC docs |
+| v1.2 | April 3, 2026 | Gina Kuffel, FNL | Confirmed Google IDP not active; backend delegates authentication to the auth service via `AuthenticationInterceptor`. Added Architecture Boundary section. |
+| v1.3 | April 3, 2026 | Gina Kuffel, FNL | Audit logging characterized (`storeDownloadEvent` implemented but commented out); session timeout default confirmed as 30 minutes. |
+| v1.4 | April 6, 2026 | Gina Kuffel, FNL | Fence and IndexD described as NCI CRDC infrastructure services, not external NIH services. |
+| v1.5 | April 6, 2026 | Gina Kuffel, FNL | Login.gov described as a federated option within NIH login, not a separate entry point. |
+| v1.6 | June 17, 2026 | Gina Kuffel, FNL | Download-event audit trail corrected to Memgraph (Neo4j migration complete). |
+| v2.0 | December 18, 2026 | Gina Kuffel, FNL | Rewritten for NIH RAS: IAL2 login, Passport and Visa authorization enforced by DCF, NIH CADR audit logging, current session settings, and the open Login.gov defect. Fence-brokered eRA Commons login and CTDC-side access list checks removed. Open items 1 and 3 reframed; item 5 added. |
 
 ---
 
 *CTDC is a project of the National Cancer Institute's Cancer Research Data Commons (CRDC) | Managed by BACS/FNL under NCI/CBIIT*
-*Prepared by Gina Kuffel, Senior TPM, BACS/FNL: April 2026*
-*v1.6: Graph database corrected to Memgraph; two engineering actions remain outstanding*
+*Prepared by Gina Kuffel, Senior TPM, BACS/FNL: December 2026*
+*v2.0: NIH RAS login and Passport-based authorization; three engineering items remain open*
