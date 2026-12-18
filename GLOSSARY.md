@@ -28,7 +28,7 @@ Plain meanings for the terms and acronyms used across this repository, in standu
 | **Data Concierge** | The team member who guides a study submission from request to release |
 | **Data release** | New or updated study data reaching the site. Separate from a software release |
 | **dbGaP** | NIH's database of controlled-access studies. Each has a `phs` accession number, and researchers apply to it for access |
-| **DCF** | Data Commons Framework: the CRDC team and service that registers file records in IndexD and, at download time, checks a user's RAS Passport and issues the signed URL |
+| **DCF** | Data Commons Framework: the CRDC platform and team behind file access for the data commons. Runs Fence and IndexD, and registers CTDC's file records in IndexD |
 | **DHDM** | The Data Hub Jira board that tracks data model change reviews |
 | **DO code** | The permanent ID of a data operations template, such as DO-LOAD or DO-INDEX |
 | **GUID** | The unique ID every data file gets; IndexD uses it to find the file |
@@ -59,7 +59,7 @@ Plain meanings for the terms and acronyms used across this repository, in standu
 | Term | Plain meaning |
 |---|---|
 | **Controlled access** | Data that only researchers with an approved dbGaP application may download |
-| **Fence** | The CRDC login service CTDC used before RAS (until November 2026) |
+| **Fence** | The CRDC Passport broker in DCF: at download time it verifies a user's RAS Passport, checks the Visas against the file's study, and issues the signed URL. (Before RAS, it also brokered CTDC's eRA Commons login.) |
 | **IAL2** | Identity Assurance Level 2: the identity-proofing level RAS requires |
 | **IndexD** | The CRDC file registry: maps a GUID to where the file is stored |
 | **Passport / Visa** | The signed record RAS issues at login: the user's verified identity (Passport) and each data access approval in it, such as a dbGaP study (Visa) |

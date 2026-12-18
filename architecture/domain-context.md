@@ -27,7 +27,7 @@ The source of truth for which repositories are part of active CTDC is the `.gitm
 |---|---|---|
 | Frontend | `CBIIT/crdc-ctdc-ui` | React web application (Bento Framework) |
 | Backend | `CBIIT/crdc-ctdc-backend` | Spring Boot GraphQL API; reads Memgraph and OpenSearch through custom Java DataFetchers |
-| File service | `CBIIT/crdc-ctdc-files` | Turns a file request into a signed download URL: sends the user's RAS Passport to CRDC DCF, which authorizes the file |
+| File service | `CBIIT/crdc-ctdc-files` | Turns a file request into a signed download URL: sends the user's RAS Passport to CRDC Fence, which authorizes the file |
 | Auth service | `CBIIT/crdc-ctdc-authn` | NIH Researcher Auth Service (RAS) login at IAL2, Passport validation, and sessions |
 | Data loader | `CBIIT/crdc-ctdc-dataloader` | Loads study metadata; run by the Prefect data loading pipeline |
 | Interoperation | `CBIIT/crdc-ctdc-interoperation` | Cross-CRDC services, including the export of file manifests to the Cancer Genomics Cloud |
@@ -62,11 +62,11 @@ CTDC has three distinct data pathways. Mixing them up is the most common error i
 * The **Prefect data loading pipeline** runs `crdc-ctdc-dataloader` once per load: it loads the study through a local Neo4j into a single **Memgraph**, the canonical metadata store. Each tier's **OpenSearch**, which the frontend reads, is then populated by backup and restore. There is no Jenkins step for data loading.
 * The data management templates in [`../jira-templates/`](../jira-templates/) (Data Submission Epic, dbGaP Validation, IndexD Registration, Data Loading, Megazip) cover each step; [`../workflows/data-submission-workflow.md`](../workflows/data-submission-workflow.md) is the end-to-end process.
 
-### 2. Files out to a user: IndexD and Fence → signed URL
+### 2. Files out to a user: RAS Passport → Fence and IndexD → signed URL
 
 * Each data file is registered in **IndexD** (CRDC's file index) under its GUID, through the DCF team (the IndexD Registration Task). Until registration, the file appears in CTDC but does not download.
-* A user signs in through the NIH Researcher Auth Service (RAS) at IAL2, which replaced the Fence-brokered eRA Commons login in the 2026 RAS release (in Production since November 6, 2026). Login gives the user a RAS **Passport** carrying their dbGaP approvals.
-* When the user requests a file, the file service sends the Passport to the CRDC Data Commons Framework (DCF), which checks the approvals against the file and returns a time-limited signed URL. The user downloads directly from cloud storage.
+* A user signs in through the NIH Researcher Auth Service (RAS) at IAL2, which replaced the eRA Commons login in the 2026 RAS release (in Production since November 6, 2026). Login gives the user a RAS **Passport** carrying their dbGaP approvals (Visas).
+* When the user requests a file, the file service sends the Passport to **CRDC Fence**, the Passport broker in the Data Commons Framework (DCF). Fence verifies the Passport, looks up the file's study in **IndexD**, checks the Visas against it, and returns a time-limited signed URL. The user downloads directly from cloud storage.
 * Detail: [`file-download-and-auth-stack.md`](./file-download-and-auth-stack.md).
 
 ### 3. Files out to analysis: export to the Cancer Genomics Cloud
