@@ -1,9 +1,9 @@
-# Epic Summary: Bento Core — RAS-Enabled Object File Download
+# Epic Summary: Bento Core: RAS-Enabled Object File Download
 
 **Epic:** CTDC-1764  
 **Version:** v1.0  
 **Date Prepared:** April 2, 2026  
-**Status:** In Progress — Tasks On Hold Pending Architecture Decisions  
+**Status:** In Progress; Tasks On Hold Pending Architecture Decisions  
 **Epic Priority:** Major  
 
 **Prepared By**  
@@ -18,11 +18,11 @@ Cancer Research Data Commons (CRDC)
 
 ## 1. Executive Summary
 
-The Cancer Research Data Commons (CRDC) is building a capability that will allow researchers to download controlled-access data files directly to their own computers — securely, and without requiring them to manually navigate complex authentication systems. Today, accessing protected genomics and clinical data files requires manual credential steps that can be a barrier to research. This epic addresses that gap.
+The Cancer Research Data Commons (CRDC) is building a capability that will allow researchers to download controlled-access data files directly to their own computers: securely, and without requiring them to manually navigate complex authentication systems. Today, accessing protected genomics and clinical data files requires manual credential steps that can be a barrier to research. This epic addresses that gap.
 
-The solution is built around NIH's Researcher Auth Service (RAS) — a centralized NIH system that verifies who a researcher is and what data they are permitted to access, based on their approved study agreements (called consent groups). Think of RAS as a secure digital passport: it confirms your identity and lists exactly which datasets you are authorized to see or download. The CTDC application will use these passports to automatically verify authorization before allowing a file download to proceed.
+The solution is built around NIH's Researcher Auth Service (RAS): a centralized NIH system that verifies who a researcher is and what data they are permitted to access, based on their approved study agreements (called consent groups). Think of RAS as a secure digital passport: it confirms your identity and lists exactly which datasets you are authorized to see or download. The CTDC application will use these passports to automatically verify authorization before allowing a file download to proceed.
 
-This capability is being developed at the Bento Framework level — meaning it will benefit not just CTDC, but also the Cancer Cohort Data Commons (C3DC) and the Population Sciences Data Commons (PopSci). The expected outcome is a streamlined, standards-compliant download experience for researchers, underpinned by robust access controls that protect participant privacy and satisfy federal data governance requirements.
+This capability is being developed at the Bento Framework level: meaning it will benefit not just CTDC, but also the Cancer Cohort Data Commons (C3DC) and the Population Sciences Data Commons (PopSci). The expected outcome is a streamlined, standards-compliant download experience for researchers, underpinned by robust access controls that protect participant privacy and satisfy federal data governance requirements.
 
 As of this writing, architecture decisions are pending and most implementation tasks are currently On Hold. Design-phase tasks (architecture diagrams) have been completed by the backend team.
 
@@ -34,7 +34,7 @@ As of this writing, architecture decisions are pending and most implementation t
 
 - Develop a new backend microservice within the Bento Framework to orchestrate RAS passport acquisition and validation
 - Implement GA4GH DRS (Data Repository Service) integration to resolve file download URLs using DCF (Data Commons Framework)
-- Integrate NIH RAS for authentication and authorization — verifying researcher identity and consent-group eligibility before permitting downloads
+- Integrate NIH RAS for authentication and authorization: verifying researcher identity and consent-group eligibility before permitting downloads
 - Enforce consent-group-level access controls at both the data display and file download layers
 - Create architecture diagrams documenting the RAS passport flow, the DRS download flow, and the consent-group enforcement model
 - Design must be reusable across CTDC, C3DC, and PopSci (Bento Framework shared capability)
@@ -44,7 +44,7 @@ As of this writing, architecture decisions are pending and most implementation t
 - Command-line bulk download tooling (under separate consideration at the GDC level; CRDC will likely adopt that solution when available)
 - Anonymous / open-access file download (this epic covers controlled-access data only)
 - Changes to dbGaP consent group assignment processes (managed by dbGaP, not CTDC)
-- ICDC-specific implementation — ICDC open-access data handling is a separate workstream
+- ICDC-specific implementation: ICDC open-access data handling is a separate workstream
 
 ---
 
@@ -52,10 +52,10 @@ As of this writing, architecture decisions are pending and most implementation t
 
 | Term | Plain-English Explanation |
 |---|---|
-| **RAS** | Researcher Auth Service — NIH's centralized system for verifying researcher identity and data access permissions. Issues a digital 'passport' that lists what datasets a researcher may access. |
+| **RAS** | Researcher Auth Service: NIH's centralized system for verifying researcher identity and data access permissions. Issues a digital 'passport' that lists what datasets a researcher may access. |
 | **Passport / Visa** | A digitally signed token (like a secure ID badge) issued by RAS. The 'passport' is the outer container; 'visas' inside it list specific dataset permissions. Both expire after a short time for security. |
-| **DCF** | Data Commons Framework — the system (run by the University of Chicago) that validates passports and generates temporary signed download URLs for protected files. |
-| **DRS** | Data Repository Service — a GA4GH (Global Alliance for Genomics and Health) standard API that resolves a file identifier (GUID) into an actual download URL. |
+| **DCF** | Data Commons Framework: the system (run by the University of Chicago) that validates passports and generates temporary signed download URLs for protected files. |
+| **DRS** | Data Repository Service: a GA4GH (Global Alliance for Genomics and Health) standard API that resolves a file identifier (GUID) into an actual download URL. |
 | **Consent Group** | A classification assigned by dbGaP when a study is registered. Each participant belongs to one consent group. These groups define what a researcher can do with the data (e.g., General Research Use). Access control in this epic enforces these boundaries. |
 | **Bento Framework** | The shared software foundation underlying CTDC, ICDC, C3DC, and other CRDC data commons. Building this capability at the Bento level means all commons benefit from a single implementation. |
 
@@ -87,7 +87,7 @@ All work items are tracked as Tasks in Jira under epic CTDC-1764. Story points h
 | **Blocked** | 0 |
 | **Completion Rate** | 33% (2 of 6 tickets closed) |
 | **Story Points** | Not estimated |
-| **Sprint Association** | Not currently assigned to an active sprint — implementation pending architecture decisions |
+| **Sprint Association** | Not currently assigned to an active sprint: implementation pending architecture decisions |
 
 ---
 
@@ -103,11 +103,11 @@ All work items are tracked as Tasks in Jira under epic CTDC-1764. Story points h
 
 ## 7. Diagrams & Visuals
 
-Two architecture diagrams were produced as deliverables of the design phase (CTDC-1765 and CTDC-1766) and are attached to those Jira tickets. A third diagram (CTDC-1767 — consent-group-driven data display) is currently On Hold.
+Two architecture diagrams were produced as deliverables of the design phase (CTDC-1765 and CTDC-1766) and are attached to those Jira tickets. A third diagram (CTDC-1767: consent-group-driven data display) is currently On Hold.
 
-- **Diagram 1 (CTDC-1765):** Flow for obtaining and processing the RAS passport — illustrates how the application requests a researcher's passport from NIH RAS and validates it.
-- **Diagram 2 (CTDC-1766):** Flow for using the RAS passport to download a file from DCF — illustrates how a validated passport is presented to DCF in exchange for a signed, time-limited download URL.
-- **Diagram 3 (CTDC-1767):** On Hold — will document how the RAS passport governs what data is displayed to a researcher based on their consent group memberships.
+- **Diagram 1 (CTDC-1765):** Flow for obtaining and processing the RAS passport; illustrates how the application requests a researcher's passport from NIH RAS and validates it.
+- **Diagram 2 (CTDC-1766):** Flow for using the RAS passport to download a file from DCF; illustrates how a validated passport is presented to DCF in exchange for a signed, time-limited download URL.
+- **Diagram 3 (CTDC-1767):** On Hold; will document how the RAS passport governs what data is displayed to a researcher based on their consent group memberships.
 
 Diagrams are stored in Jira. Contact the CTDC Technical Lead (Yizhen Chen) or TPM (Gina Kuffel, FNL) to obtain copies.
 
@@ -117,7 +117,7 @@ Diagrams are stored in Jira. Contact the CTDC Technical Lead (Yizhen Chen) or TP
 
 ### Immediate Next Steps
 
-- Finalize the Bento Framework architecture design document (CTDC-2006, assigned to Yizhen Chen) — this is the gate for all On Hold implementation tasks
+- Finalize the Bento Framework architecture design document (CTDC-2006, assigned to Yizhen Chen): this is the gate for all On Hold implementation tasks
 - Resume CTDC-1767 (consent-group data display diagram) once architecture decisions are captured
 - Establish a coordination channel with the DCF/Gen3 team before integration testing for CTDC-1768 begins
 - Confirm with the DCF team whether RAS will accept empty passports for open-access scenarios (relevant to ICDC; noted for awareness)
@@ -125,7 +125,7 @@ Diagrams are stored in Jira. Contact the CTDC Technical Lead (Yizhen Chen) or TP
 ### Open Questions
 
 - Will command-line bulk download (being evaluated at the GDC) be adopted by CRDC? If so, does this epic's scope need to expand?
-- Mutual TLS (a way two systems prove their identity to each other using certificates) is being considered as an additional security layer — has a decision been made on whether CTDC will implement this?
+- Mutual TLS (a way two systems prove their identity to each other using certificates) is being considered as an additional security layer: has a decision been made on whether CTDC will implement this?
 - What is the expected timeline for architecture sign-off on CTDC-2006?
 
 ---

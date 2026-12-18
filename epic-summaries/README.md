@@ -1,4 +1,4 @@
-# 📄 Epic Summary Documents — CTDC
+# 📄 Epic Summary Documents: CTDC
 
 This folder contains **leadership and stakeholder summary documents** for significant CTDC epics. These documents are produced when a Jira epic is too technical or too granular to share directly with NCI leadership, program officers, or external stakeholders.
 
@@ -37,7 +37,7 @@ Every epic summary consists of **two complementary files** that serve different 
 
 **The `.md` is the canonical source.** The `.docx` is distilled from it. When content needs to change, update the `.md` first, then generate a new versioned `.docx`.
 
-> This mirrors the same pattern used for architecture documents in `claude/architecture/` — the `.md` lives in GitHub for the engineering team, and a polished `.docx` is produced for leadership.
+> This mirrors the same pattern used for architecture documents in `architecture/`: the `.md` lives in GitHub for the engineering team, and a polished `.docx` is produced for leadership.
 
 ---
 
@@ -48,7 +48,7 @@ epic-summaries/
 ├── README.md                          ← This file
 ├── _TEMPLATE.md                       ← Reusable Markdown template for new epic summaries
 └── CTDC-XXXX-short-name/
-    ├── CTDC-XXXX-summary.md           ← Canonical source (.md) — lives in GitHub
+    ├── CTDC-XXXX-summary.md           ← Canonical source (.md): lives in GitHub
     ├── CTDC-XXXX-summary-v1.0.docx   ← First published stakeholder version
     ├── CTDC-XXXX-summary-v1.1.docx   ← Minor revision (content updates, no scope change)
     └── CTDC-XXXX-summary-v2.0.docx   ← Major revision (scope change or significant re-plan)
@@ -69,7 +69,7 @@ Examples:
 
 ### File names
 ```
-{JIRA-KEY}-summary.md           ← The .md source — no version suffix (always the current source)
+{JIRA-KEY}-summary.md           ← The .md source: no version suffix (always the current source)
 {JIRA-KEY}-summary-v{MAJOR}.{MINOR}.docx   ← Versioned stakeholder .docx
 ```
 Examples:
@@ -83,7 +83,7 @@ Examples:
 ## 🔢 Versioning Rules
 
 ### The `.md` file
-The `.md` has **no version suffix** — it is always the current source of truth. Changes are tracked via git commit history.
+The `.md` has **no version suffix**: it is always the current source of truth. Changes are tracked via git commit history.
 
 ### The `.docx` file
 | Version Bump | When to Use |
@@ -112,11 +112,11 @@ All documents in this folder follow these standards:
 |---|---|
 | **Page size** | US Letter (8.5" × 11") |
 | **Font** | Arial throughout |
-| **NIH Blue** | `#20558A` — used for section headers and cover accent |
-| **NIH Red** | `#BE0000` — used for risk/blocker callouts and status badges |
-| **Light Blue / White** | `#EAF1F8` / `#FFFFFF` — alternating table rows |
+| **NIH Blue** | `#20558A`: used for section headers and cover accent |
+| **NIH Red** | `#BE0000`: used for risk/blocker callouts and status badges |
+| **Light Blue / White** | `#EAF1F8` / `#FFFFFF`: alternating table rows |
 | **Prepared by** | Frederick National Laboratory for Cancer Research (FNL) |
-| **Logo/Affiliation** | FNL as contractor; NCI/CBIIT as federal sponsor — do NOT list preparer as NCI or CBIIT |
+| **Logo/Affiliation** | FNL as contractor; NCI/CBIIT as federal sponsor: do NOT list preparer as NCI or CBIIT |
 
 ---
 

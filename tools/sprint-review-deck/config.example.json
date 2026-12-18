@@ -3,7 +3,7 @@
   "excludeTypes": [
     "Epic"
   ],
-  "ticketsFile": "tickets.sprint35.json",
+  "ticketsFile": "tickets.example.json",
   "sprint": {
     "number": 35,
     "jiraId": 8950,

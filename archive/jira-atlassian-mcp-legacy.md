@@ -65,7 +65,7 @@ git show 15701a9:claude/SKILL.md
 
 ## Appendix: CTDC authoring notes from the MCP era (verbatim)
 
-Removed from `claude/SKILL.md` section 7b-shared (later `claude/templates/epic-templates.md`) on 2026-11-02 and kept here word for word. It documents the connector's Markdown conversion before 2026-09-24 and the CTDC-1960 and CTDC-2040 findings. It is history, not current guidance.
+Removed from `claude/SKILL.md` section 7b-shared (later `templates/epic-templates.md`) on 2026-11-02 and kept here word for word. It documents the connector's Markdown conversion before 2026-09-24 and the CTDC-1960 and CTDC-2040 findings. It is history, not current guidance.
 
 > **Authoring format (Jira wiki, since 2026-09-24): overrides the Markdown guidance below**
 >
@@ -81,7 +81,7 @@ Removed from `claude/SKILL.md` section 7b-shared (later `claude/templates/epic-t
 > Why the change: prepending a card line to existing epics meant sending back text already in Jira wiki, and the connector's Markdown converter re-translated it (bold headings became italics, `#` lists became `h1.` headings, underscores gained backslashes). Turning translation off makes every write exact. The Markdown-era guidance below (and in 7a, the templates folder, and Section 9) is historical: read it through the list above. If the setting is ever removed, the Markdown rules apply again.
 >
 > **Markdown conventions (historical: applied while translation was on)**
-> - **The `description` field expects Markdown input, not Jira wiki markup.** The `jira_update_issue` MCP tool docs are explicit: "for 'description', provide text in Markdown format." Markdown is converted server-side into Jira-wiki for storage. **If you write Jira-wiki by mistake (`*bold*`, `h3.`, `#` for ordered lists), the tool interprets the asterisks as Markdown italic emphasis and converts them to underscores — so your bold headers render as italic.** Always author in Markdown:
+> - **The `description` field expects Markdown input, not Jira wiki markup.** The `jira_update_issue` MCP tool docs are explicit: "for 'description', provide text in Markdown format." Markdown is converted server-side into Jira-wiki for storage. **If you write Jira-wiki by mistake (`*bold*`, `h3.`, `#` for ordered lists), the tool interprets the asterisks as Markdown italic emphasis and converts them to underscores: so your bold headers render as italic.** Always author in Markdown:
 >
 >   | Want | Write (Markdown) | Don't write (Jira-wiki) |
 >   |---|---|---|
@@ -90,19 +90,19 @@ Removed from `claude/SKILL.md` section 7b-shared (later `claude/templates/epic-t
 >   | Italic | `*italic*` | `_italic_` |
 >   | Bullet | `- item` | `* item` |
 >   | Numbered | `1. item` (auto-increments) | `# item` |
->   | Table | Jira-wiki `||h||` and `|c|` (passes through unchanged — see "Risk format" below) | (same — tables are the exception) |
+>   | Table | Jira-wiki `||h||` and `|c|` (passes through unchanged: see "Risk format" below) | (same: tables are the exception) |
 >
 >   Verified on CTDC-1960, 2026-04-30. The first push used Jira-wiki `*bold*` and section headers rendered as italic. The second push used Markdown `**bold**` and rendered correctly.
 > - Section headers: `### {emoji} **{Title}**` (h3, emoji + bold).
 > - Bullets are flush-left; no indented `-` bullets with bold labels.
 > - Use `**bold**` for emphasis (matched delimiters).
-> - **Glossary entries are flush-left bullets with matched-asterisk bold: `- **Term:**` (matched `**...**`), not `  - **Term:*` (indented, mismatched `**...:*`).** The MCP's Markdown→Jira-wiki converter reads the six-space indent as a level-two bullet and the mismatched closing single asterisk as italic-underline, producing broken garbage in the rendered Key Definitions section. The flush-left, matched-asterisk pattern is the canonical authoring form for any glossary-style bullet in a Jira body (the lean epic template has no glossary section; this applies to stories and comments that use one). Verified on CTDC-1922, 2026-05-11. Some older epics (e.g., CTDC-2040) use the broken pattern — treat that as a known inconsistency, not a template you should copy.
+> - **Glossary entries are flush-left bullets with matched-asterisk bold: `- **Term:**` (matched `**...**`), not `  - **Term:*` (indented, mismatched `**...:*`).** The MCP's Markdown→Jira-wiki converter reads the six-space indent as a level-two bullet and the mismatched closing single asterisk as italic-underline, producing broken garbage in the rendered Key Definitions section. The flush-left, matched-asterisk pattern is the canonical authoring form for any glossary-style bullet in a Jira body (the lean epic template has no glossary section; this applies to stories and comments that use one). Verified on CTDC-1922, 2026-05-11. Some older epics (e.g., CTDC-2040) use the broken pattern: treat that as a known inconsistency, not a template you should copy.
 > - Inline route templates: plain text without backticks, but **escape every curly brace as `\{` and `\}`** (e.g., `#/study/\{study_code\}`). See "MCP write notes" below for why this is required. Backticks are fine for single-token names like `participantById` or `customfield_12350`.
-> - **Curly-brace rule (universal).** Anywhere curly braces appear in description text — URLs with path parameters, scope items naming a variable, acceptance criteria, glossary entries, notes, anywhere — escape them with backslashes: `\{program_short_name\}`, not `{program_short_name}`. The only exception is text inside a fenced code block, where the renderer treats content as literal. The Markdown source you author with backslash-escapes will round-trip into Jira-wiki as `\{...\}` and render in the UI as literal `{...}` with no parser-state corruption.
+> - **Curly-brace rule (universal).** Anywhere curly braces appear in description text (URLs with path parameters, scope items naming a variable, acceptance criteria, glossary entries, notes, anywhere) escape them with backslashes: `\{program_short_name\}`, not `{program_short_name}`. The only exception is text inside a fenced code block, where the renderer treats content as literal. The Markdown source you author with backslash-escapes will round-trip into Jira-wiki as `\{...\}` and render in the UI as literal `{...}` with no parser-state corruption.
 >
 > **MCP write notes (description field caveat)**
 >
-> The Jira-wiki renderer treats `{...}` as **macro syntax** — `{code}`, `{noformat}`, `{panel}`, `{color}`, etc. When the renderer encounters an unknown macro name like `{program_short_name}`, the parser does not gracefully fail back to literal text. Instead, parser state gets corrupted for the surrounding block, and the corruption propagates *forward* through the document. Symptoms include:
+> The Jira-wiki renderer treats `{...}` as **macro syntax**: `{code}`, `{noformat}`, `{panel}`, `{color}`, etc. When the renderer encounters an unknown macro name like `{program_short_name}`, the parser does not gracefully fail back to literal text. Instead, parser state gets corrupted for the surrounding block, and the corruption propagates *forward* through the document. Symptoms include:
 >
 > - Adjacent headers losing their `h3.` recognition and rendering as literal `h3.` text
 > - Bullets after the offending point losing their list context
@@ -130,7 +130,7 @@ Removed from `claude/SKILL.md` section 7b-shared (later `claude/templates/epic-t
 >
 > The lean epic template (7b-lean) has no Risks section: risks belong in the `.docx` epic summary (Section 5) or in a comment. When a table is needed anywhere in a Jira body, it renders as a three-column **table**, not a bullet list.
 >
-> **Format (Jira wiki table syntax — passes through Markdown unchanged):**
+> **Format (Jira wiki table syntax: passes through Markdown unchanged):**
 >
 > ```
 > ### ⚠️ **Risks & Mitigations**
@@ -139,4 +139,4 @@ Removed from `claude/SKILL.md` section 7b-shared (later `claude/templates/epic-t
 > |Mock data does not reflect real-world complexity|Submitters misinterpret requirements|Include edge-case examples and relational integrity scenarios|
 > ```
 >
-> **Why Jira-wiki tables in a Markdown document?** The MCP's Markdown→Jira-wiki conversion does not handle GitHub-flavored Markdown tables (`| h | h |` / `|---|---|`) reliably for this MCP server's converter. Jira-wiki table syntax (`||h||` for headers and `|c|` for cells) passes through the converter unchanged and lands as a native Jira table. This is the one intentional exception to the "always author in Markdown" rule above. Verified on CTDC-1960, 2026-04-30 — the risk table was the only section that rendered correctly across all three pushes regardless of the surrounding Markdown/Jira-wiki confusion.
+> **Why Jira-wiki tables in a Markdown document?** The MCP's Markdown→Jira-wiki conversion does not handle GitHub-flavored Markdown tables (`| h | h |` / `|---|---|`) reliably for this MCP server's converter. Jira-wiki table syntax (`||h||` for headers and `|c|` for cells) passes through the converter unchanged and lands as a native Jira table. This is the one intentional exception to the "always author in Markdown" rule above. Verified on CTDC-1960, 2026-04-30: the risk table was the only section that rendered correctly across all three pushes regardless of the surrounding Markdown/Jira-wiki confusion.

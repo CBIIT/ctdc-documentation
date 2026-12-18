@@ -22,7 +22,7 @@ Every line must be traceable to work that actually shipped. The scope comes from
    ```
 
 3. For each ticket, confirm what shipped against the merged pull requests on the release branch. When a ticket's description is empty or a pull request changed the scope, the code wins.
-4. Run the Release Tagging Hygiene Checklist (SKILL.md §13): a microservice whose version changed since the last Production package, but whose repository has no pull request from a ticket in the Fix Version, is either an infrastructure-only bump (fine, no bullet) or a tagging gap to fix before publishing.
+4. Run the Release Tagging Hygiene Checklist (SKILL.md Section 13): a microservice whose version changed since the last Production package, but whose repository has no pull request from a ticket in the Fix Version, is either an infrastructure-only bump (fine, no bullet) or a tagging gap to fix before publishing.
 5. List open bugs against features in this release; they become Known Limitations.
 
 ---

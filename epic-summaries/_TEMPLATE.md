@@ -6,7 +6,7 @@
 
 ---
 
-## METADATA (not printed — for version tracking)
+## METADATA (not printed: for version tracking)
 
 ```
 Epic Key:       {{JIRA_EPIC_KEY}}          e.g. CTDC-1764
@@ -23,14 +23,14 @@ Jira Link:      https://tracker.nci.nih.gov/browse/{{JIRA_EPIC_KEY}}
 
 ## 1. COVER PAGE
 
-- **Document Title:** {{EPIC_TITLE}} — Epic Summary
+- **Document Title:** {{EPIC_TITLE}}; Epic Summary
 - **Jira Key:** {{JIRA_EPIC_KEY}}
 - **Version:** {{VERSION}}
 - **Date:** {{DATE}}
 - **Status:** {{STATUS_BADGE}}   <!-- In Progress | Complete | At Risk | On Hold -->
 - **Prepared By:** Gina Kuffel, Senior Technical Project Manager
 - **Organization:** Frederick National Laboratory for Cancer Research (FNL)
-  - *Contractor supporting NCI / CBIIT — Cancer Research Data Commons (CRDC)*
+  - *Contractor supporting NCI / CBIIT: Cancer Research Data Commons (CRDC)*
 
 ---
 
@@ -70,7 +70,7 @@ Jira Link:      https://tracker.nci.nih.gov/browse/{{JIRA_EPIC_KEY}}
 - **In Progress:** {{IN_PROGRESS}}
 - **Not Started:** {{TODO}}
 - **Blocked:** {{BLOCKED}}
-- **Story Points — Burned / Total:** {{BURNED}} / {{TOTAL_POINTS}}
+- **Story Points: Burned / Total:** {{BURNED}} / {{TOTAL_POINTS}}
 - **Sprint Association:** {{SPRINT_NAME}}
 
 ---

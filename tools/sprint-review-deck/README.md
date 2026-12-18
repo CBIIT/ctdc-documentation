@@ -1,8 +1,8 @@
 # Sprint Review & Retrospective deck generator
 
 Config-driven `pptxgenjs` generator for the CTDC Sprint Review + Retro deck. **The same `build-deck.js` and `tally.js` live in
-`CBIIT/icdc-documentation` and `CBIIT/ctdc-documentation`.** Keep the two copies identical: when you change one, copy it to the
-other in the same session. Slide order and content rules: `claude/SKILL.md` §11.
+`CBIIT/icdc-documentation` (under `claude/templates/sprint-review-deck/`) and `CBIIT/ctdc-documentation` (under `tools/sprint-review-deck/`).** Keep the two copies identical: when you change one, copy it to the
+other in the same session. Slide order and content rules: `claude/SKILL.md` Section 11.
 
 ## Files
 
@@ -10,9 +10,9 @@ other in the same session. Slide order and content rules: `claude/SKILL.md` §11
 |---|---|
 | `build-deck.js` | The generator. Shared with ICDC; no sprint-specific or project-specific text in here. |
 | `tally.js` | Prints verified counts, story points (by status and type), the resolution-window split and Developer/Assignee tallies. Run it first. |
-| `config.sprintNN.json` | All narrative for one sprint (goals, announcements, data loading horizon, demos, shout-outs, retro prompts, board URL). Copy the previous sprint's file and edit. |
+| `config.sprintNN.json` | All narrative for one sprint (goals, announcements, data loading horizon, demos, shout-outs, retro prompts, board URL). Copy `config.example.json` (or the previous sprint's file) and edit. Per-sprint files are working files; do not commit them. |
 | `tickets.sprintNN.json` | Raw Jira pull for the sprint, flattened (schema below). Every number on the deck is computed from this file. |
-| `config.example.json` | Worked example. |
+| `config.example.json`, `tickets.example.json` | Worked example (Sprint 35). Run `node tally.js config.example.json` to see the expected output. |
 
 ## Run
 

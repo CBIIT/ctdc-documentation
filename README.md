@@ -1,29 +1,42 @@
 # CTDC Documentation
 
-This repository contains documentation, operational guides, and AI workflow knowledge bases for the **Clinical and Translational Data Commons (CTDC)** — part of NCI's Cancer Research Data Commons (CRDC).
+Documentation, ticket templates, operational workflows, and AI workflow knowledge for the **Clinical and Translational Data Commons (CTDC)**, part of NCI's Cancer Research Data Commons (CRDC).
 
-## Contents
+## Repository Layout
 
-| Path | Description |
-|------|-------------|
-| `claude/SKILL.md` | Sprint Command Center skill file — SOPs, JQL recipes, ticket & epic templates, stakeholder doc standards, Slack/deck standards, and operational context for Claude AI workflows |
-| `claude/README.md` | Component-library index — the ticket-template and workflow-SOP inventories and how to use them |
-| `claude/templates/` | Ticket-template component library — how to format each Jira artifact (design, data submission/modeling/loading/indexing, release tickets) |
-| `claude/workflows/` | Process SOPs and runbooks — what to do per cadence (sprint recap, CSP quarterly report, data submission process, software release playbook) |
-| `claude/lessons-learned/` | Dated methodology notes captured while drafting templates and workflows |
-| `claude/architecture/` | Technical architecture reference `.md` files — the source of truth distilled into leadership `.docx` overviews stored in SharePoint |
-| `data-model-ecosystem/` | Tutorial and guide for new engineers and Data Concierges: how the CTDC data model connects to MDB, STS, and the Data Hub, and how it is versioned |
-| `epic-summaries/` | Leadership-facing epic summary `.docx` deliverables, versioned per epic, with a Registered Epics index |
+| Path | What it holds |
+|------|---------------|
+| [`templates/`](./templates/) | Jira ticket templates, one file per artifact type, with the inventory and the decision tree for picking one |
+| [`workflows/`](./workflows/) | Recurring process SOPs and runbooks: sprint recap, backlog refinement summary, CSP quarterly report, data submission process, software release playbook |
+| [`architecture/`](./architecture/) | Technical architecture references, the source of truth distilled into leadership `.docx` overviews stored in SharePoint |
+| [`data-model-ecosystem/`](./data-model-ecosystem/) | Tutorial and guide for new engineers and Data Concierges: how the CTDC data model connects to MDB, STS, and the Data Hub, and how it is versioned |
+| [`epic-summaries/`](./epic-summaries/) | Leadership-facing epic summaries, versioned per epic, with a Registered Epics index |
+| [`lessons-learned/`](./lessons-learned/) | Dated methodology notes captured while drafting templates and workflows |
+| [`tools/`](./tools/) | Scripts, including the Sprint Review deck generator shared with ICDC |
+| [`claude/`](./claude/) | `SKILL.md`, the knowledge base for the Sprint Command Center Claude project |
+| [`archive/`](./archive/) | Retired templates and references, kept for history |
+| [`CHANGELOG.md`](./CHANGELOG.md) | How the templates, workflows, and repository structure changed over time |
+| [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Naming, writing style, and review conventions |
+
+## Where to Start
+
+- **Writing a Jira ticket?** Start at [`templates/README.md`](./templates/README.md).
+- **Running a recurring process?** Start at [`workflows/README.md`](./workflows/README.md).
+- **New to the data model?** Start at [`data-model-ecosystem/tutorial.md`](./data-model-ecosystem/tutorial.md).
+
+## Documentation Site
+
+The `gh-pages` branch holds a MkDocs site built in January 2025 (`https://cbiit.github.io/ctdc-documentation/`). It is not built from `main` and does not reflect current content.
 
 ## Related Repositories
 
-- [`crdc-ctdc-starter-kit`](https://github.com/CBIIT/crdc-ctdc-starter-kit) — Canonical meta-repo; pins all active CTDC component repos as submodules (source of truth for repo membership)
-- [`crdc-ctdc-ui`](https://github.com/CBIIT/crdc-ctdc-ui) — React frontend
-- [`crdc-ctdc-backend`](https://github.com/CBIIT/crdc-ctdc-backend) — GraphQL backend
-- [`ctdc-model`](https://github.com/CBIIT/ctdc-model) — Data model artifacts
-- [`ctdc-deployment`](https://github.com/CBIIT/ctdc-deployment) — Deployment configurations
-- [`bento-ctdc-static-content`](https://github.com/CBIIT/bento-ctdc-static-content) — Static content
+- [`crdc-ctdc-starter-kit`](https://github.com/CBIIT/crdc-ctdc-starter-kit): canonical meta-repo; pins all active CTDC component repos as submodules (source of truth for repo membership)
+- [`crdc-ctdc-ui`](https://github.com/CBIIT/crdc-ctdc-ui): React frontend
+- [`crdc-ctdc-backend`](https://github.com/CBIIT/crdc-ctdc-backend): GraphQL backend
+- [`ctdc-model`](https://github.com/CBIIT/ctdc-model): data model artifacts and data model owner documents
+- [`ctdc-deployment`](https://github.com/CBIIT/ctdc-deployment): deployment configurations
+- [`bento-ctdc-static-content`](https://github.com/CBIIT/bento-ctdc-static-content): static content
 
 ## Maintainers
 
-Managed by the CTDC Technical Project Management team — Frederick National Laboratory for Cancer Research (FNL/BACS), supporting NCI/CBIIT.
+Managed by the CTDC Technical Project Management team at the Frederick National Laboratory for Cancer Research (FNL/BACS), supporting NCI/CBIIT.

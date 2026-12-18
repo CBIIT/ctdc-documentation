@@ -2,7 +2,7 @@
 
 **For:** new engineers and Data Concierges who will change the model.
 **New here?** Do the [tutorial](./tutorial.md) first. It takes about 30 minutes.
-**Data Concierge?** This guide covers changing the model. For the whole life of a submission, also read the [Data Submission Process SOP](../claude/workflows/data-submission-workflow.md).
+**Data Concierge?** This guide covers changing the model. For the whole life of a submission, also read the [Data Submission Process SOP](../workflows/data-submission-workflow.md).
 **Last checked against the live systems:** December 16, 2026.
 
 ## 1. The big picture
@@ -124,7 +124,7 @@ flowchart TD
 
 **Data Concierges:** a modeling ticket for a submission stays open until that submission is complete, because one study can need several model changes along the way.
 
-The full steps are in the [Contribution SOP](https://github.com/CBIIT/ctdc-model/blob/prod/data-model-owners/contribution-sop.md). Ticket formats are in the [data modeling templates](../claude/templates/).
+The full steps are in the [Contribution SOP](https://github.com/CBIIT/ctdc-model/blob/prod/data-model-owners/contribution-sop.md). Ticket formats are in the [data modeling templates](../templates/).
 
 ## 5. Which environment sees what
 

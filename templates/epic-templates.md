@@ -119,7 +119,7 @@ These rules apply to every CTDC epic. The lean template in 7b-lean inherits them
 - **Memgraph, never Neo4j.** Always reference Memgraph as the graph database with the parenthetical *"replaces the historical Neo4j references"* when first introduced. The public `crdc-ctdc-starter-kit` README is outdated and must not be mirrored.
 - **OpenSearch named explicitly** when the epic surfaces aggregations, counts, or facet-driven queries.
 - **FAIR mission stated.** Connect the epic back to making CTDC data Findable, Accessible, Interoperable, and Reusable somewhere in the description (typically in Context & Background and User Impact).
-- **CTDC ↔ ICDC translations.** When mirroring an ICDC pattern, translate node names and relationship names — `participant`/`case`, `specimen`/`sample`, `associated_with`/`of_*`, `data_file_uuid`/`file_uuid`, `study_accession`/`clinical_study_designation`. See Section 16.
+- **CTDC ↔ ICDC translations.** When mirroring an ICDC pattern, translate node names and relationship names: `participant`/`case`, `specimen`/`sample`, `associated_with`/`of_*`, `data_file_uuid`/`file_uuid`, `study_accession`/`clinical_study_designation`. See Section 16.
 
 **Epic posture defaults**
 - **Priority:** Major (set in the create or update request, not the description).
