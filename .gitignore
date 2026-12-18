@@ -3,3 +3,5 @@ tools/sprint-review-deck/config.sprint*.json
 tools/sprint-review-deck/tickets.sprint*.json
 tools/sprint-review-deck/*.pptx
 .DS_Store
+node_modules/
+__pycache__/

@@ -9,10 +9,11 @@ Documentation, ticket templates, operational workflows, and AI workflow knowledg
 | [`jira-templates/`](./jira-templates/) | Jira ticket templates, one file per artifact type, with the inventory and the decision tree for picking one |
 | [`workflows/`](./workflows/) | Recurring process SOPs and runbooks: sprint recap, backlog refinement summary, CSP quarterly report, data submission process, software release playbook |
 | [`architecture/`](./architecture/) | Technical architecture references, the source of truth distilled into leadership `.docx` overviews stored in SharePoint |
+| [`ui-property-map/`](./ui-property-map/) | Lookup table of every value on the CTDC portal: the label on screen, the model node and property behind it, and the path it takes |
 | [`data-model-ecosystem/`](./data-model-ecosystem/) | Tutorial and guide for new engineers and Data Concierges: how the CTDC data model connects to MDB, STS, and the Data Hub, and how it is versioned |
 | [`epic-summaries/`](./epic-summaries/) | Leadership-facing epic summaries, versioned per epic, with a Registered Epics index |
 | [`lessons-learned/`](./lessons-learned/) | Dated methodology notes captured while drafting templates and workflows |
-| [`tools/`](./tools/) | Scripts, including the Sprint Review deck generator shared with ICDC |
+| [`tools/`](./tools/) | Scripts: the Sprint Review deck generator shared with ICDC, the UI property map generator, and the link checker |
 | [`claude/`](./claude/) | `SKILL.md`, the knowledge base for the Sprint Command Center Claude project |
 | [`archive/`](./archive/) | Retired templates and references, kept for history |
 | [`CHANGELOG.md`](./CHANGELOG.md) | How the templates, workflows, and repository structure changed over time |
@@ -22,6 +23,7 @@ Documentation, ticket templates, operational workflows, and AI workflow knowledg
 
 - **Writing a Jira ticket?** Start at [`jira-templates/README.md`](./jira-templates/README.md).
 - **Running a recurring process?** Start at [`workflows/README.md`](./workflows/README.md).
+- **Wondering where a value on the portal comes from?** Search [`ui-property-map/ui-property-map.csv`](./ui-property-map/ui-property-map.csv).
 - **New to the data model?** Start at [`data-model-ecosystem/tutorial.md`](./data-model-ecosystem/tutorial.md).
 
 ## Documentation Site

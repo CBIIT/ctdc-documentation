@@ -1,0 +1,1147 @@
+- page: Home
+  section: Hero
+  label: Participants
+  graphql: getHomePage.numberOfParticipants
+  shown: 'Yes'
+  ui: src/components/InteractiveHero/InteractiveHero.js
+- page: Home
+  section: Hero
+  label: Diagnoses
+  graphql: getHomePage.numberOfDiagnoses
+  shown: 'Yes'
+  ui: src/components/InteractiveHero/InteractiveHero.js
+- page: Home
+  section: Hero
+  label: Diagnoses breakdown (count per stage of disease)
+  graphql: getHomePage.specimenCountbyStageOfDisease
+  shown: 'Yes'
+  ui: src/components/InteractiveHero/InteractiveHero.js
+  auto_notes: false
+  note: Participant counts for a few stages of disease, shown under the Diagnoses number
+- page: Home
+  section: Hero
+  label: Therapies
+  graphql: getHomePage.numberOfTherapies
+  shown: 'Yes'
+  ui: src/components/InteractiveHero/InteractiveHero.js
+- page: Home
+  section: Hero
+  label: Files
+  graphql: getHomePage.dataFileCount
+  shown: 'Yes'
+  ui: src/components/InteractiveHero/InteractiveHero.js
+- page: Home
+  section: Hero
+  label: Files breakdown (count per file type)
+  graphql: getHomePage.dataFileByType
+  shown: 'Yes'
+  ui: src/components/InteractiveHero/InteractiveHero.js
+  auto_notes: false
+  note: File counts for a few file types, shown under the Files number
+- page: Portfolio
+  section: Program card
+  label: Program name
+  graphql: getAllPrograms.program_name
+  shown: 'Yes'
+  ui: src/pages/portfolio/portfolioView.js
+- page: Portfolio
+  section: Program card
+  label: Program short name
+  graphql: getAllPrograms.program_short_name
+  shown: 'Yes'
+  ui: src/pages/portfolio/portfolioView.js
+- page: Portfolio
+  section: Program card
+  label: Description
+  graphql: getAllPrograms.program_short_description
+  shown: 'Yes'
+  ui: src/pages/portfolio/portfolioView.js
+- page: Portfolio
+  section: Program card
+  label: External link
+  graphql: getAllPrograms.program_external_url
+  shown: 'Yes'
+  ui: src/pages/portfolio/portfolioView.js
+- page: Portfolio
+  section: Program card
+  label: Associated Studies (count)
+  graphql: getAllPrograms.studies.study_id
+  shown: 'Yes'
+  ui: src/pages/portfolio/components/PortfolioCard.js
+  ui_computed: Number of studies, counted by the page
+- page: Portfolio
+  section: Program card
+  label: Card order
+  graphql: getAllPrograms.program_sort_order
+  shown: 'Yes'
+  ui: src/bento/portfolioData.js
+  note: Sort order, not displayed
+- page: Program Details
+  section: Header
+  label: Program (short name)
+  graphql: getAllPrograms.program_short_name
+  shown: 'Yes'
+  ui: src/pages/programDetails/programDetailsView.js
+- page: Program Details
+  section: Header
+  label: Program name
+  graphql: getAllPrograms.program_name
+  shown: 'Yes'
+  ui: src/pages/programDetails/programDetailsView.js
+- page: Program Details
+  section: Header
+  label: Program Description
+  graphql: getAllPrograms.program_full_description
+  shown: 'Yes'
+  ui: src/pages/programDetails/programDetailsView.js
+- page: Program Details
+  section: Header
+  label: Associated Studies (count)
+  graphql: getAllPrograms.studies.study_id
+  shown: 'Yes'
+  ui: src/pages/programDetails/programDetailsView.js
+  ui_computed: Number of studies, counted by the page
+- page: Program Details
+  section: Associated Studies table
+  label: Program
+  graphql: getAllPrograms.program_short_name
+  shown: 'Yes'
+  ui: src/bento/programDetailsData.js
+  ui_computed: Filled in by the page with the program shown in the header
+- page: Program Details
+  section: Associated Studies table
+  label: Study Name
+  graphql: getAllStudies.study_name
+  shown: 'Yes'
+  ui: src/bento/programDetailsData.js
+- page: Program Details
+  section: Associated Studies table
+  label: Study Type
+  graphql: getAllStudies.study_type
+  shown: 'Yes'
+  ui: src/bento/programDetailsData.js
+- page: Program Details
+  section: Associated Studies table
+  label: Accession ID
+  graphql: getAllStudies.study_accession
+  shown: 'Yes'
+  ui: src/bento/programDetailsData.js
+- page: Program Details
+  section: Associated Studies table
+  label: Study Code
+  graphql: getAllStudies.study_id
+  shown: 'Yes'
+  ui: src/bento/programDetailsData.js
+- page: Program Details
+  section: Associated Studies table
+  label: Participant File(s)
+  graphql: getAllStudies.participant_file_count
+  shown: 'Yes'
+  ui: src/bento/programDetailsData.js
+- page: Program Details
+  section: Associated Studies table
+  label: Study File(s)
+  graphql: getAllStudies.study_file_count
+  shown: 'Yes'
+  ui: src/bento/programDetailsData.js
+- page: Program Details
+  section: Associated Studies table
+  label: Image Collection(s)
+  graphql: getAllStudies.image_collection_count
+  shown: 'Yes'
+  ui: src/bento/programDetailsData.js
+- page: Program Details
+  section: Associated Studies table
+  label: Publication(s)
+  graphql: null
+  shown: 'Yes'
+  ui: src/bento/programDetailsData.js
+  ui_computed: Set to 0 by the page (pages/studies/studyRows.js); not read from the API
+- page: Program Details
+  section: Associated Studies table
+  label: Additional CRDC Nodes
+  graphql: getAllStudies.image_collection.repository_name
+  shown: 'Yes'
+  ui: src/bento/programDetailsData.js
+  ui_computed: List of image collection repositories, built by the page (pages/studies/studyRows.js)
+- page: Studies
+  section: Studies table
+  label: Study Code
+  graphql: getAllStudies.study_id
+  shown: 'Yes'
+  ui: src/bento/studiesData.js:73
+- page: Studies
+  section: Studies table
+  label: Study Name
+  graphql: getAllStudies.study_name
+  shown: 'Yes'
+  ui: src/bento/studiesData.js:84
+- page: Studies
+  section: Studies table
+  label: Participant File(s)
+  graphql: getAllStudies.participant_file_count
+  shown: 'Yes'
+  ui: src/bento/studiesData.js:91
+- page: Studies
+  section: Studies table
+  label: Study File(s)
+  graphql: getAllStudies.study_file_count
+  shown: 'Yes'
+  ui: src/bento/studiesData.js:106
+- page: Studies
+  section: Studies table
+  label: Image Collection(s)
+  graphql: getAllStudies.image_collection_count
+  shown: 'Yes'
+  ui: src/bento/studiesData.js:120
+- page: Studies
+  section: Studies table
+  label: Publication(s)
+  graphql: null
+  shown: 'Yes'
+  ui: src/bento/studiesData.js:134
+  ui_computed: Set to 0 by the page (pages/studies/studyRows.js); not read from the API
+- page: Studies
+  section: Studies table
+  label: Additional CRDC Nodes
+  graphql: getAllStudies.image_collection.repository_name
+  shown: 'Yes'
+  ui: src/bento/studiesData.js:148
+  ui_computed: List of image collection repositories, built by the page (pages/studies/studyRows.js)
+- page: Studies
+  section: Studies table
+  label: Study Type
+  graphql: getAllStudies.study_type
+  shown: 'Yes'
+  ui: src/bento/studiesData.js:162
+- page: Study Detail
+  section: Study Files tab
+  label: File Name
+  graphql: fileOverview.data_file_name
+  shown: 'Yes'
+  ui: src/bento/studyDetailData.js:163
+- page: Study Detail
+  section: Study Files tab
+  label: File Type
+  graphql: fileOverview.data_file_type
+  shown: 'Yes'
+  ui: src/bento/studyDetailData.js:168
+- page: Study Detail
+  section: Study Files tab
+  label: Description
+  graphql: fileOverview.data_file_description
+  shown: 'Yes'
+  ui: src/bento/studyDetailData.js:174
+- page: Study Detail
+  section: Study Files tab
+  label: Format
+  graphql: fileOverview.data_file_format
+  shown: 'Yes'
+  ui: src/bento/studyDetailData.js:181
+- page: Study Detail
+  section: Study Files tab
+  label: Size
+  graphql: fileOverview.data_file_size
+  shown: 'Yes'
+  ui: src/bento/studyDetailData.js:188
+- page: Study Detail
+  section: Study Files tab
+  label: Access
+  graphql: null
+  shown: 'Yes'
+  ui: src/bento/studyDetailData.js:197
+  ui_computed: Download button built by the page from data_file_uuid, data_file_size, and data_file_format
+- page: Study Detail
+  section: Header
+  label: Study short name
+  graphql: studyByStudyShortName.study_short_name
+  shown: 'Yes'
+  ui: src/pages/studyDetail/studyDetailView.js
+- page: Study Detail
+  section: Header
+  label: Study code
+  graphql: studyByStudyShortName.study_id
+  shown: 'Yes'
+  ui: src/pages/studyDetail/studyDetailView.js
+- page: Study Detail
+  section: Header
+  label: Study name
+  graphql: studyByStudyShortName.study_name
+  shown: 'Yes'
+  ui: src/pages/studyDetail/studyDetailView.js
+- page: Study Detail
+  section: Header
+  label: Associated Participants
+  graphql: studyByStudyShortName.participant_count
+  shown: 'Yes'
+  ui: src/pages/studyDetail/studyDetailView.js
+  auto_notes: false
+  note: Number of participants in the study
+- page: Study Detail
+  section: Overview tab
+  label: Study Name
+  graphql: studyByStudyShortName.study_name
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/overview.js
+- page: Study Detail
+  section: Overview tab
+  label: Study Description
+  graphql: studyByStudyShortName.study_description
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/overview.js
+- page: Study Detail
+  section: Overview tab
+  label: Study Type
+  graphql: studyByStudyShortName.study_type
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/overview.js
+- page: Study Detail
+  section: Overview tab
+  label: Study Accession
+  graphql: studyByStudyShortName.study_accession
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/overview.js
+- page: Study Detail
+  section: Overview tab
+  label: Dates of Conduct
+  graphql: studyByStudyShortName.dates_of_conduct
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/overview.js
+- page: Study Detail
+  section: Overview tab
+  label: Associated Links
+  graphql: studyByStudyShortName.associated_links.associated_link_name
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/overview.js
+  note: Link text; the target is associated_link_url
+- page: Study Detail
+  section: Overview tab
+  label: Diagnoses
+  graphql: studyDiagnosisByStudyShortName.ctep_disease_terms
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/overview.js
+- page: Study Detail
+  section: Overview tab
+  label: Participant File Types
+  graphql: StudyDataFileByStudyShortName.list_type
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/overview.js
+- page: Study Detail
+  section: Overview tab
+  label: Biospecimen profile chart
+  graphql: StudySpecimenByStudyShortName
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/components/BiospecimenProfile/BiospecimenProfile.js
+  note: Counts of specimens by type and by timepoint
+- page: Study Detail
+  section: Overview tab
+  label: 'Image Collections: collection'
+  graphql: studyByStudyShortName.image_collection.image_collection_name
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/overview.js
+- page: Study Detail
+  section: Overview tab
+  label: 'Image Collections: repository'
+  graphql: studyByStudyShortName.image_collection.repository_name
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/overview.js
+- page: Study Detail
+  section: Overview tab
+  label: 'Image Collections: image types'
+  graphql: studyByStudyShortName.image_collection.image_type_included
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/overview.js
+- page: Study Detail
+  section: Overview tab
+  label: Available Downloads (zip files)
+  graphql: studyZipFileQuery.zip_files.data_file_name
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/overview/components/AvailableDownloads/AvailableDownloads.js
+- page: Study Detail
+  section: Publications tab
+  label: Title
+  graphql: publicationInfo.publication_title
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/publications/PublicationsView.js
+- page: Study Detail
+  section: Publications tab
+  label: Authorship
+  graphql: publicationInfo.authorship
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/publications/PublicationsView.js
+- page: Study Detail
+  section: Publications tab
+  label: Year of Publication
+  graphql: publicationInfo.year_of_publication
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/publications/PublicationsView.js
+- page: Study Detail
+  section: Publications tab
+  label: Journal
+  graphql: publicationInfo.journal_citation
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/publications/PublicationsView.js
+- page: Study Detail
+  section: Publications tab
+  label: DOI
+  graphql: publicationInfo.digital_object_id
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/publications/PublicationsView.js
+- page: Study Detail
+  section: Publications tab
+  label: PubMed ID
+  graphql: publicationInfo.pubmed_id
+  shown: 'Yes'
+  ui: src/pages/studyDetail/views/publications/PublicationsView.js
+- page: Study Detail
+  section: Clinical Data tab
+  label: Clinical Data Nodes
+  graphql: null
+  shown: 'Yes'
+  ui: src/bento/studyDetailData.js:604
+  ui_computed: 'Fixed list in the page config: Diagnosis, Participant Status, Therapy, Surgery, Radiotherapy'
+- page: Study Detail
+  section: Clinical Data tab
+  label: Definition
+  graphql: null
+  shown: 'Yes'
+  ui: src/bento/studyDetailData.js:612
+  ui_computed: Fixed text in the page config
+- page: Study Detail
+  section: Clinical Data tab
+  label: Participants
+  graphql: clinicalData.diagnosisParticipantCount
+  shown: 'Yes'
+  ui: src/bento/studyDetailData.js:620
+  note: Number of participants with at least one record of that node. Diagnosis shown; each node has its own field (participantStatusParticipantCount, and so on)
+  auto_notes: false
+- page: Study Detail
+  section: Clinical Data tab
+  label: Records
+  graphql: clinicalData.diagnosisNodeCount
+  shown: 'Yes'
+  ui: src/bento/studyDetailData.js:629
+  note: Number of records of that node. Diagnosis shown; each node has its own field (participantStatusNodeCount, and so on)
+  auto_notes: false
+- page: Study Detail
+  section: Clinical Data tab
+  label: CSV
+  graphql: clinicalData.diagnosisNodeData
+  shown: 'Yes'
+  ui: src/bento/studyDetailData.js:638
+  note: Download of that node's records; columns are set by diagnosisNodeMetadata and its siblings in the page config
+  known_issue: The backend also reads date_of_diagnosis_original and date_of_diagnosis_unit, which are not diagnosis properties in the model
+- page: Explore
+  section: Filter panel
+  label: Study
+  graphql: searchParticipants.filterParticipantCountByStudyShortName
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:34
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: Diagnosis
+  graphql: searchParticipants.filterParticipantCountByCtepDiseaseTerm
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:47
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: Sex
+  graphql: searchParticipants.filterParticipantCountBySex
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:89
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: Race
+  graphql: searchParticipants.filterParticipantCountByRace
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:102
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: Ethnicity
+  graphql: searchParticipants.filterParticipantCountByEthnicity
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:115
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: Carcinogen Exposure
+  graphql: searchParticipants.filterParticipantCountByCarcinogenExposure
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:128
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: Therapy
+  graphql: searchParticipants.filterParticipantCountBySingleTherapyCombination
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:141
+  note: Each participant's therapy names, sorted and joined into one combination
+  auto_notes: false
+- page: Explore
+  section: Filter panel
+  label: Therapy Type
+  graphql: searchParticipants.filterParticipantCountByTherapyType
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:156
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: Therapy Category
+  graphql: searchParticipants.filterParticipantCountByTherapyCategory
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:170
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: Best Response
+  graphql: searchParticipants.filterParticipantCountByBestResponseToTherapy
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:184
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: Anatomical Collection Site
+  graphql: searchParticipants.filterSpecimenCountByAnatomicalCollectionSite
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:198
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: Tissue Category
+  graphql: searchParticipants.filterSpecimenCountByTissueCategory
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:211
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: Collection Timepoint
+  graphql: searchParticipants.filterParticipantCountByAssessmentTimepoint
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:224
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: File Type
+  graphql: searchParticipants.filterDataFileCountByDataFileType
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:237
+  note: Filter values with counts
+- page: Explore
+  section: Filter panel
+  label: File Format
+  graphql: searchParticipants.filterDataFileCountByDataFileFormat
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:250
+  note: Filter values with counts
+- page: Explore
+  section: Charts
+  label: Diagnosis
+  graphql: searchParticipants.participantCountByCtepDiseaseTerm
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:300
+  note: Chart of participant counts per value
+- page: Explore
+  section: Charts
+  label: Sex
+  graphql: searchParticipants.participantCountBySex
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:306
+  note: Chart of participant counts per value
+- page: Explore
+  section: Charts
+  label: Race
+  graphql: searchParticipants.participantCountByRace
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:312
+  note: Chart of participant counts per value
+- page: Explore
+  section: Charts
+  label: Therapy
+  graphql: searchParticipants.participantCountByTherapy
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:318
+  note: Chart of participant counts per therapy name
+  auto_notes: false
+- page: Explore
+  section: Charts
+  label: Biospecimens & Timepoints
+  graphql: searchParticipants.timepointsAndBiospecimensTypes
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:324
+  note: Chart of biospecimen counts by collection timepoint and specimen type
+- page: Explore
+  section: Charts
+  label: Files
+  graphql: searchParticipants.dataFileCountByDataFileType
+  shown: 'Yes'
+  ui: src/bento/dashTemplate.js:335
+  note: Chart of file counts per file type
+- page: Explore
+  section: Participants tab
+  label: Participant ID
+  graphql: participantOverview.participant_id
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1326
+- page: Explore
+  section: Participants tab
+  label: Diagnosis
+  graphql: participantOverview.ctep_disease_term
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1337
+- page: Explore
+  section: Participants tab
+  label: Stage of Disease
+  graphql: participantOverview.stage_of_disease
+  shown: Hidden by default
+  ui: src/bento/dashboardTabData.js:1344
+- page: Explore
+  section: Participants tab
+  label: Tumor Grade
+  graphql: participantOverview.tumor_grade
+  shown: Hidden by default
+  ui: src/bento/dashboardTabData.js:1351
+- page: Explore
+  section: Participants tab
+  label: Age at Enrollment
+  graphql: participantOverview.age_at_enrollment
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1358
+- page: Explore
+  section: Participants tab
+  label: Sex
+  graphql: participantOverview.sex
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1365
+- page: Explore
+  section: Participants tab
+  label: Race
+  graphql: participantOverview.race
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1372
+- page: Explore
+  section: Participants tab
+  label: Ethnicity
+  graphql: participantOverview.ethnicity
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1381
+- page: Explore
+  section: Participants tab
+  label: Carcinogen Exposure
+  graphql: participantOverview.carcinogen_exposure
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1388
+- page: Explore
+  section: Participants tab
+  label: Therapy
+  graphql: participantOverview.therapy_name
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1397
+- page: Explore
+  section: Participants tab
+  label: Therapy Category
+  graphql: participantOverview.therapy_category
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1406
+- page: Explore
+  section: Participants tab
+  label: Best Response
+  graphql: participantOverview.best_response_to_therapy
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1415
+- page: Explore
+  section: Biospecimens tab
+  label: Participant ID
+  graphql: biospecimenOverview.participant_id
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1485
+- page: Explore
+  section: Biospecimens tab
+  label: Diagnosis
+  graphql: biospecimenOverview.ctep_disease_term
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1496
+- page: Explore
+  section: Biospecimens tab
+  label: Stage of Disease
+  graphql: biospecimenOverview.stage_of_disease
+  shown: Hidden by default
+  ui: src/bento/dashboardTabData.js:1503
+- page: Explore
+  section: Biospecimens tab
+  label: Primary Site
+  graphql: biospecimenOverview.primary_disease_site
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1510
+- page: Explore
+  section: Biospecimens tab
+  label: Biospecimen ID
+  graphql: biospecimenOverview.specimen_id
+  shown: Hidden by default
+  ui: src/bento/dashboardTabData.js:1518
+  known_issue: 'Hidden column: the UI asks for specimen_id, but the index has no specimen_id field, so the column is empty if shown'
+- page: Explore
+  section: Biospecimens tab
+  label: Specimen Record ID
+  graphql: biospecimenOverview.specimen_record_id
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1525
+- page: Explore
+  section: Biospecimens tab
+  label: Anatomical Collection Site
+  graphql: biospecimenOverview.anatomical_collection_site
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1532
+- page: Explore
+  section: Biospecimens tab
+  label: Tissue Category
+  graphql: biospecimenOverview.tissue_category
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1539
+- page: Explore
+  section: Biospecimens tab
+  label: Collection Timepoint
+  graphql: biospecimenOverview.assessment_timepoint
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1546
+- page: Explore
+  section: Files tab
+  label: Study Accession
+  graphql: fileOverview.study_accession
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1602
+- page: Explore
+  section: Files tab
+  label: File Name
+  graphql: fileOverview.data_file_name
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1614
+- page: Explore
+  section: Files tab
+  label: Format
+  graphql: fileOverview.data_file_format
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1621
+- page: Explore
+  section: Files tab
+  label: File Type
+  graphql: fileOverview.data_file_type
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1628
+- page: Explore
+  section: Files tab
+  label: Size
+  graphql: fileOverview.data_file_size
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1635
+- page: Explore
+  section: Files tab
+  label: Description
+  graphql: fileOverview.data_file_description
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1644
+- page: Explore
+  section: Files tab
+  label: Access
+  graphql: null
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1651
+  ui_computed: Download button built by the page from data_file_uuid, data_file_size, and data_file_format
+- page: Explore
+  section: Files tab
+  label: Biospecimen ID
+  graphql: fileOverview.specimen_id
+  shown: Hidden by default
+  ui: src/bento/dashboardTabData.js:1681
+  known_issue: 'Hidden column: the UI asks for specimen_id, but the index has no specimen_id field, so the column is empty if shown'
+- page: Explore
+  section: Files tab
+  label: Specimen Record ID
+  graphql: fileOverview.specimen_record_id
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1688
+- page: Explore
+  section: Files tab
+  label: Participant ID
+  graphql: fileOverview.participant_id
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1695
+- page: Explore
+  section: Files tab
+  label: Diagnosis
+  graphql: fileOverview.ctep_disease_term
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1706
+- page: Explore
+  section: Study Files tab
+  label: File Name
+  graphql: fileOverview.data_file_name
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1763
+- page: Explore
+  section: Study Files tab
+  label: File Type
+  graphql: fileOverview.data_file_type
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1770
+- page: Explore
+  section: Study Files tab
+  label: Format
+  graphql: fileOverview.data_file_format
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1777
+- page: Explore
+  section: Study Files tab
+  label: Size
+  graphql: fileOverview.data_file_size
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1784
+- page: Explore
+  section: Study Files tab
+  label: Description
+  graphql: fileOverview.data_file_description
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1793
+- page: Explore
+  section: Study Files tab
+  label: Access
+  graphql: null
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1800
+  ui_computed: Download button built by the page from data_file_uuid, data_file_size, and data_file_format
+- page: Explore
+  section: Study Files tab
+  label: Study Accession
+  graphql: fileOverview.study_accession
+  shown: 'Yes'
+  ui: src/bento/dashboardTabData.js:1829
+- page: Explore
+  section: Study Files tab
+  label: File UUID
+  graphql: fileOverview.data_file_uuid
+  shown: Hidden by default
+  ui: src/bento/dashboardTabData.js:1841
+- page: Participant Detail
+  section: Associated Biospecimens table
+  label: Specimen ID
+  graphql: biospecimenOverview.specimen_record_id
+  shown: 'Yes'
+  ui: src/bento/participantDetailData.js:18
+- page: Participant Detail
+  section: Associated Biospecimens table
+  label: Specimen Type
+  graphql: biospecimenOverview.specimen_type
+  shown: 'Yes'
+  ui: src/bento/participantDetailData.js:19
+- page: Participant Detail
+  section: Associated Biospecimens table
+  label: Specimen Category
+  graphql: biospecimenOverview.specimen_category
+  shown: 'Yes'
+  ui: src/bento/participantDetailData.js:20
+- page: Participant Detail
+  section: Associated Biospecimens table
+  label: Collection Site
+  graphql: biospecimenOverview.anatomical_collection_site
+  shown: 'Yes'
+  ui: src/bento/participantDetailData.js:21
+- page: Participant Detail
+  section: Associated Biospecimens table
+  label: Assessment Timepoint
+  graphql: biospecimenOverview.assessment_timepoint
+  shown: 'Yes'
+  ui: src/bento/participantDetailData.js:22
+- page: Participant Detail
+  section: Associated Files table
+  label: File Name
+  graphql: fileOverview.data_file_name
+  shown: 'Yes'
+  ui: src/bento/participantDetailData.js:28
+- page: Participant Detail
+  section: Associated Files table
+  label: File Type
+  graphql: fileOverview.data_file_type
+  shown: 'Yes'
+  ui: src/bento/participantDetailData.js:29
+- page: Participant Detail
+  section: Associated Files table
+  label: File Format
+  graphql: fileOverview.data_file_format
+  shown: 'Yes'
+  ui: src/bento/participantDetailData.js:30
+- page: Participant Detail
+  section: Associated Files table
+  label: File Size
+  graphql: fileOverview.data_file_size
+  shown: 'Yes'
+  ui: src/bento/participantDetailData.js:31
+- page: Participant Detail
+  section: Associated Files table
+  label: File Description
+  graphql: fileOverview.data_file_description
+  shown: 'Yes'
+  ui: src/bento/participantDetailData.js:32
+- page: Participant Detail
+  section: Header
+  label: Participant ID
+  graphql: participantOverview.participant_id
+  shown: 'Yes'
+  ui: src/pages/participantDetail/components/HeaderPanel.js
+- page: Participant Detail
+  section: 'Header: Demographics'
+  label: Age at Enrollment
+  graphql: participantOverview.age_at_enrollment
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+- page: Participant Detail
+  section: 'Header: Demographics'
+  label: Race
+  graphql: participantOverview.race
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+- page: Participant Detail
+  section: 'Header: Demographics'
+  label: Ethnicity
+  graphql: participantOverview.ethnicity
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+- page: Participant Detail
+  section: 'Header: Demographics'
+  label: Sex
+  graphql: participantOverview.sex
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+- page: Participant Detail
+  section: 'Header: Demographics'
+  label: Survival Status
+  graphql: participantOverview.survival_status
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+- page: Participant Detail
+  section: 'Header: Diagnosis'
+  label: Primary Diagnosis
+  graphql: participantOverview.ctep_disease_term
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+  note: Labeled Primary Diagnosis, but the page fills it with ctep_disease_term, the same value as Diagnosis on Explore
+- page: Participant Detail
+  section: 'Header: Diagnosis'
+  label: Primary Disease Site
+  graphql: biospecimenOverview.primary_disease_site
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+  note: Taken from the participant's first biospecimen row
+- page: Participant Detail
+  section: 'Header: Diagnosis'
+  label: Stage of Disease
+  graphql: participantOverview.stage_of_disease
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+- page: Participant Detail
+  section: 'Header: Therapy'
+  label: Therapy Name
+  graphql: participantOverview.therapy_name
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+- page: Participant Detail
+  section: 'Header: Therapy'
+  label: Therapy Type
+  graphql: participantOverview.therapy_type
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+- page: Participant Detail
+  section: 'Header: Therapy'
+  label: Therapy Category
+  graphql: participantOverview.therapy_category
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+- page: Participant Detail
+  section: 'Header: Therapy'
+  label: Current Response
+  graphql: participantOverview.current_response_to_therapy
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+- page: Participant Detail
+  section: 'Header: Therapy'
+  label: Best Response
+  graphql: participantOverview.best_response_to_therapy
+  shown: 'Yes'
+  ui: src/pages/participantDetail/participantDetailController.js
+- page: Cart
+  section: My Files table
+  label: File Name
+  graphql: filesInList.data_file_name
+  shown: 'Yes'
+  ui: src/bento/fileCentricCartWorkflowData.js:247
+- page: Cart
+  section: My Files table
+  label: Format
+  graphql: filesInList.data_file_format
+  shown: 'Yes'
+  ui: src/bento/fileCentricCartWorkflowData.js:254
+- page: Cart
+  section: My Files table
+  label: File Type
+  graphql: filesInList.data_file_type
+  shown: 'Yes'
+  ui: src/bento/fileCentricCartWorkflowData.js:261
+- page: Cart
+  section: My Files table
+  label: Size
+  graphql: filesInList.data_file_size
+  shown: 'Yes'
+  ui: src/bento/fileCentricCartWorkflowData.js:268
+- page: Cart
+  section: My Files table
+  label: Description
+  graphql: filesInList.data_file_description
+  shown: 'Yes'
+  ui: src/bento/fileCentricCartWorkflowData.js:277
+- page: Cart
+  section: My Files table
+  label: Biospecimen ID
+  graphql: filesInList.specimen_id
+  shown: Hidden by default
+  ui: src/bento/fileCentricCartWorkflowData.js:284
+  known_issue: 'Hidden column: the UI asks for specimen_id, but the index has no specimen_id field, so the column is empty if shown'
+- page: Cart
+  section: My Files table
+  label: Specimen Record ID
+  graphql: filesInList.specimen_record_id
+  shown: 'Yes'
+  ui: src/bento/fileCentricCartWorkflowData.js:291
+- page: Cart
+  section: My Files table
+  label: Participant ID
+  graphql: filesInList.participant_id
+  shown: 'Yes'
+  ui: src/bento/fileCentricCartWorkflowData.js:298
+- page: Search
+  section: Participant result card
+  label: Participant ID
+  graphql: globalSearch.participants.participant_id
+  shown: 'Yes'
+  ui: src/pages/search/Cards/participant/ParticipantCard.js
+- page: Search
+  section: Participant result card
+  label: Study
+  graphql: globalSearch.participants.study_short_name
+  shown: 'Yes'
+  ui: src/pages/search/Cards/participant/ParticipantCard.js
+- page: Search
+  section: Participant result card
+  label: Diagnosis
+  graphql: globalSearch.participants.ctep_disease_term
+  shown: 'Yes'
+  ui: src/pages/search/Cards/participant/ParticipantCard.js
+- page: Search
+  section: Participant result card
+  label: Age at Enrollment
+  graphql: globalSearch.participants.age_at_enrollment
+  shown: 'Yes'
+  ui: src/pages/search/Cards/participant/ParticipantCard.js
+- page: Search
+  section: Participant result card
+  label: Sex
+  graphql: globalSearch.participants.sex
+  shown: 'Yes'
+  ui: src/pages/search/Cards/participant/ParticipantCard.js
+- page: Search
+  section: Participant result card
+  label: Race
+  graphql: globalSearch.participants.race
+  shown: 'Yes'
+  ui: src/pages/search/Cards/participant/ParticipantCard.js
+- page: Search
+  section: Participant result card
+  label: Ethnicity
+  graphql: globalSearch.participants.ethnicity
+  shown: 'Yes'
+  ui: src/pages/search/Cards/participant/ParticipantCard.js
+- page: Search
+  section: Participant result card
+  label: Therapy
+  graphql: globalSearch.participants.therapy_name
+  shown: 'Yes'
+  ui: src/pages/search/Cards/participant/ParticipantCard.js
+- page: Search
+  section: Biospecimen result card
+  label: Biospecimen ID
+  graphql: globalSearch.biospecimens.specimen_record_id
+  shown: 'Yes'
+  ui: src/pages/search/Cards/biospecimen/BiospecimenCard.js
+- page: Search
+  section: Biospecimen result card
+  label: Participant
+  graphql: globalSearch.biospecimens.participant_id
+  shown: 'Yes'
+  ui: src/pages/search/Cards/biospecimen/BiospecimenCard.js
+- page: Search
+  section: Biospecimen result card
+  label: Diagnosis
+  graphql: globalSearch.biospecimens.ctep_disease_term
+  shown: 'Yes'
+  ui: src/pages/search/Cards/biospecimen/BiospecimenCard.js
+- page: Search
+  section: Biospecimen result card
+  label: Parent biospecimen
+  graphql: globalSearch.biospecimens.specimen_type
+  shown: 'Yes'
+  ui: src/pages/search/Cards/biospecimen/BiospecimenCard.js
+- page: Search
+  section: Biospecimen result card
+  label: Tissue category
+  graphql: globalSearch.biospecimens.tissue_category
+  shown: 'Yes'
+  ui: src/pages/search/Cards/biospecimen/BiospecimenCard.js
+- page: Search
+  section: Biospecimen result card
+  label: Anatomical collection site
+  graphql: globalSearch.biospecimens.anatomical_collection_site
+  shown: 'Yes'
+  ui: src/pages/search/Cards/biospecimen/BiospecimenCard.js
+- page: Search
+  section: Biospecimen result card
+  label: Collection timepoint
+  graphql: globalSearch.biospecimens.assessment_timepoint
+  shown: 'Yes'
+  ui: src/pages/search/Cards/biospecimen/BiospecimenCard.js
+- page: Stats bar
+  section: On Explore, Study Detail, Participant Detail, and Program Details
+  label: Studies
+  graphql: searchParticipants.numberOfStudies
+  shown: 'Yes'
+  ui: src/bento/globalStatsData.js
+- page: Stats bar
+  section: On Explore, Study Detail, Participant Detail, and Program Details
+  label: Participants
+  graphql: searchParticipants.numberOfParticipants
+  shown: 'Yes'
+  ui: src/bento/globalStatsData.js
+- page: Stats bar
+  section: On Explore, Study Detail, Participant Detail, and Program Details
+  label: Diagnoses
+  graphql: searchParticipants.numberOfDiagnoses
+  shown: 'Yes'
+  ui: src/bento/globalStatsData.js
+- page: Stats bar
+  section: On Explore, Study Detail, Participant Detail, and Program Details
+  label: Therapies
+  graphql: searchParticipants.numberOfTherapies
+  shown: 'Yes'
+  ui: src/bento/globalStatsData.js
+- page: Stats bar
+  section: On Explore, Study Detail, Participant Detail, and Program Details
+  label: Biospecimens
+  graphql: searchParticipants.numberOfSpecimens
+  shown: 'Yes'
+  ui: src/bento/globalStatsData.js
+- page: Stats bar
+  section: On Explore, Study Detail, Participant Detail, and Program Details
+  label: Files
+  graphql: searchParticipants.numberOfFiles
+  shown: 'Yes'
+  ui: src/bento/globalStatsData.js

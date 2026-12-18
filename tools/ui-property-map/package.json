@@ -1,0 +1,11 @@
+{
+  "name": "ctdc-ui-property-map",
+  "private": true,
+  "description": "Reads crdc-ctdc-ui page configs and GraphQL queries for the UI property map generator",
+  "type": "module",
+  "dependencies": {
+    "@babel/parser": "^7.26.0",
+    "@babel/traverse": "^7.26.0",
+    "graphql": "^16.9.0"
+  }
+}

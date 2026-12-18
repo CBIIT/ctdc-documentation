@@ -301,10 +301,11 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 2. **Engineering:** merge the RC into **`main`** (tagged) **and `develop`**; **delete the release branch**.
 3. **Engineering:** OpenSearch restore **only if required**; verify data alignment.
 4. **TPM:** mark the release's **Fix Version Released** in Jira; generate + publish **release notes** to GitHub from the [Release Notes Template](./release-notes-template.md).
-5. **TPM:** run the **Release Tagging Hygiene Checklist** (SKILL.md Section 13). **Verify before you count**: script tallies over raw Jira JSON, `resolutiondate` as the authoritative completion signal.
-6. **TPM:** courtesy email to the full leadership list; **FNL:** Todd Pihl, John Otridge, Mark Jensen; **CBIIT:** Erika Kim, Tanja Davidsen, Esmeralda Casas-Silva (Emi, CTDC Federal Lead).
-7. **TPM:** production announcement in the NCI CRDC `#tech_channel` (SKILL.md Section 14).
-8. **TPM:** engage the **CRDC communications team**.
+5. **TPM:** regenerate the **[UI Property Map](../ui-property-map/README.md)** for the released frontend and backend versions (`tools/ui-property-map/`), fix any rows it flags, and commit the CSV.
+6. **TPM:** run the **Release Tagging Hygiene Checklist** (SKILL.md Section 13). **Verify before you count**: script tallies over raw Jira JSON, `resolutiondate` as the authoritative completion signal.
+7. **TPM:** courtesy email to the full leadership list; **FNL:** Todd Pihl, John Otridge, Mark Jensen; **CBIIT:** Erika Kim, Tanja Davidsen, Esmeralda Casas-Silva (Emi, CTDC Federal Lead).
+8. **TPM:** production announcement in the NCI CRDC `#tech_channel` (SKILL.md Section 14).
+9. **TPM:** engage the **CRDC communications team**.
 
 **Definition of Done:** all user-story requirements implemented + tested; all Design QA addressed or deprioritized to backlog; RC tagged on `main`, deployed to Stage + Prod, merged back to `develop`, release branch deleted.
 
@@ -444,3 +445,4 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 | v12.3 (2026-11-30) | New *What a ticket records at Ready for QA Testing*: Service Build Version and GitHub Release Tag on every code ticket, plus OpenSearch Snapshot and Memgraph Backup; QA checks the tag's `versions.yaml` covers the ticket's builds before testing; kept in lockstep with ICDC playbook v3.3. | Gina Kuffel |
 | v12.4 (2026-11-30) | Standing Slack channels replace per-release channels, kept in lockstep with ICDC: `#ctdc-software-releases` for every release and hot fix, `#ctdc-security` for scan intake and triage; Phase 0 posts a release kickoff instead of creating a channel. | Gina Kuffel |
 | v12.5 (2026-11-30) | `#ctdc-software-releases` is now the renamed `#cmb-v6-software-release` channel (`C0CM323N8EL`); the empty channel created earlier the same day was archived. | Gina Kuffel |
+| v12.6 (2026-12-18) | Close-out gains a step to regenerate the UI Property Map for the released versions. | Gina Kuffel |
