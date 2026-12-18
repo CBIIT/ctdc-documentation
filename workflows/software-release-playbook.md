@@ -62,20 +62,20 @@ Before a ticket moves to *Ready for QA Testing*, the developer records:
 
 ### Beta → Release Candidate → Gamma (release maturity)
 
-**The core mental model.** Development never stops. Between production releases, the team is continuously building, iterating, and pushing new incremental builds — first to **dev**, then to **qa** for QA to test. **Every one of these internal builds is a "beta release."** They are "perpetual beta": each new build just increments the **build number** (the 4th digit), and they stay on dev + qa. Betas are *never* pushed to stage or prod.
+**The core mental model.** Development never stops. Between production releases, the team is continuously building, iterating, and pushing new incremental builds: first to **dev**, then to **qa** for QA to test. **Every one of these internal builds is a "beta release."** They are "perpetual beta": each new build just increments the **build number** (the 4th digit), and they stay on dev + qa. Betas are *never* pushed to stage or prod.
 
-Only when a beta build is stable and complete enough — after Feature Freeze and Code Freeze — does the team **identify it as the Release Candidate (RC)**. The RC is the single beta build chosen to become the release. Only the RC is promoted up the rest of the ladder: to **stage**, then to **prod**. Once it passes all verification there, that RC becomes the **gamma release** — the final, stable, public production build.
+Only when a beta build is stable and complete enough (after Feature Freeze and Code Freeze) does the team **identify it as the Release Candidate (RC)**. The RC is the single beta build chosen to become the release. Only the RC is promoted up the rest of the ladder: to **stage**, then to **prod**. Once it passes all verification there, that RC becomes the **gamma release**: the final, stable, public production build.
 
 In short: **beta = the many internal builds we test on dev/qa; gamma = the one build we promote all the way to prod.** The RC is the hand-off point between them.
 
 | Environment | Release maturity |
 |---|---|
-| **dev** | Beta (internal) — newest builds land here first |
-| **qa** | Beta (internal) — QA tests every beta build |
-| **stage** | **Release Candidate (RC)** — the chosen beta, promoted for pre-prod validation |
-| **prod** | **Gamma** — the final released build |
+| **dev** | Beta (internal): newest builds land here first |
+| **qa** | Beta (internal): QA tests every beta build |
+| **stage** | **Release Candidate (RC)**: the chosen beta, promoted for pre-prod validation |
+| **prod** | **Gamma**: the final released build |
 
-**Versioning walk-through (`major.minor.patch.build`).** Say production currently runs **`1.3.0.31`** — that was last cycle's gamma (build 31 of the 1.3.0 line). Starting the next cycle, the release version bumps per SemVer based on what's going in — here a **minor** bump for new features, `1.3.0 → 1.4.0`. The first internal build is **`1.4.0.1`**. Through the sprints, every new beta build increments the build number: **`1.4.0.2`, `1.4.0.3`, … `1.4.0.x`** — all betas, all on dev/qa. When `1.4.0.x` is deemed ready, it's identified as the RC, promoted to stage → prod, and becomes the next **gamma release**. *(The one exception, and it's uncommon: a **release-blocker fix** bumps the **patch** — the 3rd digit — of the RC, not the build number, e.g. `1.4.0.x → 1.4.1.x`. Everything else through the cycle just moves the build number.)*
+**Versioning walk-through (`major.minor.patch.build`).** Say production currently runs **`1.3.0.31`**: that was last cycle's gamma (build 31 of the 1.3.0 line). Starting the next cycle, the release version bumps per SemVer based on what's going in: here a **minor** bump for new features, `1.3.0 → 1.4.0`. The first internal build is **`1.4.0.1`**. Through the sprints, every new beta build increments the build number: **`1.4.0.2`, `1.4.0.3`, … `1.4.0.x`**: all betas, all on dev/qa. When `1.4.0.x` is deemed ready, it's identified as the RC, promoted to stage → prod, and becomes the next **gamma release**. *(The one exception, and it's uncommon: a **release-blocker fix** bumps the **patch** (the 3rd digit) of the RC, not the build number, e.g. `1.4.0.x → 1.4.1.x`. Everything else through the cycle just moves the build number.)*
 
 ### Bugs Parking Lot & triage
 
@@ -85,9 +85,9 @@ In short: **beta = the many internal builds we test on dev/qa; gamma = the one b
 
 ### Semantic Versioning (semver.org, `x.y.z`)
 
-- **Major (`x`)** — incompatible/breaking change (e.g., removing an operation). `1.2.4 → 2.0.0`.
-- **Minor (`y`)** — new functionality, backward-compatible (e.g., a new feature). `1.2.4 → 1.3.0`.
-- **Patch (`z`)** — backward-compatible bug fix. `1.2.4 → 1.2.5`. Release-blocker fixes bump the patch (`z+1`).
+- **Major (`x`)**: incompatible/breaking change (e.g., removing an operation). `1.2.4 → 2.0.0`.
+- **Minor (`y`)**: new functionality, backward-compatible (e.g., a new feature). `1.2.4 → 1.3.0`.
+- **Patch (`z`)**: backward-compatible bug fix. `1.2.4 → 1.2.5`. Release-blocker fixes bump the patch (`z+1`).
 - **Build (the fourth number)**: the Jenkins build counter. It goes up on every build and never marks a release on its own.
 
 **Version rules for every microservice:**
@@ -125,11 +125,11 @@ Four scheduled milestones. The Roadmap deck sets dates; the Charter sets the min
 | **Feature Freeze** | Start of the Testing Sprint (~T-3 wks) | All user stories complete; **no new feature work**. Bugs may still be reported/triaged. Opens the bug-fix window. | Initial RC testing **≥ 5 business days** |
 | **Code Freeze** | ~T-2 wks | **Entire codebase frozen.** Clean RC build to QA; only release-blocker fixes allowed after. | Full regression on QA **≥ 3–5 business days** |
 | **Stage Deployment** | ~T-1 wk | RC promoted to Stage after QA regression passes. Final Design QA must be complete by now. | Full regression on Stage **≥ 2 business days** |
-| **Release (Gamma)** | T-0 | QA signs off; deploy to production. Remaining low bugs are "acceptable." | — |
+| **Release (Gamma)** | T-0 | QA signs off; deploy to production. Remaining low bugs are "acceptable." | n/a |
 
 > **The release date floats.** Any **release-blocker fix resets the QA clock**: an additional **3–5 business days** of full regression on the new build, pushing the release date out. Communicate slips in the release channel.
 
-**Feature Freeze vs. Code Freeze — plainly:** Feature Freeze = "stop adding *features*" (scope locked, bugs still fixable). Code Freeze = "stop changing *anything*" (features *and* bugs closed; only regression + release-blocker fixes after). Roadmap effort bars (Q3 2026 example): ~10 days Feature→Code, ~5 + ~5 days after.
+**Feature Freeze vs. Code Freeze: plainly:** Feature Freeze = "stop adding *features*" (scope locked, bugs still fixable). Code Freeze = "stop changing *anything*" (features *and* bugs closed; only regression + release-blocker fixes after). Roadmap effort bars (Q3 2026 example): ~10 days Feature→Code, ~5 + ~5 days after.
 
 ---
 
@@ -145,7 +145,7 @@ Not every component bumps every release; the dashboard **Release Info** tab reco
 | **Auth** | `CBIIT/crdc-ctdc-authn` | NIH Researcher Auth Service (RAS) login at IAL2, sessions, and RAS Passport handling (since 1.2.0.4; replaced the eRA Commons login) |
 | **Interoperation** | `CBIIT/crdc-ctdc-interoperation` (`main`) | Cross-commons interoperation service |
 | **DMN Core** | `CBIIT/Data-Model-Navigator` (`main`) | Data Model Navigator (embedded); shared Bento component |
-| **DMN Standalone** | *(confirm — likely the same `Data-Model-Navigator` repo, standalone build)* | Data Model Navigator (standalone) |
+| **DMN Standalone** | *(confirm: likely the same `Data-Model-Navigator` repo, standalone build)* | Data Model Navigator (standalone) |
 | **OpenSearch DB backup** | *(internal)* | Snapshot version when a restore is required (also the rollback point) |
 
 **Release Info tab fields:** Expected Production Release Date · Build Date · Release Package Number · FE/BE/File Service/Auth/Interoperation versions · OpenSearch backup version · DMN Standalone · DMN Core · Release Blockers Identified · Regression Test Status on QA.
@@ -180,9 +180,9 @@ The TPM is the single authorization pivot; no untested build jumps a tier.
 | Artifact | Where | Role |
 |---|---|---|
 | **Team Charter** | SharePoint (Build, Deploy & Release Process) | The rules (top authority) |
-| **This playbook** | `claude/workflows/software-release-playbook.md` | The runbook (process) |
-| **Release ticket templates** | `claude/templates/release-ticket-templates.md` | Clone-source spec for the recurring release tickets |
-| **Release notes template** | `claude/templates/release-notes-template.md` | Scope derivation, structure, and style for the GitHub release notes |
+| **This playbook** | `workflows/software-release-playbook.md` | The runbook (process) |
+| **Release ticket templates** | `templates/release-ticket-templates.md` | Clone-source spec for the recurring release tickets |
+| **Release notes template** | `templates/release-notes-template.md` | Scope derivation, structure, and style for the GitHub release notes |
 | **Release Roadmap deck** | `.pptx`, produced at kickoff | The **schedule**: freeze dates + sprint plan |
 | **Release Dashboard** | Cloned per release from `CTDC_Release_Dashboard_MASTER.xlsx` | The per-release **instrument** |
 | **Release channel** | `#ctdc-software-releases` (`C0CM323N8EL`) | Standing channel for every release and hot fix: RC coordination, build announcements, and **bug reporting/triage while a RC is being prepared** |
@@ -190,10 +190,10 @@ The TPM is the single authorization pivot; no untested build jumps a tier.
 | **Bug intake channel** | `#ctdc-test-questions` | **Default channel for all bug reporting and triage** (except during RC preparation) |
 | **Final Design QA epic** | Jira, one per RC (example: **CTDC-2130**) | Design + 508 findings; discrepancies filed as linked bugs |
 | **CTDC operational skill** | `SKILL.md` | Umbrella SOP: JQL, deck standards, roster, Slack |
-| **Release Tagging Hygiene Checklist** | `SKILL.md` §13 | Pre-announce Fix Version and Developer-field verification, with JQL |
-| **Release scope query** | `SKILL.md` §4 | One Fix Version per release: the full scope |
+| **Release Tagging Hygiene Checklist** | `SKILL.md` Section 13 | Pre-announce Fix Version and Developer-field verification, with JQL |
+| **Release scope query** | `SKILL.md` Section 4 | One Fix Version per release: the full scope |
 | **`versions.yaml`** | CTDC's deployment repository, at the deployed package's tag | The exact version of every microservice in a Deployment Package |
-| **Demo deck / Slack announce** | `SKILL.md` §11–12 / §14 | Demo Day deck + prod announcement format |
+| **Demo deck / Slack announce** | `SKILL.md` Section 11–12 / Section 14 | Demo Day deck + prod announcement format |
 
 ---
 
@@ -228,7 +228,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 |---|---|---|
 | `#ctdc-software-releases` (`C0CM323N8EL`) | CTDC Slack | **Standing release channel** for every software release and hot fix (renamed from `#cmb-v6-software-release` on 2026-11-30, so the CMB v6 release history starts the channel): build announcements, release tags, QA regression/promotion posts, slip notices, and **all bug reporting/triage while the RC is being prepared**. Each release starts with a kickoff post naming its Fix Version. |
 | `#ctdc-security` (`C0ATZPERNJU`) | CTDC Slack | **Security channel**: Invicti and Twistlock scan intake posts, triage, dispositions, and NCI Security follow-ups. Fixes ship through the release channel. |
-| `#ctdc-test-questions` | CTDC Slack | **Default channel for all bug reporting and triage** — used except when a Release Candidate is actively being prepared |
+| `#ctdc-test-questions` | CTDC Slack | **Default channel for all bug reporting and triage**: used except when a Release Candidate is actively being prepared |
 | `#ctdc-discussions` (`CQ4ABNA4T`) | CTDC Slack | Team-wide news; backup of major posts |
 | `#tech_channel` | **NCI CRDC** workspace | **External** production release announcement |
 
@@ -236,26 +236,26 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 
 ## 🔁 The Release Lifecycle (Phases)
 
-### Phase 0 — Planning & Kickoff *(TPM)* · around Feature Freeze
+### Phase 0: Planning & Kickoff *(TPM)* · around Feature Freeze
 1. Produce/update the **Release Roadmap deck** (four milestone dates + sprint plan).
 2. Post the release kickoff in `#ctdc-software-releases` (`C0CM323N8EL`), naming the release's Fix Version.
 3. Clone a fresh Release Dashboard from the master; fill **Release Info**.
 4. Create the **Final Design QA epic** (model CTDC-2130) with the 508 column.
 5. Create the release's Jira Fix Version, `CTDC <YYYY> Q<N> Software Release`, with no dates.
-6. Confirm scope via the release Fix Version query (SKILL.md §4).
+6. Confirm scope via the release Fix Version query (SKILL.md Section 4).
 
-**Gate → Phase 1: FEATURE FREEZE** — all user stories complete; no new feature work.
+**Gate → Phase 1: FEATURE FREEZE**: all user stories complete; no new feature work.
 
-### Phase 1 — Stabilize the Release Candidate *(Engineering)* · Feature Freeze → Code Freeze
+### Phase 1: Stabilize the Release Candidate *(Engineering)* · Feature Freeze → Code Freeze
 1. Fork `develop` → **RC branch**.
 2. **Document OpenSearch requirements** (record the snapshot version = rollback point).
 3. Work the bug-fix window (~10 days): triaged bugs, reopened bugs, blockers. Each blocker build gets its own `z+1` patch.
 4. Move build PRs' issues to *Ready for QA Testing* with their Ready for QA values recorded (see *What a ticket records at Ready for QA Testing*), assign the QA Lead.
 5. Provide the RC build to QA; **announce in the release channel**.
 
-**Gate → Phase 2: CODE FREEZE** — codebase frozen; clean RC to QA.
+**Gate → Phase 2: CODE FREEZE**: codebase frozen; clean RC to QA.
 
-### Phase 2 — QA on the QA Environment *(QA)* · ≥ 3–5 business days
+### Phase 2: QA on the QA Environment *(QA)* · ≥ 3–5 business days
 1. Verify metadata against the Release Info tab.
 2. Manual **smoke test**.
 3. **Katalon** automated full regression; results to SharePoint.
@@ -265,7 +265,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 
 **Gate → Phase 4:** QA's written promote-to-Stage verification to Tech Lead **and** TPM.
 
-### Phase 3 — Final Design QA *(UI-UX)* — parallel with Phase 2, **complete before Stage**
+### Phase 3: Final Design QA *(UI-UX)*: parallel with Phase 2, **complete before Stage**
 1. Conduct Final Design QA on the QA environment.
 2. Check design fidelity **and 508 compliance** on every new feature/page.
 3. File each discrepancy as a **bug linked to the Final Design QA epic** (CTDC-2130 pattern), grouped by page/feature; announce in the release channel.
@@ -273,44 +273,44 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 
 **Gate → promotion:** any design/508 **release blocker** returns to the Phase 1 blocker loop.
 
-### Phase 4 — Authorize & Deploy to Stage *(TPM → DevOps)* · Stage Deployment milestone
+### Phase 4: Authorize & Deploy to Stage *(TPM → DevOps)* · Stage Deployment milestone
 1. **TPM:** review Final Design QA + regression report; confirm no open blockers.
 2. **TPM:** on QA's verification, **notify DevOps** to deploy to Stage.
 3. **DevOps (pre-scheduled):** ServiceNow ticket + Outlook invite for the **CloudOne** Stage window (CTDC-2128).
 4. **DevOps:** deploy to Stage; run Environment/Logging/Alert checks; notify TPM.
 
-### Phase 5 — QA on Stage *(QA)* · ≥ 2 business days
+### Phase 5: QA on Stage *(QA)* · ≥ 2 business days
 1. Verify build accuracy on Stage.
 2. Manual smoke → **Katalon** regression → manual regression; all to SharePoint.
 
 **Gate → Phase 6 (GO/NO-GO):** QA's written promote-to-Prod verification (as a Gamma build) to Tech Lead **and** TPM.
 
-### Phase 6 — Authorize & Deploy to Production (Gamma) *(TPM → DevOps)* · Release milestone
+### Phase 6: Authorize & Deploy to Production (Gamma) *(TPM → DevOps)* · Release milestone
 1. **TPM:** on QA's verification, **notify DevOps** to deploy to Production.
 2. **DevOps (pre-scheduled):** ServiceNow ticket + Outlook invite for the CloudOne Prod window (CTDC-2129).
 3. **DevOps:** deploy to Production; notify TPM.
 
-### Phase 7 — QA on Production *(QA)*
+### Phase 7: QA on Production *(QA)*
 1. Verify the deployment; manual smoke → **Katalon** regression → manual regression.
 2. Post to the release channel that **production is stable**.
 
 **Gate → Phase 8:** QA Lead confirms prod stable. *(If not → Rollback & Recovery.)*
 
-### Phase 8 — Close-Out *(Engineering + TPM)* — the "Definition of Done"
+### Phase 8: Close-Out *(Engineering + TPM)*: the "Definition of Done"
 1. **Engineering:** create the **GitHub tag** for the Release Notes.
 2. **Engineering:** merge the RC into **`main`** (tagged) **and `develop`**; **delete the release branch**.
 3. **Engineering:** OpenSearch restore **only if required**; verify data alignment.
 4. **TPM:** mark the release's **Fix Version Released** in Jira; generate + publish **release notes** to GitHub from the [Release Notes Template](../templates/release-notes-template.md).
-5. **TPM:** run the **Release Tagging Hygiene Checklist** (SKILL.md §13). **Verify before you count** — script tallies over raw Jira JSON, `resolutiondate` as the authoritative completion signal.
-6. **TPM:** courtesy email to the full leadership list — **FNL:** Todd Pihl, John Otridge, Mark Jensen; **CBIIT:** Erika Kim, Tanja Davidsen, Esmeralda Casas-Silva (Emi, CTDC Federal Lead).
-7. **TPM:** production announcement in the NCI CRDC `#tech_channel` (SKILL.md §14).
+5. **TPM:** run the **Release Tagging Hygiene Checklist** (SKILL.md Section 13). **Verify before you count**: script tallies over raw Jira JSON, `resolutiondate` as the authoritative completion signal.
+6. **TPM:** courtesy email to the full leadership list; **FNL:** Todd Pihl, John Otridge, Mark Jensen; **CBIIT:** Erika Kim, Tanja Davidsen, Esmeralda Casas-Silva (Emi, CTDC Federal Lead).
+7. **TPM:** production announcement in the NCI CRDC `#tech_channel` (SKILL.md Section 14).
 8. **TPM:** engage the **CRDC communications team**.
 
 **Definition of Done:** all user-story requirements implemented + tested; all Design QA addressed or deprioritized to backlog; RC tagged on `main`, deployed to Stage + Prod, merged back to `develop`, release branch deleted.
 
-### Phase 9 — Retrospective *(Whole team)*
+### Phase 9: Retrospective *(Whole team)*
 1. Retro in **Liked · Lacked · Learned** (10-min silent brainstorm; confirm the retrotool.io board URL with the TPM).
-2. Resolve any tagging gaps from Phase 8 (back-fill vs. process fix; never paper over — SKILL.md §13c).
+2. Resolve any tagging gaps from Phase 8 (back-fill vs. process fix; never paper over: SKILL.md Section 13c).
 3. Capture a **lessons-learned** entry.
 
 ---
@@ -339,12 +339,12 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 - **Jira Fix Version**: the TPM creates one Fix Version for the hot fix release, `CTDC <YYYY> Q<N> Hot Fix` (add ` 2` for a second hotfix in the same quarter), and the hotfix tickets are stamped with it, not with the next scheduled release's Fix Version.
 - On completion, merge into **both `main` and `develop`**; tag `main` with `x.y.(z+1)`. `develop` stays on its own minor line, so the merge does not change its version.
 - DevOps deploys up the ladder (fast-tracked) with QA smoke verification.
-- **Release notes**: a hot fix release gets its own GitHub release notes from the Release Notes Template (`claude/templates/release-notes-template.md`), titled `CTDC <YYYY> Q<N> Hot Fix` and tagged `release-<yyyy>-q<n>-hotfix`, published before the next scheduled release's notes.
+- **Release notes**: a hot fix release gets its own GitHub release notes from the Release Notes Template (`templates/release-notes-template.md`), titled `CTDC <YYYY> Q<N> Hot Fix` and tagged `release-<yyyy>-q<n>-hotfix`, published before the next scheduled release's notes.
 - A hotfix is **not** a rollback: it rolls the fix *forward*. Use Rollback & Recovery only when a bad deploy must be reverted.
 
 ---
 
-## ↩️ Rollback & Recovery *(DRAFT — needs team validation)*
+## ↩️ Rollback & Recovery *(DRAFT: needs team validation)*
 
 > The dashboard is forward-only; no rollback is documented. This is a proposed default. **Confirm every specific with Engineering + DevOps before finalizing.**
 
@@ -387,11 +387,11 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 
 ## 🧼 Master Dashboard Hygiene (when cloning per release)
 
-- **No hidden sheets — ever.** Verify:
+- **No hidden sheets: ever.** Verify:
   ```bash
   python3 -c "from openpyxl import load_workbook; wb=load_workbook('DASHBOARD.xlsx'); \
   bad=[ws.title for ws in wb.worksheets if ws.sheet_state!='visible']; \
-  print('HIDDEN SHEETS:', bad or 'none — clean')"
+  print('HIDDEN SHEETS:', bad or 'none; clean')"
   ```
 - **No project cross-contamination** (scrub carried-over ICDC tickets/Figma/names).
 - **Blank all values, keep all structure.**
@@ -405,8 +405,8 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 
 - **Beta release:** any internal build pushed to **dev** then **qa** for testing. The team ships betas continuously ("perpetual beta"); each increments the build number (4th digit) and never leaves dev/qa. All internal releases are beta releases.
 - **Internal release:** synonym for a beta build; named `major.minor.patch.jenkins-build-number`.
-- **Release Candidate (RC):** the single beta build designated for release after Feature + Code Freeze — the one promoted from qa up to stage → prod. Stabilized on the RC branch.
-- **Gamma release:** the RC after it passes all verification and reaches **prod** — the final, stable, public build. (Beta = the many internal builds; Gamma = the one that ships.)
+- **Release Candidate (RC):** the single beta build designated for release after Feature + Code Freeze; the one promoted from qa up to stage → prod. Stabilized on the RC branch.
+- **Gamma release:** the RC after it passes all verification and reaches **prod**: the final, stable, public build. (Beta = the many internal builds; Gamma = the one that ships.)
 - **Feature Freeze:** all user stories complete; no new feature work; bugs still fixable. Opens the bug-fix window (Testing Sprint start).
 - **Code Freeze:** entire codebase frozen; only release-blocker fixes after.
 - **Testing Sprint:** the last sprint of the release cycle, when feature freeze is issued and QA rigorously evaluates the RC.
@@ -419,7 +419,7 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 - **508 Compliance:** U.S. Section 508 federal accessibility law; checked in Final Design QA every release.
 - **CloudOne:** the deploy team engaged via ServiceNow ticket + scheduled window for Stage/Prod.
 - **SemVer (`x.y.z`):** major (breaking) · minor (compatible feature) · patch (compatible fix).
-- **FAIR:** Findable, Accessible, Interoperable, Reusable — the data principles CTDC serves.
+- **FAIR:** Findable, Accessible, Interoperable, Reusable; the data principles CTDC serves.
 
 ---
 
@@ -427,16 +427,16 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 
 | Date | Change | Author |
 |---|---|---|
-| v1 | Initial playbook from the 2026 Q4 Release Dashboard, CTDC-2130, SKILL.md §4/§11–13/§14. | Gina Kuffel |
+| v1 | Initial playbook from the 2026 Q4 Release Dashboard, CTDC-2130, SKILL.md Section 4/Section 11–13/Section 14. | Gina Kuffel |
 | v2 | Integrated the Q3 2026 Release Roadmap deck: Feature Freeze milestone, freeze calendar, T-minus timeline, blocker-slip rule, 3-week sprint cadence, Data Team lane; Command Center context (ESI/CBIIT, board 641, SKILL umbrella, Docker/MCP, verify-before-count, Liked·Lacked·Learned). | Gina Kuffel |
 | v3 | Integrated the Team Charter (Build, Deploy & Release Process v4.1.0): new Jira Mechanics section (live-verified workflow states, fix_version/internal-release model, version-merge for release notes, Bugs Parking Lot, SemVer); Katalon in QA phases; Hot Fixes section; Testing Sprint concept + Charter durations; Definition of Done in close-out; `#ctdc-test-questions` intake channel. | Gina Kuffel |
 | v4 | Added the **Beta → Release Candidate → Gamma** release-maturity model: explicit explainer + env-maturity mapping (dev/qa = beta, stage = RC, prod = gamma) + `1.3.0.31 → 1.4.0.x` versioning walk-through; glossary Beta-release entry. | Gina Kuffel |
-| v5 | Confirmed facts: board **641** (1137 retired); no BA — bug triage is **TPM + co-TPM (Steph Singleton)**; release notes at `crdc-ctdc-starter-kit/releases`; FE repo = `crdc-ctdc-ui` (`main`), Interoperation = `crdc-ctdc-interoperation` (`main`), DMN Core = `Data-Model-Navigator` (`main`); full courtesy-email list confirmed (FNL: Todd Pihl, John Otridge, Mark Jensen · CBIIT: Erika Kim, Tanja Davidsen, Esmeralda Casas-Silva). | Gina Kuffel |
+| v5 | Confirmed facts: board **641** (1137 retired); no BA; bug triage is **TPM + co-TPM (Steph Singleton)**; release notes at `crdc-ctdc-starter-kit/releases`; FE repo = `crdc-ctdc-ui` (`main`), Interoperation = `crdc-ctdc-interoperation` (`main`), DMN Core = `Data-Model-Navigator` (`main`); full courtesy-email list confirmed (FNL: Todd Pihl, John Otridge, Mark Jensen · CBIIT: Erika Kim, Tanja Davidsen, Esmeralda Casas-Silva). | Gina Kuffel |
 | v6 | Added **Canonical Release Tickets** section (clone-each-release reference for CTDC-2130 Final Design QA epic, CTDC-2128 Stage deploy, CTDC-2129 Prod deploy), captured live from Jira: types, summary patterns, standing parent epic CTDC-2007, default assignees, and description templates. | Gina Kuffel |
-| v7 | Created dedicated Jira **template tickets** (CTDC-2135 Final Design QA epic, CTDC-2136 Stage deploy, CTDC-2137 Prod deploy — labeled `template`, deploy tasks under CTDC-2007) and reformatted the live Q4 tickets (2128/2129/2130) to the house style; canonical table now points at the templates and links the `release-ticket-templates.md` spec. | Gina Kuffel |
+| v7 | Created dedicated Jira **template tickets** (CTDC-2135 Final Design QA epic, CTDC-2136 Stage deploy, CTDC-2137 Prod deploy: labeled `template`, deploy tasks under CTDC-2007) and reformatted the live Q4 tickets (2128/2129/2130) to the house style; canonical table now points at the templates and links the `release-ticket-templates.md` spec. | Gina Kuffel |
 | v8 | Dropped the Jira clone-source tickets (CTDC-2135/2136/2137 no longer exist): the **Release Tickets** section now points to `release-ticket-templates.md` (v6), from which the TPM creates each release's tickets, matching ICDC. Added the **Deployment Package** task, which blocks both deployment tasks. Removed the duplicated, outdated deploy-task body that predated the v3 Tracking table. | Gina Kuffel |
 | v9 | Release tickets now sit under one standing release epic per federal fiscal year (FY27: CTDC-2295), matching ICDC; the permanent epic CTDC-2007 is closed. | Gina Kuffel |
-| v10 | Scope table updated for the RAS release (v1.5.0): Auth is now NIH RAS login (no longer Fence-brokered OAuth2), and File Service authorizes controlled-access downloads with the RAS Passport through DCF. Added the Release Notes Template (`claude/templates/release-notes-template.md`) and linked it from Scope, Artifacts, and Phase 8. | Gina Kuffel |
+| v10 | Scope table updated for the RAS release (v1.5.0): Auth is now NIH RAS login (no longer Fence-brokered OAuth2), and File Service authorizes controlled-access downloads with the RAS Passport through DCF. Added the Release Notes Template (`templates/release-notes-template.md`) and linked it from Scope, Artifacts, and Phase 8. | Gina Kuffel |
 | v11 (2026-11-24) | Version rules added to Semantic Versioning (kept in lockstep with ICDC playbook v2): each quarterly release opens the next minor line on `develop`; patch numbers on a released line are reserved for release-blocker fixes and hotfixes; every Production deployment changes at least the patch; unchanged microservices keep their version. Hot Fixes now covers per-microservice patch numbering, no build-only bumps, a `fix_version` per hotfix version, and release notes for every hotfix release. Gitflow gains the next-cycle step. Lesson learned from ICDC's August 2026 hotfix, which shipped as build-only bumps. | Gina Kuffel |
 | v12 (2026-11-24) | One Jira Fix Version per Production release (`CTDC <YYYY> Q<N>`, `CTDC <YYYY> Q<N> Hotfix`), created by the TPM in Phase 0 and marked Released at close-out; replaces per-component and per-build `fix_version`s and the version merge. Microservice versions live in git tags, the version page, and the deployment package's `versions.yaml`; the Deployment Package Number is not a Jira version. Jira Mechanics, Artifacts, Gitflow, Phase 0, Phase 8, T-minus, Hot Fixes, and Glossary updated. Kept in lockstep with ICDC playbook v3. | Gina Kuffel |
 | v12.1 (2026-11-24) | GitHub release notes titled and tagged by release name (`CTDC <YYYY> Q<N>`, `release-<yyyy>-q<n>`; hotfix releases `CTDC <YYYY> Q<N> Hotfix`, `release-<yyyy>-q<n>-hotfix`) instead of by Frontend version. Kept in lockstep with ICDC playbook v3.1. | Gina Kuffel |
