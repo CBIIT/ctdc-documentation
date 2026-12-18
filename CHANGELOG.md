@@ -2,6 +2,10 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: Release template house style
+
+- `release-ticket-templates.md` v8.5: the house style no longer cites the retired mcp-atlassian connector. Jira is written through the REST API v2 from Claude in Chrome, which also does not convert Markdown, so the rule itself is unchanged. Same fix in ICDC's copy.
+
 ## 2026-12-18: Jira templates with your own Claude
 
 - Added `jira-templates/USING-WITH-CLAUDE.md`: how another CTDC TPM sets up their own claude.ai project to draft tickets from these templates and create them in Jira through Claude in Chrome, with the project instructions to paste. Linked from the README and `jira-templates/README.md`.
