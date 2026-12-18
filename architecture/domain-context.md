@@ -60,6 +60,7 @@ CTDC has three distinct data pathways. Mixing them up is the most common error i
 * A study submits its data through the **CRDC Submission Portal** (Data Hub). When the submission is released, the Data Hub produces a **Release Package**: the metadata loading TSVs plus an `indexd.tsv` manifest of the files and their Data Hub-generated GUIDs.
 * For controlled-access studies, the submission's consent groups are first reconciled with dbGaP (the dbGaP Validation Task).
 * The **Prefect data loading pipeline** runs `crdc-ctdc-dataloader` once per load: it loads the study through a local Neo4j into a single **Memgraph**, the canonical metadata store. Each tier's **OpenSearch**, which the frontend reads, is then populated by backup and restore. There is no Jenkins step for data loading.
+* The accounts, buckets, Prefect flows, and promotion path behind this are in [`data-pipeline.md`](./data-pipeline.md).
 * The data management templates in [`../jira-templates/`](../jira-templates/) (Data Submission Epic, dbGaP Validation, IndexD Registration, Data Loading, Megazip) cover each step; [`../workflows/data-submission-workflow.md`](../workflows/data-submission-workflow.md) is the end-to-end process.
 
 ### 2. Files out to a user: RAS Passport → Fence and IndexD → signed URL

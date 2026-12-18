@@ -2,6 +2,10 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: Data pipeline architecture
+
+- Added `architecture/data-pipeline.md`: the CTDC AWS accounts and security boundary, buckets, Prefect deployments and work pools, the graph database and OpenSearch in each tier, how a study reaches Prod, what is changing, and open questions for engineering. Verified against `CBIIT/ctos-dataops-pipelines`, the deployment configuration, and Jira. Matching page in the ICDC repository.
+
 ## 2026-12-18: Invicti SOP, domain context, onboarding guide, glossary
 
 - Added `workflows/invicti-monthly-scan-sop.md`: the CTDC copy of ICDC's monthly Invicti SOP (v1.4), with CTDC hosts, roles, Slack channel, the November 2026 cycle (CTDC-2369) as the worked example, and the confirmed `duedate` workaround. The two Invicti templates now point to it instead of ICDC's copy.
