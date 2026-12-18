@@ -4,7 +4,7 @@
 
 | You are adding | Put it in | Name it |
 |---|---|---|
-| A Jira ticket template | `templates/` | `<artifact-type>-template.md` |
+| A Jira ticket template | `jira-templates/` | `<artifact-type>-template.md` |
 | A recurring workflow or SOP | `workflows/` | `<cadence>-<artifact-type>-workflow.md`, or a plain descriptive name for a reference page |
 | An architecture reference | `architecture/` | `<topic>.md` |
 | A lessons-learned note | `lessons-learned/` | `YYYY-MM-DD-<short-name>.md` |

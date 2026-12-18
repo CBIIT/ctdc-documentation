@@ -49,7 +49,6 @@ Application pages updating when new data is loaded is the application working as
 | **Bug** | [`bug-template.md`](./bug-template.md) | ✅ v1 (2026-11-03) | none yet (shared canonical: ICDC-4312) |
 | **Invicti Scan Remediation Epic** | [`invicti-scan-epic-template.md`](./invicti-scan-epic-template.md) | ✅ v1.3 (2026-11-30) | Lockstep with ICDC |
 | **Invicti Finding Task** | [`invicti-finding-task-template.md`](./invicti-finding-task-template.md) | ✅ v1.3 (2026-11-30) | Lockstep with ICDC |
-| **Release Notes Template** | [`release-notes-template.md`](./release-notes-template.md) | ✅ v2.2 (2026-11-30) | CTDC v.1.5.0 (RAS release) |
 
 ### Data management lane
 

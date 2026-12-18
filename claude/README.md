@@ -10,7 +10,7 @@ This folder holds [`SKILL.md`](./SKILL.md), the operational knowledge base for t
 
 | Need | Go to |
 |---|---|
-| A Jira ticket template, or which template to use | [`../templates/`](../templates/) |
+| A Jira ticket template, or which template to use | [`../jira-templates/`](../jira-templates/) |
 | A recurring workflow or SOP | [`../workflows/`](../workflows/) |
 | A technical architecture reference | [`../architecture/`](../architecture/) |
 | Dated lessons learned | [`../lessons-learned/`](../lessons-learned/) |

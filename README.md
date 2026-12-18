@@ -6,7 +6,7 @@ Documentation, ticket templates, operational workflows, and AI workflow knowledg
 
 | Path | What it holds |
 |------|---------------|
-| [`templates/`](./templates/) | Jira ticket templates, one file per artifact type, with the inventory and the decision tree for picking one |
+| [`jira-templates/`](./jira-templates/) | Jira ticket templates, one file per artifact type, with the inventory and the decision tree for picking one |
 | [`workflows/`](./workflows/) | Recurring process SOPs and runbooks: sprint recap, backlog refinement summary, CSP quarterly report, data submission process, software release playbook |
 | [`architecture/`](./architecture/) | Technical architecture references, the source of truth distilled into leadership `.docx` overviews stored in SharePoint |
 | [`data-model-ecosystem/`](./data-model-ecosystem/) | Tutorial and guide for new engineers and Data Concierges: how the CTDC data model connects to MDB, STS, and the Data Hub, and how it is versioned |
@@ -20,7 +20,7 @@ Documentation, ticket templates, operational workflows, and AI workflow knowledg
 
 ## Where to Start
 
-- **Writing a Jira ticket?** Start at [`templates/README.md`](./templates/README.md).
+- **Writing a Jira ticket?** Start at [`jira-templates/README.md`](./jira-templates/README.md).
 - **Running a recurring process?** Start at [`workflows/README.md`](./workflows/README.md).
 - **New to the data model?** Start at [`data-model-ecosystem/tutorial.md`](./data-model-ecosystem/tutorial.md).
 

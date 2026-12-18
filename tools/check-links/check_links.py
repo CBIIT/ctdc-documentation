@@ -9,7 +9,7 @@ import re
 import sys
 
 ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", ".."))
-TOP = ("templates/", "workflows/", "architecture/", "lessons-learned/", "epic-summaries/",
+TOP = ("jira-templates/", "workflows/", "architecture/", "lessons-learned/", "epic-summaries/",
        "data-model-ecosystem/", "tools/", "archive/", "claude/SKILL.md")
 SKIP_FILES = {"CHANGELOG.md"}  # records old paths on purpose
 LINK = re.compile(r"\]\(([^)\s]+)\)")
