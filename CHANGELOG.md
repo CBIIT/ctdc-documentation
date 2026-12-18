@@ -2,6 +2,10 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: Data Model Tools catalog: CI correction
+
+- Corrected `data-model-ecosystem/tools.md`: CI does validate pull requests into `develop` with `test_mdf`; only the release pull request into `prod` is unchecked. Dropped the note about `test_val.py`, which CTDC-2424 removes from `ctdc-model`.
+
 ## 2026-12-18: Data Model Tools catalog
 
 - Added `data-model-ecosystem/tools.md`: what each data model check answers, when to run it, what it needs, and how to read it (`test_mdf`, the coverage check, `graph_counts.py`, the STS Postman collection, and the UI property map). The tools stay in `CBIIT/ctdc-model/data-model-owners/tools/`; the two new ones arrive there with CTDC-2423.

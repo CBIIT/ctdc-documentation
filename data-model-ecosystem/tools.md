@@ -43,7 +43,7 @@ flowchart TD
 
 **Answers:** whether the two model files follow the MDF schema: required keys present, `Req:` values allowed, types valid, every property listed under a node also defined.
 
-**Run it:** after every edit, and before you open a pull request. The repository's CI does not validate the model yet (Rulebook open finding 1), so the reviewer runs it too.
+**Run it:** after every edit, and before you open a pull request. CI runs it on every pull request into `develop` and fails the check on an error. CI does not run on the release pull request into `prod` (Rulebook open finding 1), so the reviewer runs it locally there and says so in the pull request.
 
 **Needs:** Python and the `bento-mdf` package, set up once as in [tutorial Step 6](./tutorial.md#step-6-practice-a-change).
 
@@ -55,8 +55,6 @@ flowchart TD
 **Reading it:** no `ERROR` lines means the files are well formed. `INFO` lines are normal, including `Ignoring enums by reference`.
 
 **Limits:** it checks form only. It cannot tell you that a value list is wrong, that data already loaded will fail, or that the version number is too low. The next two tools cover that.
-
-> `model-desc/test_val.py` in `ctdc-model` is an older validator that no longer runs: it imports a validator that is not in the pinned `bento-mdf`. Use `test_mdf`.
 
 ---
 
