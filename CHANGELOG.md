@@ -2,6 +2,16 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: `templates/` renamed to `jira-templates/`
+
+- Renamed `templates/` to `jira-templates/` so the folder's contents are clear at a glance.
+- Moved `release-notes-template.md` (a GitHub release artifact, not a Jira ticket) to `workflows/`, next to the Software Release Playbook.
+
+| Old path | New path |
+|---|---|
+| `templates/*.md` | `jira-templates/*.md` |
+| `templates/release-notes-template.md` | `workflows/release-notes-template.md` |
+
 ## 2026-12-18: Repository reorganization
 
 - Moved `claude/templates/`, `claude/workflows/`, `claude/architecture/`, and `claude/lessons-learned/` to the repository root. `claude/` now holds only the Sprint Command Center skill (`SKILL.md`).
@@ -17,7 +27,7 @@ History of this repository's templates, workflows, and structure. Current rules 
 
 | Old path | New path |
 |---|---|
-| `claude/templates/*.md` | `templates/*.md` |
+| `claude/templates/*.md` | `templates/*.md` (now `jira-templates/*.md`) |
 | `claude/templates/data-submission-user-story-template.md` | `archive/data-submission-user-story-template.md` |
 | `claude/templates/sprint-review-deck/` | `tools/sprint-review-deck/` |
 | `claude/workflows/` | `workflows/` |

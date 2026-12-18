@@ -1,14 +1,14 @@
 # Lessons Learned: IndexD Registration Task Template Drafting
 
 **Date:** 2026-05-26
-**Template produced:** `templates/indexd-registration-task-template.md` (Section 7h)
+**Template produced:** `jira-templates/indexd-registration-task-template.md` (Section 7h)
 **Trigger:** New data ingestion conversation. The user identified that an IndexD/file-indexing template was needed before a Data Loading Task could be ticketed for an upcoming Sprint 28 ingestion, and noted that no such template existed yet in the component library.
 
 ---
 
 ## What we shipped
 
-1. **`templates/indexd-registration-task-template.md`** (32,405 bytes, 9-section recommended structure): the first template in the data-management lane that formalizes an *upstream artifact creation* work pattern, distinct from the *end-to-end load* pattern owned by `data-loading-task-template.md`.
+1. **`jira-templates/indexd-registration-task-template.md`** (32,405 bytes, 9-section recommended structure): the first template in the data-management lane that formalizes an *upstream artifact creation* work pattern, distinct from the *end-to-end load* pattern owned by `data-loading-task-template.md`.
 2. **`claude/README.md`** updated: extended the "Two Functions" decision tree, added the new row to the Data management inventory, added the IndexD branch to the "How Claude Should Use This Folder" decision tree, and appended chronology.
 3. **`claude/SKILL.md`** updated: Section 7d (Data Management Templates entry-point) and Section 9a (Template Status Tracker).
 4. **This lessons-learned file.**
@@ -95,8 +95,8 @@ This section did real work too. Without it, the template would have buried "exte
 
 ## Cross-references
 
-- **Template:** `templates/indexd-registration-task-template.md` (Section 7h)
-- **Sibling templates:** `templates/data-loading-task-template.md` (Section 7e), `templates/data-modeling-study-submission-template.md` (Section 7g), `templates/data-model-update-template.md` (Section 7f)
+- **Template:** `jira-templates/indexd-registration-task-template.md` (Section 7h)
+- **Sibling templates:** `jira-templates/data-loading-task-template.md` (Section 7e), `jira-templates/data-modeling-study-submission-template.md` (Section 7g), `jira-templates/data-model-update-template.md` (Section 7f)
 - **Canonical workflow example:** CTDC-1907 (TCIA CMB radiology images, 2,632 files, closed 2026-03-11)
 - **Canonical relationships example:** CTDC-2051 ↔ CTDC-1666 and CTDC-1799 ↔ CTDC-1804 (Data Modeling for Study Submission pattern)
 - **Parent epic for IndexD registration tickets:** the study's submission epic (DO-EPIC, since 2026-09-25); before that, CTDC-1664 (CTDC Data Integration)

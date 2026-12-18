@@ -4,5 +4,5 @@ Retired templates and references, kept for history and for reinstatement. Nothin
 
 | File | Retired | Replaced by |
 |---|---|---|
-| [`data-submission-user-story-template.md`](./data-submission-user-story-template.md) | 2026-09-25 (DO-STORY) | Data Submission Epic, [`../templates/data-submission-epic-template.md`](../templates/data-submission-epic-template.md) |
+| [`data-submission-user-story-template.md`](./data-submission-user-story-template.md) | 2026-09-25 (DO-STORY) | Data Submission Epic, [`../jira-templates/data-submission-epic-template.md`](../jira-templates/data-submission-epic-template.md) |
 | [`jira-atlassian-mcp-legacy.md`](./jira-atlassian-mcp-legacy.md) | 2026-11-02 | Jira REST API v2 through Claude in Chrome (see `claude/SKILL.md` Section 10) |

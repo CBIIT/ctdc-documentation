@@ -62,7 +62,7 @@ Both priorities boards use the same columns. The status of each **epic** is the 
 | Done | Closed | Delivered. An epic closed since the last refinement is a significant change |
 
 * **Approval is recorded by moving the epic** from Needs Decision to Selected for Development after the meeting. Moving it back to Needs Refinement records "not now."
-* **Each epic's card line** (the first line of its description, one plain sentence written for Federal Leadership) is the starting text for the "Why now" line. See `templates/epic-templates.md`, item 0.
+* **Each epic's card line** (the first line of its description, one plain sentence written for Federal Leadership) is the starting text for the "Why now" line. See `jira-templates/epic-templates.md`, item 0.
 * **Open** sits in the Needs Decision column. An epic left in Open by accident will look like a decision request; confirm with the TPM.
 
 ---

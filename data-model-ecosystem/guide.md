@@ -124,7 +124,7 @@ flowchart TD
 
 **Data Concierges:** a modeling ticket for a submission stays open until that submission is complete, because one study can need several model changes along the way.
 
-The full steps are in the [Contribution SOP](https://github.com/CBIIT/ctdc-model/blob/prod/data-model-owners/contribution-sop.md). Ticket formats are in the [data modeling templates](../templates/).
+The full steps are in the [Contribution SOP](https://github.com/CBIIT/ctdc-model/blob/prod/data-model-owners/contribution-sop.md). Ticket formats are in the [data modeling templates](../jira-templates/).
 
 ## 5. Which environment sees what
 

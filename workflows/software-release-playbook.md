@@ -103,7 +103,7 @@ In short: **beta = the many internal builds we test on dev/qa; gamma = the one b
 
 ## 🎟️ Release Tickets (created from spec each release)
 
-Four Jira tickets recur every release. The TPM creates them from the spec in [`release-ticket-templates.md`](../templates/release-ticket-templates.md), which holds their fields, bodies, and creation steps; there are no Jira clone-source tickets. ICDC uses the same model.
+Four Jira tickets recur every release. The TPM creates them from the spec in [`release-ticket-templates.md`](../jira-templates/release-ticket-templates.md), which holds their fields, bodies, and creation steps; there are no Jira clone-source tickets. ICDC uses the same model.
 
 | Purpose | Type | Summary pattern | Parent / Epic | Default assignee | Blocks |
 |---|---|---|---|---|---|
@@ -150,7 +150,7 @@ Not every component bumps every release; the dashboard **Release Info** tab reco
 
 **Release Info tab fields:** Expected Production Release Date · Build Date · Release Package Number · FE/BE/File Service/Auth/Interoperation versions · OpenSearch backup version · DMN Standalone · DMN Core · Release Blockers Identified · Regression Test Status on QA.
 
-**Where release notes live:** the release's Fix Version is the scope of the notes, titled and tagged by release name (`CTDC <YYYY> Q<N> Software Release`, `release-<yyyy>-q<n>`), not by Frontend version, and published to GitHub at **`https://github.com/CBIIT/crdc-ctdc-starter-kit/releases`**, written from the [Release Notes Template](../templates/release-notes-template.md).
+**Where release notes live:** the release's Fix Version is the scope of the notes, titled and tagged by release name (`CTDC <YYYY> Q<N> Software Release`, `release-<yyyy>-q<n>`), not by Frontend version, and published to GitHub at **`https://github.com/CBIIT/crdc-ctdc-starter-kit/releases`**, written from the [Release Notes Template](./release-notes-template.md).
 
 ---
 
@@ -181,8 +181,8 @@ The TPM is the single authorization pivot; no untested build jumps a tier.
 |---|---|---|
 | **Team Charter** | SharePoint (Build, Deploy & Release Process) | The rules (top authority) |
 | **This playbook** | `workflows/software-release-playbook.md` | The runbook (process) |
-| **Release ticket templates** | `templates/release-ticket-templates.md` | Clone-source spec for the recurring release tickets |
-| **Release notes template** | `templates/release-notes-template.md` | Scope derivation, structure, and style for the GitHub release notes |
+| **Release ticket templates** | `jira-templates/release-ticket-templates.md` | Clone-source spec for the recurring release tickets |
+| **Release notes template** | `workflows/release-notes-template.md` | Scope derivation, structure, and style for the GitHub release notes |
 | **Release Roadmap deck** | `.pptx`, produced at kickoff | The **schedule**: freeze dates + sprint plan |
 | **Release Dashboard** | Cloned per release from `CTDC_Release_Dashboard_MASTER.xlsx` | The per-release **instrument** |
 | **Release channel** | `#ctdc-software-releases` (`C0CM323N8EL`) | Standing channel for every release and hot fix: RC coordination, build announcements, and **bug reporting/triage while a RC is being prepared** |
@@ -300,7 +300,7 @@ One linear ladder, no skips: `dev → qa → stage → prod`.
 1. **Engineering:** create the **GitHub tag** for the Release Notes.
 2. **Engineering:** merge the RC into **`main`** (tagged) **and `develop`**; **delete the release branch**.
 3. **Engineering:** OpenSearch restore **only if required**; verify data alignment.
-4. **TPM:** mark the release's **Fix Version Released** in Jira; generate + publish **release notes** to GitHub from the [Release Notes Template](../templates/release-notes-template.md).
+4. **TPM:** mark the release's **Fix Version Released** in Jira; generate + publish **release notes** to GitHub from the [Release Notes Template](./release-notes-template.md).
 5. **TPM:** run the **Release Tagging Hygiene Checklist** (SKILL.md Section 13). **Verify before you count**: script tallies over raw Jira JSON, `resolutiondate` as the authoritative completion signal.
 6. **TPM:** courtesy email to the full leadership list; **FNL:** Todd Pihl, John Otridge, Mark Jensen; **CBIIT:** Erika Kim, Tanja Davidsen, Esmeralda Casas-Silva (Emi, CTDC Federal Lead).
 7. **TPM:** production announcement in the NCI CRDC `#tech_channel` (SKILL.md Section 14).
@@ -339,7 +339,7 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 - **Jira Fix Version**: the TPM creates one Fix Version for the hot fix release, `CTDC <YYYY> Q<N> Hot Fix` (add ` 2` for a second hotfix in the same quarter), and the hotfix tickets are stamped with it, not with the next scheduled release's Fix Version.
 - On completion, merge into **both `main` and `develop`**; tag `main` with `x.y.(z+1)`. `develop` stays on its own minor line, so the merge does not change its version.
 - DevOps deploys up the ladder (fast-tracked) with QA smoke verification.
-- **Release notes**: a hot fix release gets its own GitHub release notes from the Release Notes Template (`templates/release-notes-template.md`), titled `CTDC <YYYY> Q<N> Hot Fix` and tagged `release-<yyyy>-q<n>-hotfix`, published before the next scheduled release's notes.
+- **Release notes**: a hot fix release gets its own GitHub release notes from the Release Notes Template (`workflows/release-notes-template.md`), titled `CTDC <YYYY> Q<N> Hot Fix` and tagged `release-<yyyy>-q<n>-hotfix`, published before the next scheduled release's notes.
 - A hotfix is **not** a rollback: it rolls the fix *forward*. Use Rollback & Recovery only when a bad deploy must be reverted.
 
 ---
@@ -436,7 +436,7 @@ A hotfix bypasses the normal cycle to patch **production** fast.
 | v7 | Created dedicated Jira **template tickets** (CTDC-2135 Final Design QA epic, CTDC-2136 Stage deploy, CTDC-2137 Prod deploy: labeled `template`, deploy tasks under CTDC-2007) and reformatted the live Q4 tickets (2128/2129/2130) to the house style; canonical table now points at the templates and links the `release-ticket-templates.md` spec. | Gina Kuffel |
 | v8 | Dropped the Jira clone-source tickets (CTDC-2135/2136/2137 no longer exist): the **Release Tickets** section now points to `release-ticket-templates.md` (v6), from which the TPM creates each release's tickets, matching ICDC. Added the **Deployment Package** task, which blocks both deployment tasks. Removed the duplicated, outdated deploy-task body that predated the v3 Tracking table. | Gina Kuffel |
 | v9 | Release tickets now sit under one standing release epic per federal fiscal year (FY27: CTDC-2295), matching ICDC; the permanent epic CTDC-2007 is closed. | Gina Kuffel |
-| v10 | Scope table updated for the RAS release (v1.5.0): Auth is now NIH RAS login (no longer Fence-brokered OAuth2), and File Service authorizes controlled-access downloads with the RAS Passport through DCF. Added the Release Notes Template (`templates/release-notes-template.md`) and linked it from Scope, Artifacts, and Phase 8. | Gina Kuffel |
+| v10 | Scope table updated for the RAS release (v1.5.0): Auth is now NIH RAS login (no longer Fence-brokered OAuth2), and File Service authorizes controlled-access downloads with the RAS Passport through DCF. Added the Release Notes Template (`workflows/release-notes-template.md`) and linked it from Scope, Artifacts, and Phase 8. | Gina Kuffel |
 | v11 (2026-11-24) | Version rules added to Semantic Versioning (kept in lockstep with ICDC playbook v2): each quarterly release opens the next minor line on `develop`; patch numbers on a released line are reserved for release-blocker fixes and hotfixes; every Production deployment changes at least the patch; unchanged microservices keep their version. Hot Fixes now covers per-microservice patch numbering, no build-only bumps, a `fix_version` per hotfix version, and release notes for every hotfix release. Gitflow gains the next-cycle step. Lesson learned from ICDC's August 2026 hotfix, which shipped as build-only bumps. | Gina Kuffel |
 | v12 (2026-11-24) | One Jira Fix Version per Production release (`CTDC <YYYY> Q<N>`, `CTDC <YYYY> Q<N> Hotfix`), created by the TPM in Phase 0 and marked Released at close-out; replaces per-component and per-build `fix_version`s and the version merge. Microservice versions live in git tags, the version page, and the deployment package's `versions.yaml`; the Deployment Package Number is not a Jira version. Jira Mechanics, Artifacts, Gitflow, Phase 0, Phase 8, T-minus, Hot Fixes, and Glossary updated. Kept in lockstep with ICDC playbook v3. | Gina Kuffel |
 | v12.1 (2026-11-24) | GitHub release notes titled and tagged by release name (`CTDC <YYYY> Q<N>`, `release-<yyyy>-q<n>`; hotfix releases `CTDC <YYYY> Q<N> Hotfix`, `release-<yyyy>-q<n>-hotfix`) instead of by Frontend version. Kept in lockstep with ICDC playbook v3.1. | Gina Kuffel |

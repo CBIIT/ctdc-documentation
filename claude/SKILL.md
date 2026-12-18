@@ -376,26 +376,26 @@ Retro board URL: [varies per sprint; confirm with TPM]
 
 ### 7a. 📖 User Story Template (Drafted v4.2)
 
-The user story template lives in `templates/user-story-template.md`: three sections (👤 User Story · ✅ Acceptance Criteria · 🚫 Out of Scope), canonical CTDC-1691. It mirrors ICDC's `user-story-template.md` and is kept in lockstep.
+The user story template lives in `jira-templates/user-story-template.md`: three sections (👤 User Story · ✅ Acceptance Criteria · 🚫 Out of Scope), canonical CTDC-1691. It mirrors ICDC's `user-story-template.md` and is kept in lockstep.
 
 ### 7b. 🏛️ Epic Template (Lean v2.1)
 
-The epic templates live in `templates/epic-templates.md`: one lean template for every epic (card line plus 🎯 Epic Statement · 🧬 Description · 🗺️ Scope · ✅ Definition of Done · 📝 Notes, under 600 words), the standing data epic variant (7b-D), and the universal epic conventions (7b-shared). It mirrors ICDC's `epic-templates.md` and is kept in lockstep. Data submission epics use `data-submission-epic-template.md` (DO-EPIC); monthly Invicti scan epics use `invicti-scan-epic-template.md`.
+The epic templates live in `jira-templates/epic-templates.md`: one lean template for every epic (card line plus 🎯 Epic Statement · 🧬 Description · 🗺️ Scope · ✅ Definition of Done · 📝 Notes, under 600 words), the standing data epic variant (7b-D), and the universal epic conventions (7b-shared). It mirrors ICDC's `epic-templates.md` and is kept in lockstep. Data submission epics use `data-submission-epic-template.md` (DO-EPIC); monthly Invicti scan epics use `invicti-scan-epic-template.md`.
 
 
 ---
 
 ### 7c. 🐞 Bug Template (v1)
 
-The bug template lives in `templates/bug-template.md` (v1, 2026-11-03): 🐞 Bug Summary (with Environment, Severity, and Reported in bullets) · 🔁 Steps to Reproduce · ✅ Expected Behavior · ❌ Actual Behavior · 📋 Logs & Screenshots. Issue type `Bug`, no summary prefix, severity table in the template, Priority left for TPM triage, no fix in the body. It replaced the plain-label Bug Format that used to live here and mirrors ICDC's `bug-template.md`; the two are kept in lockstep.
+The bug template lives in `jira-templates/bug-template.md` (v1, 2026-11-03): 🐞 Bug Summary (with Environment, Severity, and Reported in bullets) · 🔁 Steps to Reproduce · ✅ Expected Behavior · ❌ Actual Behavior · 📋 Logs & Screenshots. Issue type `Bug`, no summary prefix, severity table in the template, Priority left for TPM triage, no fix in the body. It replaced the plain-label Bug Format that used to live here and mirrors ICDC's `bug-template.md`; the two are kept in lockstep.
 
 ---
 
 ### 📚 Data Management Templates (Component Library)
 
-Data management ticket templates live in the component library at **`templates/`**, not inline in this SKILL.md. The component library is the canonical location; this section is the entry-point pointer.
+Data management ticket templates live in the component library at **`jira-templates/`**, not inline in this SKILL.md. The component library is the canonical location; this section is the entry-point pointer.
 
-> **Data Operations.** The data operations templates carry stable **DO codes**: permanent identities that never change when the flow is reordered (see the Template ID crosswalk and ID governance note below). Operational order is carried by the **Step** column. These IDs are referenced throughout this section and in the inventory in `templates/README.md`; each template lives as its own file in `templates/`:
+> **Data Operations.** The data operations templates carry stable **DO codes**: permanent identities that never change when the flow is reordered (see the Template ID crosswalk and ID governance note below). Operational order is carried by the **Step** column. These IDs are referenced throughout this section and in the inventory in `jira-templates/README.md`; each template lives as its own file in `jira-templates/`:
 >
 > **Study Submission Flow**
 >
@@ -423,20 +423,20 @@ Data management ticket templates live in the component library at **`templates/`
 
 | Template | File | Use When |
 |---|---|---|
-| **Data Submission Epic** | [`data-submission-epic-template.md`](../templates/data-submission-epic-template.md) | One **epic per study submission** (DO-EPIC, v1 2026-09-25): the Data Concierge's record from request to Production. Carries study identity (Submission Details), lifecycle, acceptance criteria, risks, and chronology; the dbGaP validation, IndexD, loading, and megazip tasks are its children through the Epic Link. Closes when the study is verified in Production. |
+| **Data Submission Epic** | [`data-submission-epic-template.md`](../jira-templates/data-submission-epic-template.md) | One **epic per study submission** (DO-EPIC, v1 2026-09-25): the Data Concierge's record from request to Production. Carries study identity (Submission Details), lifecycle, acceptance criteria, risks, and chronology; the dbGaP validation, IndexD, loading, and megazip tasks are its children through the Epic Link. Closes when the study is verified in Production. |
 | **Data Submission User Story** *(retired 2026-09-25)* | [`data-submission-user-story-template.md`](../archive/data-submission-user-story-template.md) | Retired: replaced by the Data Submission Epic (DO-EPIC). Kept for history; do not create new ones. |
-| **Data Loading Task** | [`data-loading-task-template.md`](../templates/data-loading-task-template.md) | Loading a CRDC submission's contents into CTDC's databases. Schema is stable; data is changing. |
-| **IndexD Registration Task** | [`indexd-registration-task-template.md`](../templates/indexd-registration-task-template.md) | Registering a submission's Data Hub-generated file GUIDs via the external DCF handoff. Runs in parallel with the paired Data Loading Task (linked with `Relates`, not blocking): file downloads for the study resolve once the GUIDs are registered and spot-checked. |
-| **dbGaP Validation Task** | [`dbgap-validation-task-template.md`](../templates/dbgap-validation-task-template.md) | Runs the established `dbgap_validatation_prod` Prefect deployment (`check_consent_group` on) to reconcile a released submission's consent group / ACL values against dbGaP. A consent-group gate that runs after release and **before** IndexD registration (DO-INDEX) and Data Loading (DO-LOAD). Since v2 (2026-09-16) it links to both with `Relates`, never `Blocks`: the gate is a process rule, not a Jira link. |
-| **Data Modeling for Study Submission** | [`data-modeling-study-submission-template.md`](../templates/data-modeling-study-submission-template.md) | An incoming **study submission** drives schema additions (new properties, enums, permissible values). Study-driven; records in that study's CDE Request Workbook (owned by the study's Data Concierge). |
-| **Data Model Update Task** | [`data-model-update-template.md`](../templates/data-model-update-template.md) | Model changes initiated by the **CTDC project itself** (application roadmap or data team): the full range from a single additive optional property to a breaking multi-repo refactor. Internally/CTDC-driven; records in the internal CTDC CDE Request Workbook (owned by the project, no individual owner). |
-| **Megazip Creation Task** | [`megazip-creation-task-template.md`](../templates/megazip-creation-task-template.md) | A study's object files are bundled into one downloadable `.zip` **per `data_file_type`** (v4, 2026-10-27). The Data Concierge splits the release package's `file.tsv` into one file list per type (never listing the shared object-files directory, which holds every study's files); DevOps runs the Prefect megazip job against each list (filename `<program>_<study>_<data_file_type>_<version>.zip`, program omitted when none and version omitted at v1, checked for collisions); the Data Concierge submits the megazip metadata to the CRDC Submission Portal as a **metadata-only** submission, which assigns each megazip's GUID in its own release package, then indexes through the standard DCF Google Drive + CRINTAKE handoff. Each section names its owner, ends with a Handoff Log entry and a reassignment, and records every value in the ticket's Artifacts table. **Loading is a paired DO-LOAD ticket**, `Data Loading: <token> Megazips`. Created after the submission is marked **Complete** (the trigger that moves the object files into the S3 bucket). |
+| **Data Loading Task** | [`data-loading-task-template.md`](../jira-templates/data-loading-task-template.md) | Loading a CRDC submission's contents into CTDC's databases. Schema is stable; data is changing. |
+| **IndexD Registration Task** | [`indexd-registration-task-template.md`](../jira-templates/indexd-registration-task-template.md) | Registering a submission's Data Hub-generated file GUIDs via the external DCF handoff. Runs in parallel with the paired Data Loading Task (linked with `Relates`, not blocking): file downloads for the study resolve once the GUIDs are registered and spot-checked. |
+| **dbGaP Validation Task** | [`dbgap-validation-task-template.md`](../jira-templates/dbgap-validation-task-template.md) | Runs the established `dbgap_validatation_prod` Prefect deployment (`check_consent_group` on) to reconcile a released submission's consent group / ACL values against dbGaP. A consent-group gate that runs after release and **before** IndexD registration (DO-INDEX) and Data Loading (DO-LOAD). Since v2 (2026-09-16) it links to both with `Relates`, never `Blocks`: the gate is a process rule, not a Jira link. |
+| **Data Modeling for Study Submission** | [`data-modeling-study-submission-template.md`](../jira-templates/data-modeling-study-submission-template.md) | An incoming **study submission** drives schema additions (new properties, enums, permissible values). Study-driven; records in that study's CDE Request Workbook (owned by the study's Data Concierge). |
+| **Data Model Update Task** | [`data-model-update-template.md`](../jira-templates/data-model-update-template.md) | Model changes initiated by the **CTDC project itself** (application roadmap or data team): the full range from a single additive optional property to a breaking multi-repo refactor. Internally/CTDC-driven; records in the internal CTDC CDE Request Workbook (owned by the project, no individual owner). |
+| **Megazip Creation Task** | [`megazip-creation-task-template.md`](../jira-templates/megazip-creation-task-template.md) | A study's object files are bundled into one downloadable `.zip` **per `data_file_type`** (v4, 2026-10-27). The Data Concierge splits the release package's `file.tsv` into one file list per type (never listing the shared object-files directory, which holds every study's files); DevOps runs the Prefect megazip job against each list (filename `<program>_<study>_<data_file_type>_<version>.zip`, program omitted when none and version omitted at v1, checked for collisions); the Data Concierge submits the megazip metadata to the CRDC Submission Portal as a **metadata-only** submission, which assigns each megazip's GUID in its own release package, then indexes through the standard DCF Google Drive + CRINTAKE handoff. Each section names its owner, ends with a Handoff Log entry and a reassignment, and records every value in the ticket's Artifacts table. **Loading is a paired DO-LOAD ticket**, `Data Loading: <token> Megazips`. Created after the submission is marked **Complete** (the trigger that moves the object files into the S3 bucket). |
 
 **Submission Portal states → load & megazip sequencing.** The CRDC Submission Portal moves **Released → Complete**. At **Released**, the release package (metadata) is generated: per-file indexing (DO-INDEX) runs downstream, and the study's metadata is loaded **to Dev only** (object files not yet in the bucket) so the team can spot-check the study in the application and iterate with the submitter. Only after Dev testing passes is the submission marked **Complete**, the trigger that moves the physical object files into the AWS S3 bucket. The **megazip (DO-ZIP)** is then created (it needs the files in the bucket) and submitted to the Portal as a metadata-only submission; its own release package is loaded on a paired DO-LOAD ticket (`Data Loading: <token> Megazips`), and a short gap with no megazip download after the study load is acceptable. **QA, Stage, and Prod loads all occur after Complete.** The megazip task links to its paired megazip load and to the study's Index/Load tasks with `Relates`, never `Blocks`.
 
 **Sprint rule (2026-09-17).** Every ticket created from a DO-* template goes into the standing `CTDC Data Related` sprint (board 641, sprint id 8612) at creation, via `POST /rest/agile/1.0/sprint/8612/issue`. Never leave one in the backlog, and do not put one in a numbered development sprint at creation; a TPM pulls one into a sprint when the work is scheduled. Links within a study's task family are always `Relates`.
 
-**Decision tree** (matches `templates/README.md`):
+**Decision tree** (matches `jira-templates/README.md`):
 
 - *Is a new study submission (or a new version of a study) starting?* → **Data Submission Epic** (DO-EPIC); every task below for that submission hangs off it
 - *Is new data being loaded into the existing schema?* → **Data Loading Task** (DO-LOAD)
@@ -449,7 +449,7 @@ Data management ticket templates live in the component library at **`templates/`
 
 Every CTDC data submission generates multiple tickets: the **submission epic** for the submission as a whole, a dbGaP validation task, an IndexD task, a loading task, a megazip task, usually a modeling task for schema additions, and possibly supporting tasks (documentation review, mapping work, anonymization options). The **submission epic carries study identity** (program, study name, dbGaP ID, submitter, chronology, document references, study context). The validation, IndexD, loading, and megazip tasks are its children through the Epic Link and relate to each other with `Relates`; the modeling task stays a child of the Submission Data Modeling epic and links to the submission epic with `Relates`. Every task reuses the epic's title token (`<Program Short Name> <Study Short Name> <version>`) and **does not duplicate study identity** in its description. No `Supports` links.
 
-See `templates/README.md` for the full template inventory, `workflows/README.md` for the workflow index, `workflows/data-submission-workflow.md` for the internal end-to-end Data Submission Process SOP (the process order and which artifact/template to create at each step), and `lessons-learned/2026-05-20-data-modeling-templates.md` for the methodology lessons that produced this convention.
+See `jira-templates/README.md` for the full template inventory, `workflows/README.md` for the workflow index, `workflows/data-submission-workflow.md` for the internal end-to-end Data Submission Process SOP (the process order and which artifact/template to create at each step), and `lessons-learned/2026-05-20-data-modeling-templates.md` for the methodology lessons that produced this convention.
 
 ---
 
@@ -500,7 +500,7 @@ See `templates/README.md` for the full template inventory, `workflows/README.md`
 
 ### 9a. Template Status and Lessons Learned
 
-The template inventory (current version and canonical example for every template) lives in [`templates/README.md`](../templates/README.md); it is the single status tracker. Version history is in each template file and in [`CHANGELOG.md`](../CHANGELOG.md).
+The template inventory (current version and canonical example for every template) lives in [`jira-templates/README.md`](../jira-templates/README.md); it is the single status tracker. Version history is in each template file and in [`CHANGELOG.md`](../CHANGELOG.md).
 
 Dated lessons learned live in [`lessons-learned/`](../lessons-learned/), one file per session. They are history: entries written before 2026-11-02 name Atlassian MCP tools, and current mechanics are in Section 10 and the templates. Former subsections 9b to 9g moved there:
 
@@ -537,7 +537,7 @@ Dated lessons learned live in [`lessons-learned/`](../lessons-learned/), one fil
 
 ### ⚠️ Description Field: Escape Curly Braces
 
-**Curly braces `{...}` in description text are treated as Jira-wiki macro syntax** and corrupt parser state for the surrounding block when the macro name is unknown. Symptoms include adjacent headers rendering as literal `h3.` text, bullets losing list context, and entire sections disappearing. **Fix:** escape every curly brace in description text as `\{...\}`. See "Write notes" in `templates/epic-templates.md` (7b-shared) for the full diagnostic and workflow. Other fields (priority, summary, custom fields, status, labels) are not routed through the wiki renderer and are unaffected.
+**Curly braces `{...}` in description text are treated as Jira-wiki macro syntax** and corrupt parser state for the surrounding block when the macro name is unknown. Symptoms include adjacent headers rendering as literal `h3.` text, bullets losing list context, and entire sections disappearing. **Fix:** escape every curly brace in description text as `\{...\}`. See "Write notes" in `jira-templates/epic-templates.md` (7b-shared) for the full diagnostic and workflow. Other fields (priority, summary, custom fields, status, labels) are not routed through the wiki renderer and are unaffected.
 
 ### ⚠️ Comment Body Quirks
 

@@ -65,7 +65,7 @@ git show 15701a9:claude/SKILL.md
 
 ## Appendix: CTDC authoring notes from the MCP era (verbatim)
 
-Removed from `claude/SKILL.md` section 7b-shared (later `templates/epic-templates.md`) on 2026-11-02 and kept here word for word. It documents the connector's Markdown conversion before 2026-09-24 and the CTDC-1960 and CTDC-2040 findings. It is history, not current guidance.
+Removed from `claude/SKILL.md` section 7b-shared (later `jira-templates/epic-templates.md`) on 2026-11-02 and kept here word for word. It documents the connector's Markdown conversion before 2026-09-24 and the CTDC-1960 and CTDC-2040 findings. It is history, not current guidance.
 
 > **Authoring format (Jira wiki, since 2026-09-24): overrides the Markdown guidance below**
 >

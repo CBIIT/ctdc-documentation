@@ -1,6 +1,6 @@
 # 🔁 CTDC Workflows and SOPs
 
-Recurring per-cadence workflows (per sprint, per release, per meeting, per quarter) and process references. These say *what to do*; the ticket templates in [`../templates/`](../templates/) say *how to format a ticket*. Dated methodology notes from drafting these live in [`../lessons-learned/`](../lessons-learned/).
+Recurring per-cadence workflows (per sprint, per release, per meeting, per quarter) and process references. These say *what to do*; the ticket templates in [`../jira-templates/`](../jira-templates/) say *how to format a ticket*. Dated methodology notes from drafting these live in [`../lessons-learned/`](../lessons-learned/).
 
 | Workflow | File | Cadence | Status | Canonical Examples |
 |---|---|---|---|---|
@@ -14,4 +14,5 @@ Recurring per-cadence workflows (per sprint, per release, per meeting, per quart
 | Page | File | Purpose |
 |---|---|---|
 | **Data Releases vs Software Releases** | [`data-releases-vs-software-releases.md`](./data-releases-vs-software-releases.md) | Keeps data work and software releases on separate tracks when scoping and presenting releases |
+| **Release Notes Template** | [`release-notes-template.md`](./release-notes-template.md) | GitHub release notes for every software release (v2.2, 2026-11-30); companion to the Software Release Playbook |
 | **Software Release Playbook** | [`software-release-playbook.md`](./software-release-playbook.md) | End-to-end runbook for a quarterly software release; companion to the release ticket and release notes templates |
