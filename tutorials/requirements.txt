@@ -1,0 +1,4 @@
+# Versions the January 2025 site was built with, kept within their minor lines
+mkdocs>=1.6.0,<1.7
+mkdocs-material>=9.5.22,<9.6
+mkdocs-glightbox>=0.4,<0.5
