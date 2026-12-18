@@ -4,6 +4,8 @@ One file per Jira artifact type. Each template file holds its own section order,
 
 Recurring process SOPs (what to do per cadence) are in [`../workflows/`](../workflows/). Retired templates are in [`../archive/`](../archive/).
 
+Drafting tickets with your own Claude? Start with [`USING-WITH-CLAUDE.md`](./USING-WITH-CLAUDE.md): the one-time setup and the project instructions to paste.
+
 ---
 
 ## 🧭 The Two Functions of the CTDC Team

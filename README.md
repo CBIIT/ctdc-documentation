@@ -23,6 +23,7 @@ Documentation, ticket templates, operational workflows, and AI workflow knowledg
 ## Where to Start
 
 - **Writing a Jira ticket?** Start at [`jira-templates/README.md`](./jira-templates/README.md).
+- **Drafting tickets with your own Claude?** Start at [`jira-templates/USING-WITH-CLAUDE.md`](./jira-templates/USING-WITH-CLAUDE.md).
 - **Running a recurring process?** Start at [`workflows/README.md`](./workflows/README.md).
 - **Wondering where a value on the portal comes from?** Search [`ui-property-map/ui-property-map.csv`](./ui-property-map/ui-property-map.csv).
 - **New to the data model?** Start at [`data-model-ecosystem/tutorial.md`](./data-model-ecosystem/tutorial.md).

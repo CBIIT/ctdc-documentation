@@ -2,6 +2,10 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-18: Jira templates with your own Claude
+
+- Added `jira-templates/USING-WITH-CLAUDE.md`: how another CTDC TPM sets up their own claude.ai project to draft tickets from these templates and create them in Jira through Claude in Chrome, with the project instructions to paste. Linked from the README and `jira-templates/README.md`.
+
 ## 2026-12-18: ICDC path references
 
 - Updated references to `CBIIT/icdc-documentation` paths after that repository moved to the same layout as this one (`claude/templates/` to `jira-templates/`, `claude/sops/` to `workflows/`, and so on). The shared deck README now says both copies live in `tools/sprint-review-deck/`.
