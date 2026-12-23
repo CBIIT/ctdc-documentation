@@ -2,6 +2,11 @@
 
 History of this repository's templates, workflows, and structure. Current rules live in the files themselves; this page keeps the record of how they got there.
 
+## 2026-12-23: Jenkins references and template inventory
+
+- Jenkins is retired: `devops-task-template.md` (v1.2), `dbgap-validation-task-template.md`, and `data-model-update-template.md` now say Prefect. No process change.
+- `jira-templates/README.md`: versions corrected for the Epic, DevOps Task, General Task, and Data Submission Epic templates; the General Task canonical example is CTDC-2274.
+
 ## 2026-12-18: Who creates tickets
 
 - Only the TPMs (Gina Kuffel and Stephanie Singleton) create Jira tickets; everyone else asks one of them. Stated in `ONBOARDING.md` (house rules and roles) and at the top of `jira-templates/README.md`, and in `jira-templates/USING-WITH-CLAUDE.md`.
