@@ -44,11 +44,11 @@ Application pages updating when new data is loaded is the application working as
 | Template | File | Status | Canonical Examples |
 |---|---|---|---|
 | **User Story** | [`user-story-template.md`](./user-story-template.md) | ✅ v4.2 (2026-11-02) | CTDC-1691 |
-| **Epic (lean v2)** | [`epic-templates.md`](./epic-templates.md) | ✅ v2 (2026-09-14) | CTDC-1802 |
+| **Epic (lean v2)** | [`epic-templates.md`](./epic-templates.md) | ✅ v2.1 (2026-10-13) | CTDC-1802 |
 | **Data Epic Variant** | [`epic-templates.md`](./epic-templates.md) | ✅ v1 (2026-09-25) | CTDC-2217, CTDC-1801 |
 | **Design Task** | [`design-task-template.md`](./design-task-template.md) | ✅ v5 (2026-11-13) | CTDC-2044, CTDC-2045 |
-| **DevOps Task** | [`devops-task-template.md`](./devops-task-template.md) | ✅ v1 (2026-10-07) | CTDC-2261 (RDS MySQL engine upgrade) |
-| **General Task** | [`general-task-template.md`](./general-task-template.md) | ✅ v1 (2026-10-13) | none yet |
+| **DevOps Task** | [`devops-task-template.md`](./devops-task-template.md) | ✅ v1.2 (2026-12-23) | CTDC-2261 (RDS MySQL engine upgrade) |
+| **General Task** | [`general-task-template.md`](./general-task-template.md) | ✅ v1.6 (2026-12-10) | CTDC-2274 |
 | **Release Ticket Templates** | [`release-ticket-templates.md`](./release-ticket-templates.md) | ✅ v8.6 (2026-12-18) | CTDC-2295 (FY27 epic), CTDC-2130 (FDQA epic), CTDC-2128 (Stage), CTDC-2129 (Prod), CTDC-2254 (Prod) |
 | **Bug** | [`bug-template.md`](./bug-template.md) | ✅ v1 (2026-11-03) | none yet (shared canonical: ICDC-4312) |
 | **Invicti Scan Remediation Epic** | [`invicti-scan-epic-template.md`](./invicti-scan-epic-template.md) | ✅ v1.3 (2026-11-30) | Lockstep with ICDC |
@@ -73,7 +73,7 @@ Application pages updating when new data is loaded is the application working as
 
 | Step | Template | File | Work pattern | Status | Canonical Examples |
 |---|---|---|---|---|---|
-| 1 | **DO-EPIC · Data Submission Epic** | [`data-submission-epic-template.md`](./data-submission-epic-template.md) | Submission: one epic per study submission | ✅ v1 (2026-09-25) | CTDC-2110 (CMB v6, pilot) |
+| 1 | **DO-EPIC · Data Submission Epic** | [`data-submission-epic-template.md`](./data-submission-epic-template.md) | Submission: one epic per study submission | ✅ v1.2 (2026-10-13) | CTDC-2110 (CMB v6, pilot) |
 | 2 | **DO-MODEL · Data Modeling for Study Submission** | [`data-modeling-study-submission-template.md`](./data-modeling-study-submission-template.md) | Modeling data: study-driven | ✅ v11 (2026-07-22) | CTDC-2051 (NCI-MATCH Arm Z1D); CTDC-2111 (CMB v6, current link pattern) |
 | 3 | **DO-DBGAP · dbGaP Validation Task** | [`dbgap-validation-task-template.md`](./dbgap-validation-task-template.md) | Loading data: consent-group gate | ✅ v2 (2026-09-16) | CTDC-2141 (first of the pattern); CTDC-2233 (CMB v6, first under a submission epic) |
 | 4 | **DO-INDEX · IndexD Registration Task** | [`indexd-registration-task-template.md`](./indexd-registration-task-template.md) | Loading data: IndexD registration | ✅ v11 (2026-10-22) | None in v9 shape yet (ICDC-4194 is the reference) |

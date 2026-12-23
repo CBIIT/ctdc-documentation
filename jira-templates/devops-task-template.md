@@ -1,6 +1,6 @@
-### 7l. 🛠️ DevOps Task Template (v1.1)
+### 7l. 🛠️ DevOps Task Template (v1.2)
 
-> **Use this template for every CTDC DevOps task**: infrastructure changes, engine or platform upgrades, environment variable changes, bucket or access setup, pipeline and Jenkins work, and security remediation on infrastructure. The canonical example is **CTDC-2261 (DevOps: Update Amazon Aurora RDS Database)**, a compliance-driven engine upgrade across all four tiers with STAGE and PROD routed through CloudOne.
+> **Use this template for every CTDC DevOps task**: infrastructure changes, engine or platform upgrades, environment variable changes, bucket or access setup, Prefect worker and pipeline infrastructure, and security remediation on infrastructure. The canonical example is **CTDC-2261 (DevOps: Update Amazon Aurora RDS Database)**, a compliance-driven engine upgrade across all four tiers with STAGE and PROD routed through CloudOne.
 >
 > **Not for release deployments.** Promoting a software release candidate to Stage or Production uses the Stage and Prod deploy task templates in `release-ticket-templates.md`. This template covers everything else DevOps does.
 
@@ -106,11 +106,12 @@ Each header is a Jira wiki `h3.` heading using the emoji + bold title format sho
 
 **When to trim**
 
-* *Lower-tier only work* (a DEV Jenkins job, a QA bucket): ServiceNow Requests says "None at this time"; keep the header.
+* *Lower-tier only work* (a DEV Prefect worker, a QA bucket): ServiceNow Requests says "None at this time"; keep the header.
 * *No variable changes* (an engine upgrade): Environment Variables says "None at this time"; keep the header.
 * *Release promotions*: don't use this template; create the release tickets from `release-ticket-templates.md`.
 
 **Changelog**
 
+* *v1.2 (2026-12-23)*: Jenkins references replaced with Prefect; Jenkins is retired. No change to the 7 sections.
 * *v1.1 (2026-10-22)*: Removed the "notify the TPM" clause from the last Workflow step and the *Handoff* Definition of Done bullet; the handoff is the ticket's status change in Jira. ICDC changed in lockstep (v1.2). Same day: the release-promotions pointer now says to create release tickets from the spec, not clone them.
 * *v1 (2026-10-07)*: Drafted with CTDC-2261 as the canonical ticket. Same day: ServiceNow Requests slimmed to Tier and ticket URL only (assignee, scheduled date, and notes dropped as duplicating ServiceNow). ID 7l (not 7k, which is the legacy crosswalk letter for DO-DBGAP and is never reused).
